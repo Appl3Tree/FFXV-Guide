@@ -1,0 +1,712 @@
+import type { AchievementEntry, DlcEpisodeEntry, GuidePlatform } from '../types/guide';
+
+export interface PlatformComradesRow {
+  platform: GuidePlatform;
+  label: string;
+  totalDisplayed: number;
+  baseCount: number;
+  dlcCount: number;
+  obtainableNow: number;
+  discontinuedCount: number;
+  comradesNote: string;
+}
+
+export const PLATFORM_COMRADES_MATRIX: PlatformComradesRow[] = [
+  {
+    platform: 'steam',
+    label: 'Steam (Windows Edition)',
+    totalDisplayed: 97,
+    baseCount: 50,
+    dlcCount: 47,
+    obtainableNow: 97,
+    discontinuedCount: 0,
+    comradesNote:
+      'ALL 97 achievements remain 100% obtainable! Built-in Comrades stays inside the main client and all 10 Comrades achievements can be cleared offline with AI bots.',
+  },
+  {
+    platform: 'win-store',
+    label: 'Windows Store (PC)',
+    totalDisplayed: 97,
+    baseCount: 50,
+    dlcCount: 47,
+    obtainableNow: 97,
+    discontinuedCount: 0,
+    comradesNote:
+      'ALL 97 achievements remain 100% obtainable! Built-in Comrades works fully offline with AI companions on Windows Store.',
+  },
+  {
+    platform: 'xbox',
+    label: 'Xbox One / Xbox Series X|S',
+    totalDisplayed: 97,
+    baseCount: 50,
+    dlcCount: 47,
+    obtainableNow: 87,
+    discontinuedCount: 10,
+    comradesNote:
+      '10 integrated Comrades achievements were permanently discontinued when Comrades split into a standalone app (Dec 2018). No downgrade workaround exists on Xbox—87/97 is the modern 100% cap.',
+  },
+  {
+    platform: 'ps4',
+    label: 'PS4 / PS5 (Royal Edition)',
+    totalDisplayed: 98,
+    baseCount: 51,
+    dlcCount: 47,
+    obtainableNow: 88,
+    discontinuedCount: 10,
+    comradesNote:
+      '98 total trophies (51 Base incl. Platinum + 47 DLC). Base Platinum is 100% obtainable! On current patches, the 10 main-list Comrades trophies are discontinued (only reachable via an old v1.26 patch downgrade); Standalone Comrades has its own separate 16-trophy list.',
+  },
+];
+
+export const DLC_EPISODES: DlcEpisodeEntry[] = [
+  {
+    id: 'dlc-01',
+    title: 'Episode Gladiolus',
+    safePlayPoint: 'After Chapter 7 (when Gladiolus rejoins in Chapter 8)',
+    spoilerRisk: 'Low (Ch. 8+)',
+    bundledInRoyal: true,
+    trophyCount: 7,
+    mainRewards: 'Genji Blade (426 ATK Greatsword) & Rugged Attire carried into the main game',
+    missableOrRankNote:
+      '48 items (Picker-Upper) and 19 columns (Column Colossus) must ALL be collected/uprooted in a single playthrough! Score Attack requires 1,000,000 points for A New Blademaster—abuse Perfect Guards to keep your 4x multiplier maxed.',
+    checklistSummary: [
+      'Complete trials on Normal (Shield of the Chosen King) & perform 5 Link-Strikes with Cor (Master and Pupil).',
+      'Collect all 48 items and uproot all 19 stone columns in one run (check alcoves before every boss door).',
+      'Clear Cor’s Final Trial (Transcendence) — stay patient, Parry his standard swings, and dodge his red-glowing Lion’s Roar.',
+      'Score 500,000 and 1,000,000+ in Score Attack (No Pain, No Gain / A New Blademaster).',
+    ],
+    tags: ['dlc'],
+  },
+  {
+    id: 'dlc-02',
+    title: 'Episode Prompto',
+    safePlayPoint: 'After Chapter 13 (when Prompto rejoins the party)',
+    spoilerRisk: 'High (Post-Ch. 13)',
+    bundledInRoyal: true,
+    trophyCount: 7,
+    mainRewards: 'Lionheart (Firearm) & Tundra Attire carried into the main game',
+    missableOrRankNote:
+      'Dogged Rider (3-star gold ranking on all 3 Snowmobile Time Trials) is the hardest DLC challenge—hold boost smoothly over crests and avoid bumping rocks! Clear Kaiser Behemoth and Aranea’s Intensive Training after finishing the story.',
+    checklistSummary: [
+      'Complete Episode Prompto on Normal (Unbreakable Bonds).',
+      'Earn 3 stealth kills (Unseen Assassin), 30 Crackshot kills (Sharp Shooting), and 10 Selfie Shot mid-battle photos (Field Photographer).',
+      'Defeat the Kaiser Behemoth (An Emperor Deposed) in the open snowfield.',
+      'Defeat Aranea in Intensive Training (The Dragoonslayer) and earn 3 stars on all 3 Snowmobile Time Trials (Dogged Rider).',
+    ],
+    tags: ['dlc'],
+  },
+  {
+    id: 'dlc-03',
+    title: 'Episode Ignis (+ Chapter 3 Verse 2)',
+    safePlayPoint: 'POSTGAME ONLY (contains major endgame spoilers!)',
+    spoilerRisk: 'Full Endgame (Postgame Only)',
+    bundledInRoyal: true,
+    trophyCount: 7,
+    mainRewards: 'Spelldaggers (main game weapon) & Unkempt Hair / Attire',
+    missableOrRankNote:
+      'Altissian Ambassador (15 documents) is missable within a run—grab all 15 before advancing to the Altar! Play Chapter 3 Verse 2 ("Play Along / Resist") after clearing Verse 1 for the Alternate Ending trophy, then master the Noctis Friendly Match for A+ (A New Protagonist).',
+    checklistSummary: [
+      'Complete Episode Ignis on Normal (A Noble Sacrifice) and collect all 15 Altissian documents (Altissian Ambassador).',
+      'Clear 10 Spelldagger kills (Hidden Power), 10 Counterstrike kills (Swift Retaliation), and 100 Total Clarity kills (Master of the Elements).',
+      'Unlock and complete Chapter 3, Verse 2 (Another Path — alternate timeline boss fight!).',
+      'Achieve A+ Rank against Noctis in the Extra Verse Friendly Match (A New Protagonist — rack up Counterstrikes and High Jump/Total Clarity without burning too many items).',
+    ],
+    tags: ['dlc', 'missable'],
+  },
+  {
+    id: 'dlc-04',
+    title: 'Episode Ardyn (Sold Separately!)',
+    safePlayPoint: 'POSTGAME ONLY (major backstory & final-chapter spoilers)',
+    spoilerRisk: 'Full Endgame (Postgame Only)',
+    bundledInRoyal: false,
+    trophyCount: 7,
+    mainRewards: 'Rakshasa Blade (Sword) & Ardyn’s Ensemble carried into the main game',
+    missableOrRankNote:
+      'SOLD SEPARATELY from Royal & Windows Editions! Top rank for Return of the Founder King is A+ ("Absolutely Astounding")—achievable on Easy OR Normal! Hat shop cosmetics have NO achievement/trophy.',
+    checklistSummary: [
+      'Complete Episode Ardyn on Normal (The Nightmare Ends) — then replay on Easy if desired for an effortless A+ rank (Return of the Founder King).',
+      'Daemonify 100 enemies (King of the Daemons), inflict Royal Retribution 10 times (Fallen Savior), and use the Flame Astral’s techniques 10 times (The Pyreburner’s Keeper).',
+      'Capture all 7 Insomnia sectors (Insomnia Insurgence) and unlock every Descension ability node (Mastering the Darkness).',
+      'For A+ Rank: maximize Daemonifications, Spectral Charge combos, sector clears, and keep damage taken & time low.',
+    ],
+    tags: ['dlc'],
+  },
+];
+
+export const FFXV_ACHIEVEMENTS: AchievementEntry[] = [
+  // =========================================================================
+  // PS4 PLATINUM (1 — excluded from core 100% denominator)
+  // =========================================================================
+  {
+    id: 'ach-xv-01',
+    name: 'The World Wanderer',
+    pack: 'Base Game',
+    conditionSafe: 'Collect all 50 Base Game trophies (PS4 / PS5 Platinum only).',
+    guideTip: 'Requires Base Game trophies only—DLC packs and discontinued Comrades trophies are NOT required for the PS4 Platinum!',
+    ps4Only: true,
+    tags: ['base', 'platform-specific'],
+  },
+
+  // =========================================================================
+  // CORE BASE GAME MILESTONES (17 — representing the 50 Base Achievements)
+  // =========================================================================
+  {
+    id: 'ach-xv-02',
+    name: 'Homecoming (Chapters 1–14 Story Complete)',
+    pack: 'Base Game',
+    conditionSafe: 'Complete the Prologue and Chapters 1 through 14 of the main story.',
+    guideTip: 'Unlocks all 15 sequential chapter achievements along the main walkthrough and opens Chapter 15 Postgame.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-03',
+    name: 'Chosen King',
+    pack: 'Base Game',
+    conditionSafe: 'Defeat the Citadel Courtyard Boss in Chapter 14 on Normal difficulty.',
+    conditionReal: 'Defeat Ifrit in Chapter 14 on Normal difficulty.',
+    guideTip: 'MISSABLE ON EASY! Verify Options → Difficulty is set to Normal BEFORE stepping into the Insomnia Citadel courtyard.',
+    missable: true,
+    tags: ['base', 'missable'],
+  },
+  {
+    id: 'ach-xv-04',
+    name: 'Regalia Pilot',
+    pack: 'Base Game',
+    conditionSafe: 'Unlock and fly the Regalia Type-F in Chapter 15.',
+    guideTip: 'Bring Warped Wings, Unstable Stabilizer, and Strange Engine to Cindy after her 5 quests. Save BEFORE taking off—crashing is instant Game Over!',
+    tags: ['postgame'],
+  },
+  {
+    id: 'ach-xv-05',
+    name: 'Faithful Heir',
+    pack: 'Base Game',
+    conditionSafe: 'Collect all 13 Royal Arms (7 mandatory + 6 optional tombs).',
+    guideTip: 'After claiming the 13th Royal Arm, immediately visit the Keycatrich Trench statue for Founder King’s Sigil (Armiger Unleashed)!',
+    tags: ['base', 'postgame'],
+  },
+  {
+    id: 'ach-xv-06',
+    name: 'Self-Mastered',
+    pack: 'Base Game',
+    conditionSafe: 'Activate 50 ability nodes on the Ascension Grid (plus New Power & Self-Improved).',
+    guideTip: 'Buy the cheapest 6–24 AP nodes across Exploration, Teamwork, and Stats first; Shield of the Just warp-strike farming in Leide prints AP rapidly.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-07',
+    name: 'Angling Expert',
+    pack: 'Base Game',
+    conditionSafe: 'Reach Fishing Level 10 with Noctis.',
+    guideTip: 'Get Tranquility (Navyth) + Llymlaen (Totomostro 85k) and fish Vesperpool or Myrlwood Falls for huge EXP per catch.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-08',
+    name: 'Survival Expert',
+    pack: 'Base Game',
+    conditionSafe: 'Reach Survival Level 10 with Gladiolus.',
+    guideTip: 'Counts ONLY steps walked/sprinted on foot (Regalia and Chocobos do not count). Clears naturally across dungeons, Menace floors, and Pitioss.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-09',
+    name: 'Photo Expert',
+    pack: 'Base Game',
+    conditionSafe: 'Reach Photography Level 10 with Prompto.',
+    guideTip: 'Unlock Prompto’s Snapshot technique early and fire it during hunts—effortless Lv. 10 before the finale.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-10',
+    name: 'Cooking Expert',
+    pack: 'Base Game',
+    conditionSafe: 'Reach Cooking Level 10 with Ignis (unlocks Golden Tail Soup!).',
+    guideTip: 'Fastest grind: stock 99 Luncheon Meat (100 Gil each at Regalia shop) and spam Flame-Roasted Toast at any haven.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-11',
+    name: 'The Power of Kings',
+    pack: 'Base Game',
+    conditionSafe: 'Call forth the Armiger for the first time (plus combat & Elemancy basics).',
+    guideTip: 'Unlocks automatically after obtaining Swords of the Wanderer in Chapter 3. Also covers Point-Warp, Blindside Link, Parry Link, and Elemancy milestones.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-12',
+    name: 'Divine Intervention',
+    pack: 'Base Game',
+    conditionSafe: 'Summon one of the Astrals in battle for the first time.',
+    guideTip: 'Triggers reliably in Chapter 5 at Aracheole Stronghold or during long open-world battles once you hold the Mark of the Fulgarian.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-13',
+    name: 'High Five for Justice!',
+    pack: 'Base Game',
+    conditionSafe: 'Play Justice Monsters Five at any Crow’s Nest Diner or Altissia arcade.',
+    guideTip: 'Playing a single 10-Gil game at Longwythe or Old Lestallum unlocks this immediately.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-14',
+    name: 'Immortal Photobomb',
+    pack: 'Base Game',
+    conditionSafe: 'Catch an image of Gentiana appearing in one of Prompto’s photos.',
+    guideTip: 'Happens randomly at camp from Chapter 5 onward—always review Prompto’s photos when resting so the trigger registers.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-15',
+    name: 'Weaving a Tapestry',
+    pack: 'Base Game',
+    conditionSafe: 'Complete 80 side quests (plus Spinning a Yarn I–V).',
+    guideTip: 'Rescues, breakdowns, Photo Ops, Tours, and all 14 Scraps of Mystery count! Hunts do NOT count toward the 80.',
+    tags: ['base', 'postgame'],
+  },
+  {
+    id: 'ach-xv-16',
+    name: 'My First Hunt',
+    pack: 'Base Game',
+    conditionSafe: 'Complete your first bounty hunt from any tipster.',
+    guideTip: 'Take Howling Wind of Hunger from Takka in Hammerhead right at the start of Chapter 1.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-17',
+    name: 'Chocobo Jockey',
+    pack: 'Base Game',
+    conditionSafe: 'Ride a Chocobo (plus Learner’s Permit & Quadruple Threat).',
+    guideTip: 'Complete Friends of a Feather (Deadeye) at Wiz Chocobo Post in Chapter 3 to rent Chocobos across Lucis.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-18',
+    name: 'Tortoise Toppler',
+    pack: 'Base Game',
+    conditionSafe: 'Defeat the Adamantoise (5,624,400 HP) in Chapter 15.',
+    guideTip: 'Start Let Sleeping Mountains Lie in Hammerhead, accept Takka’s hunt, and melt it fast with Armiger Unleashed or Ring Death.',
+    tags: ['postgame'],
+  },
+
+  // =========================================================================
+  // JULY 2017 UPDATE 1.13 (ALL 2)
+  // =========================================================================
+  {
+    id: 'ach-xv-19',
+    name: 'Seize the Moment',
+    pack: 'July 2017 Update',
+    conditionSafe: 'Perform 10 full-hit Cross Chains.',
+    guideTip: 'Wait for a large enemy (like Dualhorn, Midgardsormr, or Iron Giant) to enter Vulnerable state, press the Cross Chain prompt, and time every button press cleanly 10 times.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-20',
+    name: 'Love Turned Tragic',
+    pack: 'July 2017 Update',
+    conditionSafe: 'Defeat Melusine during the nighttime side quest O Partner, My Partner.',
+    guideTip: 'Accept outside Meldacio Hunter HQ, arrive at Vesperpool right at 20:00 (she vanishes at dawn!), and match her rotating weakness via Ignis’s Enhancement.',
+    tags: ['postgame'],
+  },
+
+  // =========================================================================
+  // ROYAL PACK (ALL 7)
+  // =========================================================================
+  {
+    id: 'ach-xv-21',
+    name: 'Maiden Voyage',
+    pack: 'Royal Pack',
+    conditionSafe: 'Captain the Royal Vessel on the open sea.',
+    guideTip: 'Unlocks in Chapter 9 after obtaining the keys from Cid and speaking with Gentiana at The Leville.',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-22',
+    name: 'Narwhal Watching',
+    pack: 'Royal Pack',
+    conditionSafe: 'Encounter Bismarck while sailing the Royal Vessel.',
+    guideTip: 'Accept A Second Sea God at Altissia docks and sail toward the swirling seabird flock in open water.',
+    tags: ['base', 'postgame'],
+  },
+  {
+    id: 'ach-xv-23',
+    name: 'Pursuit of Knowledge',
+    pack: 'Royal Pack',
+    conditionSafe: 'Fill 80% of the Datalog (76 of 94 total entries).',
+    guideTip: 'MISSABLE RISK: 70 entries are non-missable, so you MUST grab at least 6 of the 24 missables across Chapters 10, 12, 13 (Noctis route!), and 14!',
+    missable: true,
+    tags: ['base', 'missable', 'postgame'],
+  },
+  {
+    id: 'ach-xv-24',
+    name: 'Speed Daemon',
+    pack: 'Royal Pack',
+    conditionSafe: 'Post excellent times in all three Regalia Type-D cross-country test drives.',
+    guideTip: 'Unlock Regalia Type-D in Chapter 8 (Into Uncharted Territory), then beat the target times at all 3 off-road race markers in Leide, Duscae, and Cleigne.',
+    tags: ['base', 'postgame'],
+  },
+  {
+    id: 'ach-xv-25',
+    name: 'The Power Within',
+    pack: 'Royal Pack',
+    conditionSafe: 'Awaken to the True Power of Kings (activate Armiger Unleashed).',
+    guideTip: 'Collect all 13 Royal Arms, inspect the Founder King statue outside Keycatrich Trench for Founder King’s Sigil, equip it, and trigger Armiger Unleashed once.',
+    tags: ['postgame'],
+  },
+  {
+    id: 'ach-xv-26',
+    name: 'Tri-Headed Triumph',
+    pack: 'Royal Pack',
+    conditionSafe: 'Defeat the Citadel Gate Boss in Chapter 14 Expanded Insomnia.',
+    conditionReal: 'Defeat Cerberus in Chapter 14 Expanded Insomnia.',
+    guideTip: 'Story-mandatory in Royal/Windows Edition. Complete the 3 Base Camp quests first so Cor joins Phase 2, and grab Trihead Heart immediately afterward!',
+    tags: ['base'],
+  },
+  {
+    id: 'ach-xv-27',
+    name: 'Through the Dimensional Rift',
+    pack: 'Royal Pack',
+    conditionSafe: 'Defeat the Lv. 119 Omega superboss in Expanded Insomnia Ruins.',
+    guideTip: 'Only Royal Arms & Lightning damage Omega! Equip Founder King’s Sigil + Armiger Accelerator, stay inside the arena boundary, and unleash Armiger Unleashed.',
+    tags: ['postgame'],
+  },
+
+  // =========================================================================
+  // EPISODE GLADIOLUS (ALL 7)
+  // =========================================================================
+  {
+    id: 'ach-xv-28',
+    name: 'Picker-Upper',
+    pack: 'Episode Gladiolus',
+    conditionSafe: 'Collect all 48 items in a single playthrough of Episode Gladiolus.',
+    guideTip: 'Missable within a run—sweep every side path and alcoves around each haven before crossing boss thresholds.',
+    missable: true,
+    tags: ['dlc', 'missable'],
+  },
+  {
+    id: 'ach-xv-29',
+    name: 'Column Colossus',
+    pack: 'Episode Gladiolus',
+    conditionSafe: 'Uproot all 19 stone columns in a single playthrough of Episode Gladiolus.',
+    guideTip: 'Track all 19 pillars room-by-room before finishing each encounter; uprooting a column even without throwing it counts.',
+    missable: true,
+    tags: ['dlc', 'missable'],
+  },
+  {
+    id: 'ach-xv-30',
+    name: 'Master and Pupil',
+    pack: 'Episode Gladiolus',
+    conditionSafe: 'Perform 5 Link-Strikes with Cor in Episode Gladiolus.',
+    guideTip: 'Position behind foes near Cor and land Blindside hits or Parry counters during the opening corridors.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-31',
+    name: 'Shield of the Chosen King',
+    pack: 'Episode Gladiolus',
+    conditionSafe: 'Complete Episode Gladiolus on Normal difficulty.',
+    guideTip: 'Unlocks Genji Blade in the main game and opens Score Attack + Cor’s Final Trial.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-32',
+    name: 'Transcendence',
+    pack: 'Episode Gladiolus',
+    conditionSafe: 'Defeat Cor in the Final Trial of Episode Gladiolus.',
+    guideTip: 'Wait out his red aura (unblockable!), Perfect-Guard his normal katana strings to build Rage, and counter with Maelstrom / Dual Master.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-33',
+    name: 'No Pain, No Gain',
+    pack: 'Episode Gladiolus',
+    conditionSafe: 'Score 500,000+ points in Episode Gladiolus Score Attack.',
+    guideTip: 'Earned automatically on the way to A New Blademaster (1,000,000 points).',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-34',
+    name: 'A New Blademaster',
+    pack: 'Episode Gladiolus',
+    conditionSafe: 'Score 1,000,000+ points in Episode Gladiolus Score Attack.',
+    guideTip: 'Hold Guard right before hits to maintain a 4.0x multiplier, unleash Glaive Arts on multi-enemy packs, and stay aggressive on Gilgamesh.',
+    tags: ['dlc'],
+  },
+
+  // =========================================================================
+  // EPISODE PROMPTO (ALL 7)
+  // =========================================================================
+  {
+    id: 'ach-xv-35',
+    name: 'Unseen Assassin',
+    pack: 'Episode Prompto',
+    conditionSafe: 'Perform 3 stealth kills in Episode Prompto.',
+    guideTip: 'Crouch behind patrolling Troopers during the opening facility escape and press the stealth-takedown prompt.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-36',
+    name: 'Sharp Shooting',
+    pack: 'Episode Prompto',
+    conditionSafe: 'Defeat 30 enemies with Crackshot in Episode Prompto.',
+    guideTip: 'Stagger soldiers with SMG bursts or Lumen Flare, then press the Crackshot prompt for rapid one-tap finishers.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-37',
+    name: 'Field Photographer',
+    pack: 'Episode Prompto',
+    conditionSafe: 'Take 10 mid-battle photos using Selfie Shot in Episode Prompto.',
+    guideTip: 'Trigger Selfie Shot whenever your Tech Bar reaches 1 bar across normal snowfield skirmishes.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-38',
+    name: 'Unbreakable Bonds',
+    pack: 'Episode Prompto',
+    conditionSafe: 'Complete Episode Prompto on Normal difficulty.',
+    guideTip: 'Unlocks Lionheart in the main game and opens Intensive Training + Snowmobile Time Trials.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-39',
+    name: 'An Emperor Deposed',
+    pack: 'Episode Prompto',
+    conditionSafe: 'Defeat the Kaiser Behemoth in Episode Prompto.',
+    guideTip: 'Complete snowfield side missions to upgrade your gear, then unload Bazooka/SMG weakpoint bursts alongside Aranea.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-40',
+    name: 'The Dragoonslayer',
+    pack: 'Episode Prompto',
+    conditionSafe: 'Defeat Aranea in Intensive Training (Episode Prompto).',
+    guideTip: 'Dodge-roll her dive thrusts, unload SMG rounds to stagger her into Crackshots, and drop Trigger Happy during her recovery.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-41',
+    name: 'Dogged Rider',
+    pack: 'Episode Prompto',
+    conditionSafe: 'Earn the 3-star top ranking on all three Snowmobile Time Trial courses.',
+    guideTip: 'Hardest Episode Prompto trial—tap boost cleanly on straightaways, hit every blue crystal, and ease off throttle before sharp rocky turns.',
+    tags: ['dlc'],
+  },
+
+  // =========================================================================
+  // EPISODE IGNIS (ALL 7)
+  // =========================================================================
+  {
+    id: 'ach-xv-42',
+    name: 'Hidden Power',
+    pack: 'Episode Ignis',
+    conditionSafe: 'Defeat 10 enemies using the Spelldaggers in Episode Ignis.',
+    guideTip: 'Earned naturally in the first 10 minutes of Altissia rooftop battles.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-43',
+    name: 'Swift Retaliation',
+    pack: 'Episode Ignis',
+    conditionSafe: 'Defeat 10 enemies with Counterstrikes in Episode Ignis.',
+    guideTip: 'Tap Guard right after taking a hit to snap-recover and unleash a lethal elemental counter.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-44',
+    name: 'Master of the Elements',
+    pack: 'Episode Ignis',
+    conditionSafe: 'Defeat 100 enemies using Total Clarity in Episode Ignis.',
+    guideTip: 'Swap to Fire or Ice Spelldaggers in crowded canal plazas and wipe Imperial squads with Total Clarity.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-45',
+    name: 'A Noble Sacrifice',
+    pack: 'Episode Ignis',
+    conditionSafe: 'Complete Episode Ignis on Normal difficulty.',
+    guideTip: 'Play ONLY after finishing Chapter 14 to avoid major endgame spoilers!',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-46',
+    name: 'Altissian Ambassador',
+    pack: 'Episode Ignis',
+    conditionSafe: 'Collect all 15 Altissian documents in Episode Ignis.',
+    guideTip: 'MISSABLE WITHIN A RUN: Sweep all docks, rooftops, and resistance camps before crossing the final Altar point of no return.',
+    missable: true,
+    tags: ['dlc', 'missable'],
+  },
+  {
+    id: 'ach-xv-47',
+    name: 'Another Path',
+    pack: 'Episode Ignis',
+    conditionSafe: 'Complete the alternate timeline finale in Episode Ignis Chapter 3, Verse 2.',
+    conditionReal: 'Defeat Ardyn in Episode Ignis Chapter 3, Verse 2.',
+    guideTip: 'Unlocks after clearing Verse 1—choose to resist at the Altar branch and master Overclock + Quick Recipeh buffs.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-48',
+    name: 'A New Protagonist',
+    pack: 'Episode Ignis',
+    conditionSafe: 'Earn the A+ top ranking in the Extra Verse Friendly Match.',
+    guideTip: 'Score 500,000+ points against Noctis by chaining Counterstrikes, keeping High Clarity active, and minimizing potion usage.',
+    tags: ['dlc'],
+  },
+
+  // =========================================================================
+  // EPISODE ARDYN (ALL 7 — SOLD SEPARATELY!)
+  // =========================================================================
+  {
+    id: 'ach-xv-49',
+    name: 'Fallen Savior',
+    pack: 'Episode Ardyn',
+    conditionSafe: 'Inflict Royal Retribution 10 times in Episode Ardyn.',
+    guideTip: 'Build the purple spectral gauge with Phantom Sword combos and unleash Royal Retribution on clusters of Crownsguard.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-50',
+    name: 'The Pyreburner’s Keeper',
+    pack: 'Episode Ardyn',
+    conditionSafe: 'Use the Flame Astral’s techniques 10 times in Episode Ardyn.',
+    conditionReal: 'Use Ifrit’s techniques 10 times in Episode Ardyn.',
+    guideTip: 'Call in your ally’s fire techniques repeatedly while sweeping Insomnia sectors.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-51',
+    name: 'King of the Daemons',
+    pack: 'Episode Ardyn',
+    conditionSafe: 'Daemonify 100 enemies in Episode Ardyn.',
+    guideTip: 'Finish downed/staggered guards with Daemonify (5-hit combo finisher or back-attack)—also boosts your A+ score!',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-52',
+    name: 'The Nightmare Ends',
+    pack: 'Episode Ardyn',
+    conditionSafe: 'Complete Episode Ardyn on Normal difficulty.',
+    guideTip: 'Episode Ardyn is sold separately from Royal/Windows Edition; clear Normal first, then replay on Easy if needed for A+.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-53',
+    name: 'Mastering the Darkness',
+    pack: 'Episode Ardyn',
+    conditionSafe: 'Unlock all Descension abilities in Episode Ardyn.',
+    guideTip: 'Farm AP quickly by Daemonifying soldiers across all 7 Insomnia sectors before entering the Citadel.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-54',
+    name: 'Insomnia Insurgence',
+    pack: 'Episode Ardyn',
+    conditionSafe: 'Take over all 7 sectors of Insomnia in Episode Ardyn.',
+    guideTip: 'Clear every amplifier tower across all 7 district sectors before marching on the Citadel steps.',
+    tags: ['dlc'],
+  },
+  {
+    id: 'ach-xv-55',
+    name: 'Return of the Founder King',
+    pack: 'Episode Ardyn',
+    conditionSafe: 'Earn the A+ ("Absolutely Astounding") top ranking in Episode Ardyn.',
+    guideTip: 'Top rank is A+ (achievable on Easy OR Normal!). Hit 100+ Daemonifications, high max combo, all 7 sectors, minimal damage taken, and note that Hat shop items have NO trophy.',
+    tags: ['dlc'],
+  },
+
+  // =========================================================================
+  // COMRADES MAIN LIST (ALL 10 — STEAM/WIN-STORE OBTAINABLE; CONSOLE DISCONTINUED)
+  // =========================================================================
+  {
+    id: 'ach-xv-56',
+    name: 'Beacon of Hope',
+    pack: 'Comrades (Platform Split)',
+    conditionSafe: 'Power up all facilities in Lestallum (Comrades).',
+    guideTip: 'Steam/Win-Store: obtainable offline with AI bots. Xbox/PS4 current patch: discontinued in main list.',
+    consoleDiscontinued: true,
+    tags: ['dlc', 'platform-specific'],
+  },
+  {
+    id: 'ach-xv-57',
+    name: 'Kingly Blessing',
+    pack: 'Comrades (Platform Split)',
+    conditionSafe: 'Receive your first Royal Sigil (Comrades).',
+    guideTip: 'Steam/Win-Store: obtainable offline with AI bots. Xbox/PS4 current patch: discontinued in main list.',
+    consoleDiscontinued: true,
+    tags: ['dlc', 'platform-specific'],
+  },
+  {
+    id: 'ach-xv-58',
+    name: 'One with Your Blade',
+    pack: 'Comrades (Platform Split)',
+    conditionSafe: 'Craft a weapon of Level 30 or higher (Comrades).',
+    guideTip: 'Remodel a base weapon using high-EXP monster parts; Steam/Win-Store offline-obtainable.',
+    consoleDiscontinued: true,
+    tags: ['dlc', 'platform-specific'],
+  },
+  {
+    id: 'ach-xv-59',
+    name: 'Come Back, Kenny!',
+    pack: 'Comrades (Platform Split)',
+    conditionSafe: 'Meet Kenny Crow at camp after a mission (Comrades).',
+    guideTip: 'Do NOT pick up any food ingredients during a mission so all 4 camp cooks leave empty slots, forcing Kenny to cook!',
+    consoleDiscontinued: true,
+    tags: ['dlc', 'platform-specific'],
+  },
+  {
+    id: 'ach-xv-60',
+    name: 'Royal Retinue Rumble',
+    pack: 'Comrades (Platform Split)',
+    conditionSafe: 'Best the Chosen King’s companions in the Galdin spar (Comrades).',
+    guideTip: 'Steam/Win-Store: clearable solo with a high-STR/VIT weapon build; discontinued on current console patch.',
+    consoleDiscontinued: true,
+    tags: ['dlc', 'platform-specific'],
+  },
+  {
+    id: 'ach-xv-61',
+    name: 'Cleaving a Path',
+    pack: 'Comrades (Platform Split)',
+    conditionSafe: 'Complete the main Comrades story finale at Angelgard.',
+    guideTip: 'Steam/Win-Store: completable offline with AI companions; discontinued on Xbox and current PS4 patch.',
+    consoleDiscontinued: true,
+    tags: ['dlc', 'platform-specific'],
+  },
+  {
+    id: 'ach-xv-62',
+    name: 'Let There Be Light',
+    pack: 'Comrades (Platform Split)',
+    conditionSafe: 'Amass a cumulative output of 999,999 kW (Comrades).',
+    guideTip: 'Farm high-kW Urgent / Departure quests offline on Steam/Win-Store; discontinued on current console patch.',
+    consoleDiscontinued: true,
+    tags: ['dlc', 'platform-specific'],
+  },
+  {
+    id: 'ach-xv-63',
+    name: 'Blessed by All',
+    pack: 'Comrades (Platform Split)',
+    conditionSafe: 'Collect all Royal Sigils across the power grid (Comrades Update).',
+    guideTip: 'Unlock every Royal Tomb node on the Eos power map (Steam/Win-Store offline-obtainable).',
+    consoleDiscontinued: true,
+    tags: ['dlc', 'platform-specific'],
+  },
+  {
+    id: 'ach-xv-64',
+    name: 'Chocobreeder',
+    pack: 'Comrades (Platform Split)',
+    conditionSafe: 'Raise a Chocobo to Level 99 (Comrades Update).',
+    guideTip: 'Capture a Lv. 50+ wild Chocobo and train carefully without hitting Injury; save-scum if needed on PC.',
+    consoleDiscontinued: true,
+    tags: ['dlc', 'platform-specific'],
+  },
+  {
+    id: 'ach-xv-65',
+    name: 'Beacons of Hope',
+    pack: 'Comrades (Platform Split)',
+    conditionSafe: 'Complete the Departure quest with all four main companions (Comrades Update).',
+    guideTip: 'Finish the Departure mission once each as Noctis, Gladiolus, Ignis, and Prompto (Steam/Win-Store offline-obtainable).',
+    consoleDiscontinued: true,
+    tags: ['dlc', 'platform-specific'],
+  },
+];

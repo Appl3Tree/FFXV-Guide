@@ -1,0 +1,1684 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  Bookmark,
+  BookOpen,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Crown,
+  EyeOff,
+  Fish,
+  Map as MapIcon,
+  ScrollText,
+  Shield,
+  ShieldAlert,
+  Swords,
+  Trophy,
+  Utensils,
+  X,
+} from 'lucide-react';
+import { FFXV_BESTIARY } from '../../data/bestiary';
+import { CHAPTER_META } from '../../data/chapterMeta';
+import { CHAPTERS_WALKTHROUGH } from '../../data/chaptersWalkthrough';
+import { DLC_EPISODES, FFXV_ACHIEVEMENTS } from '../../data/dlcAndAchievements';
+import { FFXV_DATALOG_ARCHIVES } from '../../data/gearArchivesShops';
+import { HUNT_MILESTONES, SIDE_QUEST_CHAINS } from '../../data/huntsAndQuests';
+import { getProgressLabel } from '../../data/progressLabels';
+import { KEY_FISH, KEY_RECIPES } from '../../data/recipesAndFishing';
+import { MENACE_DUNGEONS, ROYAL_ARMS } from '../../data/royalArmsAndMenace';
+import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
+import type {
+  AchievementEntry,
+  BestiaryEntry,
+  ChapterStep,
+  ChapterStepKind,
+  DatalogEntry,
+  DlcEpisodeEntry,
+  FishEntry,
+  HuntMilestoneEntry,
+  MenaceDungeonEntry,
+  RecipeEntry,
+  RoyalArmEntry,
+  SideQuestChainEntry,
+} from '../../types/guide';
+import { ChapterPonrFlowSvg } from '../svg/ChapterPonrFlowSvg';
+import { EosHighwayBanner } from '../svg/EosHighwayBanner';
+import { ScratchpadBox } from '../ui/ScratchpadBox';
+import { XvCheckbox } from '../ui/XvCheckbox';
+import { handleTabListKeyDown } from './tabListNav';
+
+interface ChaptersWalkthroughViewProps {
+  pendingAnchorId: string | null;
+  onClearAnchor: () => void;
+}
+
+const CHAPTER_TAB_IDS: readonly string[] = CHAPTERS_WALKTHROUGH.map((c) => String(c.chapter));
+const CHAPTER_CUTOFF_SET = new Set<number>(
+  CHAPTER_META.filter((m) => m.hasCutoff).map((m) => m.chapter),
+);
+
+// O(1) module-level lookups for zero-redirect inline dossiers (ChaptersWalkthroughView is lazy-loaded)
+const BESTIARY_BY_ID = new Map<string, BestiaryEntry>(FFXV_BESTIARY.map((e) => [e.id, e]));
+const ARMS_BY_ID = new Map<string, RoyalArmEntry>(ROYAL_ARMS.map((a) => [a.id, a]));
+const MENACE_BY_ID = new Map<string, MenaceDungeonEntry>(MENACE_DUNGEONS.map((m) => [m.id, m]));
+const QUESTS_BY_ID = new Map<string, SideQuestChainEntry>(
+  SIDE_QUEST_CHAINS.map((q) => [q.id, q]),
+);
+const HUNTS_BY_ID = new Map<string, HuntMilestoneEntry>(HUNT_MILESTONES.map((h) => [h.id, h]));
+const LOGS_BY_ID = new Map<string, DatalogEntry>(FFXV_DATALOG_ARCHIVES.map((l) => [l.id, l]));
+const RECIPES_BY_ID = new Map<string, RecipeEntry>(KEY_RECIPES.map((r) => [r.id, r]));
+const FISH_BY_ID = new Map<string, FishEntry>(KEY_FISH.map((f) => [f.id, f]));
+const DLC_BY_ID = new Map<string, DlcEpisodeEntry>(DLC_EPISODES.map((d) => [d.id, d]));
+const ACHIEVEMENTS_BY_ID = new Map<string, AchievementEntry>(
+  FFXV_ACHIEVEMENTS.map((a) => [a.id, a]),
+);
+
+function hasInlineDossier(id: string): boolean {
+  return (
+    BESTIARY_BY_ID.has(id) ||
+    ARMS_BY_ID.has(id) ||
+    MENACE_BY_ID.has(id) ||
+    QUESTS_BY_ID.has(id) ||
+    HUNTS_BY_ID.has(id) ||
+    LOGS_BY_ID.has(id) ||
+    RECIPES_BY_ID.has(id) ||
+    FISH_BY_ID.has(id) ||
+    DLC_BY_ID.has(id) ||
+    ACHIEVEMENTS_BY_ID.has(id)
+  );
+}
+
+function getCheckPillLabel(cid: string, spoilerSafe: boolean): string {
+  const arm = ARMS_BY_ID.get(cid);
+  if (arm) {
+    return `Royal Arm #${arm.number}: ${cleanSpoilerText(arm.name, spoilerSafe)} · ATK ${arm.attack}`;
+  }
+  const menace = MENACE_BY_ID.get(cid);
+  if (menace) {
+    return `Menace #${menace.order}: ${cleanSpoilerText(menace.name, spoilerSafe)} (${menace.floors}F · Lv. ${menace.recommendedLevel})`;
+  }
+  return getProgressLabel(cid, spoilerSafe);
+}
+
+interface StepIntelCollections {
+  checkIds: string[];
+  intelIds: string[];
+  intelIdSet: Set<string>;
+}
+
+function collectStepInlineIntel(step: ChapterStep): StepIntelCollections {
+  const checkIds: string[] = [];
+  const checkIdSet = new Set<string>();
+  for (const cid of step.checkIds ?? []) {
+    if (!checkIdSet.has(cid)) {
+      checkIdSet.add(cid);
+      checkIds.push(cid);
+    }
+  }
+
+  const intelIds: string[] = [];
+  const intelIdSet = new Set<string>();
+  const addIntel = (id: string | undefined) => {
+    if (!id || intelIdSet.has(id) || checkIdSet.has(id) || !hasInlineDossier(id)) return;
+    intelIdSet.add(id);
+    intelIds.push(id);
+  };
+
+  // 1. Primary enemy + distinct bosses linked by this step's arm/quest/hunt/menace
+  const addEnemy = (enemyId: string | undefined) => {
+    if (!enemyId || intelIdSet.has(enemyId) || !BESTIARY_BY_ID.has(enemyId)) return;
+    intelIdSet.add(enemyId);
+    intelIds.push(enemyId);
+  };
+
+  addEnemy(step.linkedBestiaryId);
+
+  if (step.linkedArmId) {
+    addEnemy(ARMS_BY_ID.get(step.linkedArmId)?.linkedBestiaryId);
+    addEnemy(MENACE_BY_ID.get(step.linkedArmId)?.linkedBestiaryId);
+  }
+  if (step.linkedQuestId) {
+    addEnemy(QUESTS_BY_ID.get(step.linkedQuestId)?.linkedBestiaryId);
+    addEnemy(HUNTS_BY_ID.get(step.linkedQuestId)?.linkedBestiaryId);
+  }
+
+  const menaceIdsInChecks = checkIds.filter((cid) => MENACE_BY_ID.has(cid));
+  for (const cid of checkIds) {
+    addEnemy(ARMS_BY_ID.get(cid)?.linkedBestiaryId);
+    addEnemy(QUESTS_BY_ID.get(cid)?.linkedBestiaryId);
+    addEnemy(HUNTS_BY_ID.get(cid)?.linkedBestiaryId);
+    if (menaceIdsInChecks.length <= 2) {
+      addEnemy(MENACE_BY_ID.get(cid)?.linkedBestiaryId);
+    }
+  }
+
+  // 2. Any linked Arm/Menace, Quest/Hunt, or Datalog Archive NOT already represented in checkIds
+  addIntel(step.linkedArmId);
+  addIntel(step.linkedQuestId);
+  addIntel(step.linkedArchiveId);
+
+  return { checkIds, intelIds, intelIdSet };
+}
+
+function getIntelButtonMeta(
+  id: string,
+  spoilerSafe: boolean,
+): {
+  label: string;
+  accentClasses: string;
+  icon: 'enemy' | 'arm' | 'quest' | 'log';
+} | null {
+  const enemy = BESTIARY_BY_ID.get(id);
+  if (enemy) {
+    const displayName = spoilerSafe
+      ? cleanSpoilerText(enemy.spoilerSafeName ?? enemy.name, true)
+      : enemy.name;
+    return {
+      label: `Enemy Intel: ${displayName} (Lv. ${enemy.level} · ${enemy.hp} HP)`,
+      accentClasses: 'text-[var(--accent-crimson-strong)]',
+      icon: 'enemy',
+    };
+  }
+
+  const arm = ARMS_BY_ID.get(id);
+  if (arm) {
+    return {
+      label: `Royal Arm Intel: ${cleanSpoilerText(arm.name, spoilerSafe)} · ATK ${arm.attack}`,
+      accentClasses: 'text-[var(--accent-gold-strong)]',
+      icon: 'arm',
+    };
+  }
+
+  const menace = MENACE_BY_ID.get(id);
+  if (menace) {
+    return {
+      label: `Menace Dossier: ${cleanSpoilerText(menace.name, spoilerSafe)} (${menace.floors}F · Lv. ${menace.recommendedLevel})`,
+      accentClasses: 'text-[var(--accent-gold-strong)]',
+      icon: 'arm',
+    };
+  }
+
+  const sq = QUESTS_BY_ID.get(id);
+  if (sq) {
+    return {
+      label: `Quest Briefing: ${cleanSpoilerText(sq.chain, spoilerSafe)} (${sq.questCount} ${sq.questCount === 1 ? 'Quest' : 'Quests'})`,
+      accentClasses: 'text-[var(--accent-astral-strong)]',
+      icon: 'quest',
+    };
+  }
+
+  const hunt = HUNTS_BY_ID.get(id);
+  if (hunt) {
+    return {
+      label: `Hunt Briefing: ${cleanSpoilerText(hunt.name, spoilerSafe)} (Rank ${hunt.rankRequired} · Lv. ${hunt.level} · ${hunt.stars}★)`,
+      accentClasses: 'text-[var(--accent-astral-strong)]',
+      icon: 'quest',
+    };
+  }
+
+  const log = LOGS_BY_ID.get(id);
+  if (log) {
+    return {
+      label: `Datalog Intel: ${cleanSpoilerText(log.title, spoilerSafe)} (${log.category})`,
+      accentClasses: 'text-[var(--accent-astral-strong)]',
+      icon: 'log',
+    };
+  }
+
+  return null;
+}
+
+function getStepKindBadge(kind: ChapterStepKind): { label: string; classes: string } {
+  switch (kind) {
+    case 'cutoff':
+      return {
+        label: 'Hard Cutoff',
+        classes:
+          'border-[var(--accent-crimson)] bg-[var(--accent-crimson)] text-[var(--accent-crimson-ink)]',
+      };
+    case 'missable':
+      return {
+        label: 'Missable',
+        classes:
+          'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson-strong)]',
+      };
+    case 'boss':
+      return {
+        label: 'Boss Battle',
+        classes:
+          'border-[var(--border-regal)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]',
+      };
+    case 'side':
+      return {
+        label: 'Side Priority',
+        classes:
+          'border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] text-[var(--accent-astral-strong)]',
+      };
+    case 'postgame':
+      return {
+        label: 'Postgame',
+        classes:
+          'border-[var(--border-regal)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]',
+      };
+    default:
+      return {
+        label: 'Story Route',
+        classes:
+          'border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-secondary)]',
+      };
+  }
+}
+
+function getUmbraStatusBanner(
+  status: 'locked' | 'open-lucis' | 'one-way-corridor' | 'full-postgame',
+): { label: string; classes: string } {
+  switch (status) {
+    case 'locked':
+      return {
+        label: 'Early Lucis · Umbra Locked Until Ch. 9',
+        classes:
+          'border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-secondary)]',
+      };
+    case 'open-lucis':
+      return {
+        label: 'Open Eos · Safe Umbra Return Available',
+        classes:
+          'border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] text-[var(--accent-astral-strong)]',
+      };
+    case 'one-way-corridor':
+      return {
+        label: 'ONE-WAY CORRIDOR · NO UMBRA RETURN!',
+        classes:
+          'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson-strong)]',
+      };
+    case 'full-postgame':
+      return {
+        label: 'Postgame Open Eos · Full Umbra Access',
+        classes:
+          'border-[var(--border-regal)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]',
+      };
+  }
+}
+
+interface InlineEnemyDossierBodyProps {
+  enemy: BestiaryEntry;
+  spoilerSafe: boolean;
+  onClose?: () => void;
+  compact?: boolean;
+}
+
+function InlineEnemyDossierBody({
+  enemy,
+  spoilerSafe,
+  onClose,
+  compact = false,
+}: InlineEnemyDossierBodyProps) {
+  const displayName = spoilerSafe
+    ? cleanSpoilerText(enemy.spoilerSafeName ?? enemy.name, true)
+    : enemy.name;
+
+  return (
+    <div className="space-y-2.5">
+      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+        <div className="min-w-0 flex-1">
+          <div className="mb-1 flex flex-wrap items-center gap-1.5">
+            <span
+              className={`rounded-[2px] border px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider ${
+                enemy.category === 'Superboss'
+                  ? 'border-[var(--accent-crimson)] bg-[var(--accent-crimson)] text-[var(--accent-crimson-ink)]'
+                  : enemy.category === 'Missable Foe'
+                    ? 'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson-strong)]'
+                    : enemy.category === 'Story Boss'
+                      ? 'border-[var(--border-regal)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]'
+                      : 'border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] text-[var(--accent-astral-strong)]'
+              }`}
+            >
+              {enemy.category}
+            </span>
+            <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--text-secondary)]">
+              {enemy.region}
+            </span>
+          </div>
+          <h4
+            className={`font-display font-bold text-[var(--text-primary)] ${
+              compact ? 'text-sm' : 'text-sm sm:text-base'
+            }`}
+          >
+            {displayName}
+          </h4>
+        </div>
+
+        <div className="flex items-start gap-2">
+          <div className="text-right font-hud tabular-nums">
+            <span className="block text-xs font-bold text-[var(--accent-gold-strong)] sm:text-sm">
+              Lv. {enemy.level}
+            </span>
+            <span className="block text-xs font-semibold text-[var(--text-secondary)]">
+              {enemy.hp} HP
+            </span>
+          </div>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={`Collapse ${displayName} enemy dossier`}
+              className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {enemy.missableCutoff && (
+        <div className="callout-crimson flex items-start gap-2 p-2.5 text-xs">
+          <AlertTriangle
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
+            aria-hidden="true"
+          />
+          <span className="font-semibold text-[var(--text-primary)]">
+            Missable Cutoff: {cleanSpoilerText(enemy.missableCutoff, spoilerSafe)}
+          </span>
+        </div>
+      )}
+
+      <div className="grid gap-2 sm:grid-cols-2">
+        <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5">
+          <span className="mb-1.5 flex items-center gap-1 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-emerald-strong)]">
+            <Swords className="h-3 w-3" aria-hidden="true" />
+            <span>Weaknesses</span>
+          </span>
+          <div className="flex flex-wrap gap-1">
+            {enemy.weaknesses.map((w) => (
+              <span
+                key={w}
+                className="rounded-[2px] border border-[var(--accent-emerald-strong)] bg-[var(--accent-emerald-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--accent-emerald-strong)]"
+              >
+                {w}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5">
+          <span className="mb-1.5 flex items-center gap-1 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+            <Shield className="h-3 w-3" aria-hidden="true" />
+            <span>Resistances / Immunities</span>
+          </span>
+          <div className="flex flex-wrap gap-1">
+            {enemy.resistances.map((r) => (
+              <span
+                key={r}
+                className="rounded-[2px] border border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--accent-crimson-strong)]"
+              >
+                {r}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
+        <div>
+          <dt className="inline font-semibold text-[var(--text-primary)]">Location: </dt>
+          <dd className="inline">{cleanSpoilerText(enemy.location, spoilerSafe)}</dd>
+        </div>
+        <div>
+          <dt className="inline font-semibold text-[var(--text-primary)]">Drops: </dt>
+          <dd className="inline">{cleanSpoilerText(enemy.drops, spoilerSafe)}</dd>
+        </div>
+        {enemy.breakDrop && (
+          <div>
+            <dt className="inline font-semibold text-[var(--accent-gold-strong)]">Break Drop: </dt>
+            <dd className="inline font-medium text-[var(--text-primary)]">
+              {cleanSpoilerText(enemy.breakDrop, spoilerSafe)}
+            </dd>
+          </div>
+        )}
+      </dl>
+
+      <div className="callout-gold p-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
+        <strong className="font-hud uppercase tracking-wider text-[var(--accent-gold-strong)]">
+          Combat Tactics:{' '}
+        </strong>
+        {cleanSpoilerText(enemy.tactics, spoilerSafe)}
+      </div>
+    </div>
+  );
+}
+
+interface NestedBossToggleProps {
+  enemyId: string;
+  toggleKey: string;
+  spoilerSafe: boolean;
+  expandedDossiers: Record<string, boolean>;
+  onToggleDossier: (key: string) => void;
+}
+
+function NestedBossToggle({
+  enemyId,
+  toggleKey,
+  spoilerSafe,
+  expandedDossiers,
+  onToggleDossier,
+}: NestedBossToggleProps) {
+  const enemy = BESTIARY_BY_ID.get(enemyId);
+  if (!enemy) return null;
+
+  const isOpen = Boolean(expandedDossiers[toggleKey]);
+  const displayName = spoilerSafe
+    ? cleanSpoilerText(enemy.spoilerSafeName ?? enemy.name, true)
+    : enemy.name;
+  const subPanelId = `subdossier-${toggleKey.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+
+  return (
+    <div className="border-t border-[var(--border-subtle)] pt-2.5">
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={subPanelId}
+        onClick={() => onToggleDossier(toggleKey)}
+        className={`xv-touch-target inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+          isOpen
+            ? 'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson-strong)]'
+            : 'border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--accent-crimson-strong)] hover:border-[var(--accent-gold)]'
+        }`}
+      >
+        <Swords className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span>
+          Boss Intel: {displayName} (Lv. {enemy.level} · {enemy.hp} HP)
+        </span>
+        {isOpen ? (
+          <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        ) : (
+          <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        )}
+      </button>
+
+      {isOpen && (
+        <div
+          id={subPanelId}
+          className="mt-2 rounded-[3px] border border-[var(--border-control)] bg-[var(--bg-surface)] p-3"
+        >
+          <InlineEnemyDossierBody
+            enemy={enemy}
+            spoilerSafe={spoilerSafe}
+            compact={true}
+            onClose={() => onToggleDossier(toggleKey)}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface InlineDossierCardProps {
+  id: string;
+  panelId: string;
+  stepId: string;
+  stepIntelIdSet: Set<string>;
+  spoilerSafe: boolean;
+  expandedDossiers: Record<string, boolean>;
+  onToggleDossier: (key: string) => void;
+  onClose: () => void;
+}
+
+function InlineDossierCard({
+  id,
+  panelId,
+  stepId,
+  stepIntelIdSet,
+  spoilerSafe,
+  expandedDossiers,
+  onToggleDossier,
+  onClose,
+}: InlineDossierCardProps) {
+  // 1. Enemy Bestiary Dossier
+  const enemy = BESTIARY_BY_ID.get(id);
+  if (enemy) {
+    return (
+      <div
+        id={panelId}
+        role="region"
+        aria-label={`Enemy dossier for ${
+          spoilerSafe ? cleanSpoilerText(enemy.spoilerSafeName ?? enemy.name, true) : enemy.name
+        }`}
+        className="xv-folio-elevated border-l-4 border-l-[var(--accent-crimson)] p-3.5"
+      >
+        <InlineEnemyDossierBody enemy={enemy} spoilerSafe={spoilerSafe} onClose={onClose} />
+      </div>
+    );
+  }
+
+  // 2. Royal Arm Dossier
+  const arm = ARMS_BY_ID.get(id);
+  if (arm) {
+    const armName = cleanSpoilerText(arm.name, spoilerSafe);
+    return (
+      <div
+        id={panelId}
+        role="region"
+        aria-label={`Royal Arm dossier for ${armName}`}
+        className="xv-folio-elevated space-y-2 border-l-4 border-l-[var(--accent-gold)] p-3.5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tabular-nums text-[var(--accent-gold-ink)]">
+                Royal Arm #{arm.number} · {arm.weaponType}
+              </span>
+              <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--text-secondary)]">
+                {arm.mandatory ? 'Story Mandatory' : 'Optional Tomb'} · {arm.region}
+              </span>
+            </div>
+            <h4 className="font-display text-sm font-bold text-[var(--text-primary)] sm:text-base">
+              {armName}
+            </h4>
+          </div>
+          <div className="flex items-start gap-2">
+            <span className="font-hud text-xs font-bold tabular-nums text-[var(--accent-gold-strong)] sm:text-sm">
+              {arm.attack} ATK · {arm.crit} Crit
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={`Collapse ${armName} dossier`}
+              className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Tomb Location: </dt>
+            <dd className="inline">
+              {cleanSpoilerText(arm.location, spoilerSafe)} (
+              {cleanSpoilerText(arm.chapterWindow, spoilerSafe)})
+            </dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Stat Modifiers: </dt>
+            <dd className="inline">{arm.statModifiers}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--accent-gold-strong)]">
+              Trait &amp; HP-Drain:{' '}
+            </dt>
+            <dd className="inline text-[var(--text-primary)]">
+              {cleanSpoilerText(arm.trait, spoilerSafe)}
+            </dd>
+          </div>
+        </dl>
+
+        {arm.linkedBestiaryId && !stepIntelIdSet.has(arm.linkedBestiaryId) && (
+          <NestedBossToggle
+            enemyId={arm.linkedBestiaryId}
+            toggleKey={`${stepId}::${arm.id}::boss::${arm.linkedBestiaryId}`}
+            spoilerSafe={spoilerSafe}
+            expandedDossiers={expandedDossiers}
+            onToggleDossier={onToggleDossier}
+          />
+        )}
+      </div>
+    );
+  }
+
+  // 3. Menace Dungeon Dossier
+  const menace = MENACE_BY_ID.get(id);
+  if (menace) {
+    const menaceName = cleanSpoilerText(menace.name, spoilerSafe);
+    return (
+      <div
+        id={panelId}
+        role="region"
+        aria-label={`Menace dungeon dossier for ${menaceName}`}
+        className="xv-folio-elevated space-y-2.5 border-l-4 border-l-[var(--accent-gold)] p-3.5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tabular-nums text-[var(--accent-gold-ink)]">
+                Menace #{menace.order} · Rec. Lv. {menace.recommendedLevel}
+              </span>
+              <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tabular-nums text-[var(--text-secondary)]">
+                {menace.floors}F · {menace.camps} {menace.camps === 1 ? 'Camp' : 'Camps'} ·{' '}
+                {menace.region}
+              </span>
+            </div>
+            <h4 className="font-display text-sm font-bold text-[var(--text-primary)] sm:text-base">
+              {menaceName}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={`Collapse ${menaceName} dossier`}
+            className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Final Boss: </dt>
+            <dd className="inline font-semibold text-[var(--accent-gold-strong)]">
+              {cleanSpoilerText(menace.finalBoss, spoilerSafe)} (Lv. {menace.bossLevel} ·{' '}
+              {menace.bossHp} HP)
+            </dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Key Loot: </dt>
+            <dd className="inline">{cleanSpoilerText(menace.keyLoot, spoilerSafe)}</dd>
+          </div>
+        </dl>
+
+        {menace.specialRule && (
+          <div className="callout-crimson flex items-start gap-2 p-2.5 text-xs">
+            <ShieldAlert
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
+              aria-hidden="true"
+            />
+            <span className="font-semibold text-[var(--text-primary)]">
+              Special Rule: {cleanSpoilerText(menace.specialRule, spoilerSafe)}
+            </span>
+          </div>
+        )}
+
+        {menace.missableWarning && (
+          <div className="callout-crimson flex items-start gap-2 p-2.5 text-xs">
+            <AlertTriangle
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
+              aria-hidden="true"
+            />
+            <span className="font-semibold text-[var(--text-primary)]">
+              Missable Warning: {cleanSpoilerText(menace.missableWarning, spoilerSafe)}
+            </span>
+          </div>
+        )}
+
+        {menace.tactics.length > 0 && (
+          <ul className="space-y-1 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5 text-xs text-[var(--text-secondary)]">
+            {menace.tactics.map((tip, idx) => (
+              <li key={idx} className="flex items-start gap-1.5">
+                <span className="font-bold text-[var(--accent-gold-strong)]">•</span>
+                <span>{cleanSpoilerText(tip, spoilerSafe)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <NestedBossToggle
+          enemyId={menace.linkedBestiaryId}
+          toggleKey={`${stepId}::${menace.id}::boss::${menace.linkedBestiaryId}`}
+          spoilerSafe={spoilerSafe}
+          expandedDossiers={expandedDossiers}
+          onToggleDossier={onToggleDossier}
+        />
+      </div>
+    );
+  }
+
+  // 4. Side Quest Chain Briefing
+  const sq = QUESTS_BY_ID.get(id);
+  if (sq) {
+    const chainName = cleanSpoilerText(sq.chain, spoilerSafe);
+    return (
+      <div
+        id={panelId}
+        role="region"
+        aria-label={`Side quest briefing for ${chainName}`}
+        className="xv-folio-elevated space-y-2 border-l-4 border-l-[var(--accent-astral)] p-3.5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              <span className="rounded-[2px] border border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-astral-strong)]">
+                Side Quest Chain · {sq.questCount} {sq.questCount === 1 ? 'Quest' : 'Quests'}
+              </span>
+              <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--text-secondary)]">
+                {sq.region} · Starts {sq.chapterStart}
+              </span>
+            </div>
+            <h4 className="font-display text-sm font-bold text-[var(--text-primary)] sm:text-base">
+              {chainName}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={`Collapse ${chainName} briefing`}
+            className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        {sq.cutoffNote && (
+          <div className="callout-crimson flex items-start gap-2 p-2.5 text-xs">
+            <AlertTriangle
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
+              aria-hidden="true"
+            />
+            <span className="font-semibold text-[var(--text-primary)]">
+              Cutoff Warning: {cleanSpoilerText(sq.cutoffNote, spoilerSafe)}
+            </span>
+          </div>
+        )}
+
+        <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Giver: </dt>
+            <dd className="inline">{cleanSpoilerText(sq.giver, spoilerSafe)}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--accent-gold-strong)]">Key Rewards: </dt>
+            <dd className="inline text-[var(--text-primary)]">
+              {cleanSpoilerText(sq.keyRewards, spoilerSafe)}
+            </dd>
+          </div>
+        </dl>
+
+        <p className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+          <strong className="text-[var(--text-primary)]">Walkthrough Summary: </strong>
+          {cleanSpoilerText(sq.walkthroughSummary, spoilerSafe)}
+        </p>
+
+        {sq.linkedBestiaryId && !stepIntelIdSet.has(sq.linkedBestiaryId) && (
+          <NestedBossToggle
+            enemyId={sq.linkedBestiaryId}
+            toggleKey={`${stepId}::${sq.id}::boss::${sq.linkedBestiaryId}`}
+            spoilerSafe={spoilerSafe}
+            expandedDossiers={expandedDossiers}
+            onToggleDossier={onToggleDossier}
+          />
+        )}
+      </div>
+    );
+  }
+
+  // 5. Hunt Milestone Briefing
+  const hunt = HUNTS_BY_ID.get(id);
+  if (hunt) {
+    const huntName = cleanSpoilerText(hunt.name, spoilerSafe);
+    return (
+      <div
+        id={panelId}
+        role="region"
+        aria-label={`Hunt briefing for ${huntName}`}
+        className="xv-folio-elevated space-y-2 border-l-4 border-l-[var(--accent-astral)] p-3.5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              <span className="rounded-[2px] border border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tabular-nums text-[var(--accent-astral-strong)]">
+                Rank {hunt.rankRequired} Hunt · Lv. {hunt.level} · {hunt.stars}★
+              </span>
+              <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--text-secondary)]">
+                {hunt.region}
+              </span>
+            </div>
+            <h4 className="font-display text-sm font-bold text-[var(--text-primary)] sm:text-base">
+              {huntName}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={`Collapse ${huntName} briefing`}
+            className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Target: </dt>
+            <dd className="inline">{cleanSpoilerText(hunt.target, spoilerSafe)}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Outpost: </dt>
+            <dd className="inline">{cleanSpoilerText(hunt.outpost, spoilerSafe)}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--accent-gold-strong)]">Reward: </dt>
+            <dd className="inline text-[var(--text-primary)]">
+              {cleanSpoilerText(hunt.reward, spoilerSafe)}
+            </dd>
+          </div>
+        </dl>
+
+        <p className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+          {cleanSpoilerText(hunt.notes, spoilerSafe)}
+        </p>
+
+        {hunt.linkedBestiaryId && !stepIntelIdSet.has(hunt.linkedBestiaryId) && (
+          <NestedBossToggle
+            enemyId={hunt.linkedBestiaryId}
+            toggleKey={`${stepId}::${hunt.id}::boss::${hunt.linkedBestiaryId}`}
+            spoilerSafe={spoilerSafe}
+            expandedDossiers={expandedDossiers}
+            onToggleDossier={onToggleDossier}
+          />
+        )}
+      </div>
+    );
+  }
+
+  // 6. Datalog Archive Pickup Dossier
+  const log = LOGS_BY_ID.get(id);
+  if (log) {
+    const logTitle = cleanSpoilerText(log.title, spoilerSafe);
+    return (
+      <div
+        id={panelId}
+        role="region"
+        aria-label={`Datalog pickup dossier for ${logTitle}`}
+        className={`xv-folio-elevated space-y-2 border-l-4 p-3.5 ${
+          log.missable
+            ? 'border-l-[var(--accent-crimson)]'
+            : 'border-l-[var(--accent-astral)]'
+        }`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              <span className="rounded-[2px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-astral-strong)]">
+                Datalog · {log.category}
+              </span>
+              <span
+                className={`rounded-[2px] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider ${
+                  log.missable
+                    ? 'bg-[var(--accent-crimson)] text-[var(--accent-crimson-ink)]'
+                    : 'border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                }`}
+              >
+                {log.chapterWindow}
+              </span>
+            </div>
+            <h4 className="font-display text-sm font-bold text-[var(--text-primary)] sm:text-base">
+              {logTitle}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={`Collapse ${logTitle} dossier`}
+            className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+          <strong className="text-[var(--text-primary)]">Exact Pickup Location: </strong>
+          {cleanSpoilerText(log.location, spoilerSafe)}
+        </p>
+      </div>
+    );
+  }
+
+  // 7. Recipe Dossier
+  const recipe = RECIPES_BY_ID.get(id);
+  if (recipe) {
+    const recipeName = cleanSpoilerText(recipe.name, spoilerSafe);
+    return (
+      <div
+        id={panelId}
+        role="region"
+        aria-label={`Recipe dossier for ${recipeName}`}
+        className={`xv-folio-elevated space-y-2 border-l-4 p-3.5 ${
+          recipe.missable ? 'border-l-[var(--accent-crimson)]' : 'border-l-[var(--accent-gold)]'
+        }`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-gold-strong)]">
+                <Utensils className="h-3 w-3" aria-hidden="true" />
+                <span>Recipe · {recipe.category}</span>
+              </span>
+              {recipe.missable && (
+                <span className="rounded-[2px] bg-[var(--accent-crimson)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-crimson-ink)]">
+                  Missable
+                </span>
+              )}
+            </div>
+            <h4 className="font-display text-sm font-bold text-[var(--text-primary)] sm:text-base">
+              {recipeName}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={`Collapse ${recipeName} dossier`}
+            className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
+          <div>
+            <dt className="inline font-semibold text-[var(--accent-gold-strong)]">Effects: </dt>
+            <dd className="inline text-[var(--text-primary)]">
+              {cleanSpoilerText(recipe.effects, spoilerSafe)}
+            </dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Ingredients: </dt>
+            <dd className="inline">{cleanSpoilerText(recipe.ingredients, spoilerSafe)}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Unlock Method: </dt>
+            <dd className="inline">{cleanSpoilerText(recipe.unlockMethod, spoilerSafe)}</dd>
+          </div>
+        </dl>
+      </div>
+    );
+  }
+
+  // 8. Fish Dossier
+  const fish = FISH_BY_ID.get(id);
+  if (fish) {
+    const fishName = cleanSpoilerText(fish.name, spoilerSafe);
+    return (
+      <div
+        id={panelId}
+        role="region"
+        aria-label={`Fishing dossier for ${fishName}`}
+        className="xv-folio-elevated space-y-2 border-l-4 border-l-[var(--accent-astral)] p-3.5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-astral-strong)]">
+                <Fish className="h-3 w-3" aria-hidden="true" />
+                <span>
+                  {fish.difficulty} · {fish.region}
+                </span>
+              </span>
+            </div>
+            <h4 className="font-display text-sm font-bold text-[var(--text-primary)] sm:text-base">
+              {fishName}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={`Collapse ${fishName} dossier`}
+            className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Fishing Spot: </dt>
+            <dd className="inline">{cleanSpoilerText(fish.spot, spoilerSafe)}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Time / Weather: </dt>
+            <dd className="inline">{fish.timeOrWeather}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--accent-gold-strong)]">Best Lure: </dt>
+            <dd className="inline text-[var(--text-primary)]">{fish.bestLure}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Angler Notes: </dt>
+            <dd className="inline">{cleanSpoilerText(fish.notes, spoilerSafe)}</dd>
+          </div>
+        </dl>
+      </div>
+    );
+  }
+
+  // 9. DLC Episode Dossier
+  const dlc = DLC_BY_ID.get(id);
+  if (dlc) {
+    const dlcTitle = cleanSpoilerText(dlc.title, spoilerSafe);
+    return (
+      <div
+        id={panelId}
+        role="region"
+        aria-label={`DLC episode dossier for ${dlcTitle}`}
+        className="xv-folio-elevated space-y-2 border-l-4 border-l-[var(--accent-gold)] p-3.5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-gold-strong)]">
+                <Trophy className="h-3 w-3" aria-hidden="true" />
+                <span>DLC Episode · {dlc.trophyCount} Trophies</span>
+              </span>
+              <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--text-secondary)]">
+                {dlc.bundledInRoyal ? 'Included in Royal / Windows' : 'Sold Separately'}
+              </span>
+            </div>
+            <h4 className="font-display text-sm font-bold text-[var(--text-primary)] sm:text-base">
+              {dlcTitle}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={`Collapse ${dlcTitle} dossier`}
+            className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Safe Play Point: </dt>
+            <dd className="inline">
+              {cleanSpoilerText(dlc.safePlayPoint, spoilerSafe)} (Spoiler Risk: {dlc.spoilerRisk})
+            </dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--accent-gold-strong)]">
+              Carryover Rewards:{' '}
+            </dt>
+            <dd className="inline text-[var(--text-primary)]">
+              {cleanSpoilerText(dlc.mainRewards, spoilerSafe)}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="callout-gold p-2.5 text-xs text-[var(--text-primary)]">
+          <strong>Missables &amp; Rank Note: </strong>
+          {cleanSpoilerText(dlc.missableOrRankNote, spoilerSafe)}
+        </div>
+
+        <ul className="space-y-1 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5 text-xs text-[var(--text-secondary)]">
+          {dlc.checklistSummary.map((line, idx) => (
+            <li key={idx}>• {cleanSpoilerText(line, spoilerSafe)}</li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  // 10. Achievement / Trophy Dossier
+  const ach = ACHIEVEMENTS_BY_ID.get(id);
+  if (ach) {
+    const achName = cleanSpoilerText(ach.name, spoilerSafe);
+    const condition = spoilerSafe
+      ? cleanSpoilerText(ach.conditionSafe, true)
+      : (ach.conditionReal ?? ach.conditionSafe);
+    return (
+      <div
+        id={panelId}
+        role="region"
+        aria-label={`Achievement briefing for ${achName}`}
+        className={`xv-folio-elevated space-y-2 border-l-4 p-3.5 ${
+          ach.missable ? 'border-l-[var(--accent-crimson)]' : 'border-l-[var(--accent-gold)]'
+        }`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <div className="min-w-0 flex-1">
+            <div className="mb-1 flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-gold-strong)]">
+                <Trophy className="h-3 w-3" aria-hidden="true" />
+                <span>{ach.pack}</span>
+              </span>
+              {ach.missable && (
+                <span className="rounded-[2px] bg-[var(--accent-crimson)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-crimson-ink)]">
+                  Missable
+                </span>
+              )}
+            </div>
+            <h4 className="font-display text-sm font-bold text-[var(--text-primary)] sm:text-base">
+              {achName}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={`Collapse ${achName} briefing`}
+            className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <dl className="space-y-1 text-xs text-[var(--text-secondary)]">
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Condition: </dt>
+            <dd className="inline">{condition}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--accent-gold-strong)]">Guide Tip: </dt>
+            <dd className="inline text-[var(--text-primary)]">
+              {cleanSpoilerText(ach.guideTip, spoilerSafe)}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    );
+  }
+
+  return null;
+}
+
+export function ChaptersWalkthroughView({
+  pendingAnchorId,
+  onClearAnchor,
+}: ChaptersWalkthroughViewProps) {
+  const {
+    state,
+    isChecked,
+    toggleChecked,
+    setActiveChapter,
+    setRouteBookmark,
+    setHideCompleted,
+  } = useGuideProgress();
+  const [showFlowSvg, setShowFlowSvg] = useState(false);
+  const [expandedDossiers, setExpandedDossiers] = useState<Record<string, boolean>>({});
+
+  const toggleDossier = useCallback((key: string) => {
+    setExpandedDossiers((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  }, []);
+
+  const spoilerSafe = state.preferences.spoilerSafe;
+  const hideCompleted = state.preferences.hideCompleted;
+  const activeChapterNum = state.preferences.activeChapter;
+
+  const chapter = useMemo(
+    () =>
+      CHAPTERS_WALKTHROUGH.find((c) => c.chapter === activeChapterNum) ?? CHAPTERS_WALKTHROUGH[0]!,
+    [activeChapterNum],
+  );
+
+  // Ensure jumped-to anchor is visible even if Hide Completed is active
+  useEffect(() => {
+    if (!pendingAnchorId) return;
+    if (hideCompleted && isChecked(pendingAnchorId)) {
+      setHideCompleted(false);
+    }
+    const timer = window.setTimeout(() => {
+      scrollAndFocusElement(pendingAnchorId);
+      onClearAnchor();
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [pendingAnchorId, hideCompleted, isChecked, setHideCompleted, onClearAnchor, activeChapterNum]);
+
+  const completedInChapter = chapter.steps.filter((s) => isChecked(s.id)).length;
+  const chapterPercent = Math.round((completedInChapter / chapter.steps.length) * 100);
+  const visibleSteps = hideCompleted
+    ? chapter.steps.filter((s) => !isChecked(s.id))
+    : chapter.steps;
+  const umbraBanner = getUmbraStatusBanner(chapter.umbraStatus);
+
+  const chapterTitle = spoilerSafe
+    ? cleanSpoilerText(chapter.safeTitle, true)
+    : chapter.realTitle;
+
+  return (
+    <div className="space-y-5">
+      {/* CHAPTER 1-15 WAI-ARIA TABLIST */}
+      <section className="xv-folio p-3.5 sm:p-4">
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-base font-bold uppercase tracking-wide text-[var(--text-primary)]">
+            Chapters 1–15 Chronological Walkthrough
+          </h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-expanded={showFlowSvg}
+              onClick={() => setShowFlowSvg((prev) => !prev)}
+              className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
+            >
+              <MapIcon
+                className="h-3.5 w-3.5 text-[var(--accent-gold-strong)]"
+                aria-hidden="true"
+              />
+              <span>Umbra &amp; Cutoff Flow Map</span>
+              {showFlowSvg ? (
+                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              aria-pressed={hideCompleted}
+              onClick={() => setHideCompleted(!hideCompleted)}
+              className={`xv-touch-target inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                hideCompleted
+                  ? 'border-[var(--accent-astral)] bg-[var(--accent-astral)] text-[var(--accent-astral-ink)]'
+                  : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
+              }`}
+            >
+              <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Hide Completed</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Select Chapter 1 through 15"
+          onKeyDown={(e) =>
+            handleTabListKeyDown(
+              e,
+              CHAPTER_TAB_IDS,
+              String(chapter.chapter),
+              (next) => setActiveChapter(Number(next)),
+              'chapter',
+            )
+          }
+          className="flex flex-wrap gap-1.5"
+        >
+          {CHAPTERS_WALKTHROUGH.map((c) => {
+            const selected = c.chapter === chapter.chapter;
+            const chDone = c.steps.every((s) => isChecked(s.id));
+            const hasCutoff = CHAPTER_CUTOFF_SET.has(c.chapter);
+            return (
+              <button
+                key={c.chapter}
+                id={`chapter-tab-${c.chapter}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls="chapter-tabpanel"
+                aria-label={`Chapter ${c.chapter}${hasCutoff ? ' (Missable Cutoff)' : ''}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActiveChapter(c.chapter)}
+                className={`xv-touch-target relative inline-flex items-center gap-1 rounded-[3px] border px-2.5 py-1.5 font-hud text-xs font-bold uppercase tracking-wider tabular-nums transition-colors ${
+                  selected
+                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]'
+                    : chDone
+                      ? 'border-[var(--accent-emerald-strong)] bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald-strong)]'
+                      : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
+                }`}
+              >
+                <span>C{c.chapter}</span>
+                {hasCutoff && (
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      selected
+                        ? 'bg-[var(--accent-gold-ink)]'
+                        : 'bg-[var(--accent-crimson-strong)] ring-1 ring-[var(--bg-surface)]'
+                    }`}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {showFlowSvg && (
+          <div className="mt-4">
+            <ChapterPonrFlowSvg />
+          </div>
+        )}
+      </section>
+
+      {/* ACTIVE CHAPTER PANEL */}
+      <div
+        id="chapter-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`chapter-tab-${chapter.chapter}`}
+        className="space-y-4"
+      >
+        {/* Chapter Hero Plate */}
+        <section id={`chapter-${chapter.chapter}`} className="xv-folio xv-crest-rule overflow-hidden">
+          <EosHighwayBanner chapter={chapter.chapter} className="h-20 w-full sm:h-24" />
+          <div className="space-y-3 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold)] px-2 py-0.5 font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-ink)]">
+                  {chapter.chapterCode}
+                </span>
+                <span
+                  className={`rounded-[2px] border px-2 py-0.5 font-hud text-xs font-bold uppercase tracking-wider ${umbraBanner.classes}`}
+                >
+                  {umbraBanner.label}
+                </span>
+              </div>
+              <span className="font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
+                {completedInChapter} / {chapter.steps.length} Steps ({chapterPercent}%)
+              </span>
+            </div>
+
+            <div>
+              <h3 className="font-display text-lg font-bold tracking-wide text-[var(--text-primary)] sm:text-xl">
+                {chapterTitle}
+              </h3>
+              <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-astral-strong)]">
+                {chapter.regions}
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {cleanSpoilerText(chapter.summary, spoilerSafe)}
+              </p>
+            </div>
+
+            <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-inset)]">
+              <div
+                className="h-full bg-[var(--accent-gold)] transition-all"
+                style={{ width: `${chapterPercent}%` }}
+              />
+            </div>
+
+            {chapter.cutoffWarning && (
+              <div className="callout-crimson flex items-start gap-2.5 p-3.5 text-sm">
+                <ShieldAlert
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
+                  aria-hidden="true"
+                />
+                <p className="font-medium text-[var(--text-primary)]">
+                  {cleanSpoilerText(chapter.cutoffWarning, spoilerSafe)}
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* STEP CARDS (100% ZERO-REDIRECT INLINE COLLAPSIBLE DOSSIERS) */}
+        {visibleSteps.length === 0 ? (
+          <div className="xv-folio p-6 text-center text-sm text-[var(--text-secondary)]">
+            Every step in {chapter.chapterCode} is checked off! Toggle “Hide Completed” off to review
+            completed steps, or advance to the next chapter below.
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {visibleSteps.map((step) => {
+              const stepDone = isChecked(step.id);
+              const badge = getStepKindBadge(step.kind);
+              const bookmarkKey = `ch-${chapter.chapter}:${step.id}`;
+              const isBookmarked = state.preferences.routeBookmark === bookmarkKey;
+              const displayTitle = spoilerSafe
+                ? cleanSpoilerText(step.safeTitle ?? step.title, true)
+                : step.title;
+
+              const { checkIds, intelIds, intelIdSet } = collectStepInlineIntel(step);
+              const openCheckIds = checkIds.filter((cid) =>
+                Boolean(expandedDossiers[`${step.id}::${cid}`]),
+              );
+              const openIntelIds = intelIds.filter((iid) =>
+                Boolean(expandedDossiers[`${step.id}::${iid}`]),
+              );
+
+              return (
+                <article
+                  key={step.id}
+                  id={step.id}
+                  className={`xv-folio p-4 sm:p-5 ${
+                    step.kind === 'cutoff' || step.missable
+                      ? 'border-l-4 border-l-[var(--accent-crimson)]'
+                      : ''
+                  }`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`rounded-[2px] border px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider ${badge.classes}`}
+                        >
+                          {badge.label}
+                        </span>
+                        <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                          {step.region}
+                        </span>
+                      </div>
+                      <XvCheckbox
+                        checked={stepDone}
+                        onChange={() => toggleChecked(step.id)}
+                        label={displayTitle}
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-pressed={isBookmarked}
+                      onClick={() => setRouteBookmark(isBookmarked ? '' : bookmarkKey)}
+                      className={`xv-touch-target inline-flex shrink-0 items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                        isBookmarked
+                          ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]'
+                          : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]'
+                      }`}
+                    >
+                      <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+                    </button>
+                  </div>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {cleanSpoilerText(step.details, spoilerSafe)}
+                  </p>
+
+                  {step.tactics && step.tactics.length > 0 && (
+                    <ul className="mt-3 space-y-1.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                      {step.tactics.map((tip, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <AlertTriangle
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-gold-strong)]"
+                            aria-hidden="true"
+                          />
+                          <span>{cleanSpoilerText(tip, spoilerSafe)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {/* Inline checkIds sub-pills with in-place collapsible dossier toggles (ZERO redirects) */}
+                  {checkIds.length > 0 && (
+                    <div className="mt-3 space-y-2">
+                      <p className="font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                        Linked Trackable Checkoffs — Expand Chevron for Inline Briefing
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {checkIds.map((cid) => {
+                          const cidDone = isChecked(cid);
+                          const cidLabel = getCheckPillLabel(cid, spoilerSafe);
+                          const canExpand = hasInlineDossier(cid);
+                          const dossierKey = `${step.id}::${cid}`;
+                          const isOpen = Boolean(expandedDossiers[dossierKey]);
+                          const panelId = `dossier-${step.id}-${cid}`;
+
+                          return (
+                            <div
+                              key={cid}
+                              className="inline-flex max-w-full items-stretch overflow-hidden rounded-[3px] border border-[var(--border-control)] bg-[var(--bg-inset)]"
+                            >
+                              <button
+                                type="button"
+                                aria-pressed={cidDone}
+                                onClick={() => toggleChecked(cid)}
+                                className={`xv-touch-target inline-flex min-w-0 items-center gap-1.5 px-2.5 py-1.5 text-left text-xs font-medium transition-colors ${
+                                  cidDone
+                                    ? 'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald-strong)]'
+                                    : 'text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
+                                }`}
+                              >
+                                <span
+                                  aria-hidden="true"
+                                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] border ${
+                                    cidDone
+                                      ? 'border-[var(--accent-emerald-strong)] bg-[var(--accent-emerald-strong)] text-[var(--bg-surface)]'
+                                      : 'border-[var(--border-control)] bg-[var(--bg-surface)] text-transparent'
+                                  }`}
+                                >
+                                  <Check className="h-3 w-3 stroke-[3]" />
+                                </span>
+                                <span className="truncate">{cidLabel}</span>
+                              </button>
+                              {canExpand && (
+                                <button
+                                  type="button"
+                                  aria-expanded={isOpen}
+                                  aria-controls={panelId}
+                                  aria-label={`${isOpen ? 'Hide' : 'Show'} inline briefing for ${cidLabel}`}
+                                  title={`${isOpen ? 'Hide' : 'Show'} inline briefing`}
+                                  onClick={() => toggleDossier(dossierKey)}
+                                  className={`xv-touch-target inline-flex shrink-0 items-center justify-center border-l border-[var(--border-control)] px-2 transition-colors ${
+                                    isOpen
+                                      ? 'bg-[var(--accent-astral)] text-[var(--accent-astral-ink)]'
+                                      : 'bg-[var(--bg-elevated)] text-[var(--accent-astral-strong)] hover:bg-[var(--accent-astral-soft)]'
+                                  }`}
+                                >
+                                  {isOpen ? (
+                                    <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                                  ) : (
+                                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                                  )}
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {openCheckIds.length > 0 && (
+                        <div className="space-y-2.5 pt-1">
+                          {openCheckIds.map((cid) => (
+                            <InlineDossierCard
+                              key={cid}
+                              id={cid}
+                              panelId={`dossier-${step.id}-${cid}`}
+                              stepId={step.id}
+                              stepIntelIdSet={intelIdSet}
+                              spoilerSafe={spoilerSafe}
+                              expandedDossiers={expandedDossiers}
+                              onToggleDossier={toggleDossier}
+                              onClose={() => toggleDossier(`${step.id}::${cid}`)}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Inline Field Intel Dossier Toggles (Enemies + non-checkId Linked Briefings) */}
+                  {intelIds.length > 0 && (
+                    <div className="mt-3 space-y-2.5 border-t border-[var(--border-subtle)] pt-3">
+                      <div className="flex flex-wrap gap-2">
+                        {intelIds.map((iid) => {
+                          const meta = getIntelButtonMeta(iid, spoilerSafe);
+                          if (!meta) return null;
+                          const dossierKey = `${step.id}::${iid}`;
+                          const isOpen = Boolean(expandedDossiers[dossierKey]);
+                          const panelId = `dossier-${step.id}-${iid}`;
+
+                          return (
+                            <button
+                              key={iid}
+                              type="button"
+                              aria-expanded={isOpen}
+                              aria-controls={panelId}
+                              onClick={() => toggleDossier(dossierKey)}
+                              className={`xv-touch-target inline-flex max-w-full items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-left text-xs font-semibold transition-colors ${
+                                isOpen
+                                  ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-soft)] text-[var(--text-primary)]'
+                                  : `border-[var(--border-control)] bg-[var(--bg-elevated)] hover:border-[var(--accent-gold)] ${meta.accentClasses}`
+                              }`}
+                            >
+                              {meta.icon === 'enemy' && (
+                                <Swords
+                                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              {meta.icon === 'arm' && (
+                                <Crown
+                                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold-strong)]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              {meta.icon === 'quest' && (
+                                <ScrollText
+                                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-astral-strong)]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              {meta.icon === 'log' && (
+                                <BookOpen
+                                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-astral-strong)]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <span>{meta.label}</span>
+                              {isOpen ? (
+                                <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              ) : (
+                                <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {openIntelIds.length > 0 && (
+                        <div className="space-y-2.5">
+                          {openIntelIds.map((iid) => (
+                            <InlineDossierCard
+                              key={iid}
+                              id={iid}
+                              panelId={`dossier-${step.id}-${iid}`}
+                              stepId={step.id}
+                              stepIntelIdSet={intelIdSet}
+                              spoilerSafe={spoilerSafe}
+                              expandedDossiers={expandedDossiers}
+                              onToggleDossier={toggleDossier}
+                              onClose={() => toggleDossier(`${step.id}::${iid}`)}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Prev / Next Chapter Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button
+            type="button"
+            disabled={chapter.chapter <= 1}
+            onClick={() => setActiveChapter(chapter.chapter - 1)}
+            className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold disabled:opacity-45 sm:text-sm"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Previous Chapter</span>
+          </button>
+          <button
+            type="button"
+            disabled={chapter.chapter >= 15}
+            onClick={() => setActiveChapter(chapter.chapter + 1)}
+            className="xv-regal-cta xv-touch-target inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm disabled:opacity-45"
+          >
+            <span>Next Chapter</span>
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Per-chapter Scratchpad */}
+        <ScratchpadBox
+          noteKey={`ch-${chapter.chapter}-notes`}
+          label={`Chapter ${chapter.chapter} Field Notes`}
+          placeholder={`Track your Chapter ${chapter.chapter} pickups, remaining photos, Cid parts, or boss loadouts…`}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default ChaptersWalkthroughView;

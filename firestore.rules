@@ -1,0 +1,130 @@
+rules_version = '2';
+
+// STANDALONE RULES FOR FFXV-Guide (slug: ff15) ONLY.
+// WARNING: NEVER deploy or paste this standalone file over a shared Firebase project's live rules!
+// Shared Firebase projects (such as `ff-guides`) host multiple guide apps with distinct schemas.
+// If integrating validFf15Doc() into shared live rules, back up existing rules first and remember
+// overlapping Firestore match blocks are OR-combined: guard wildcard rules with
+// `(guideSlug != 'ff15' || validFf15Doc())` so other guides and collections stay untouched.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validPreferences(p) {
+      return p is map
+        && p.size() <= 8
+        && p.keys().hasOnly([
+          'spoilerSafe',
+          'theme',
+          'platform',
+          'reviewedCutoffs',
+          'activeChapter',
+          'routeBookmark',
+          'hideCompleted',
+          'activeScopes'
+        ])
+        && (!('spoilerSafe' in p) || p.spoilerSafe is bool)
+        && (!('hideCompleted' in p) || p.hideCompleted is bool)
+        && (!('theme' in p) || p.theme in ['dark', 'light'])
+        && (!('platform' in p) || p.platform in ['steam', 'win-store', 'ps4', 'xbox'])
+        && (!('activeChapter' in p) || (p.activeChapter is int && p.activeChapter >= 1 && p.activeChapter <= 15))
+        && (!('routeBookmark' in p) || (p.routeBookmark is string && p.routeBookmark.size() <= 87 && p.routeBookmark.matches('^ch-(1[0-5]|[1-9]):[a-z0-9-]{1,80}$')))
+        && (!('reviewedCutoffs' in p) || (p.reviewedCutoffs is list && p.reviewedCutoffs.size() <= 8 && p.reviewedCutoffs.hasOnly([
+          'cutoff-ch2-bannerman',
+          'cutoff-ch3-pilgrimage',
+          'cutoff-ch8-cor-noodles',
+          'cutoff-ch9-summit',
+          'cutoff-ch10-13-corridor',
+          'cutoff-ch13-verse2-logs',
+          'cutoff-ch14-insomnia',
+          'cutoff-ch15-chapter-select'
+        ])))
+        && (!('activeScopes' in p) || (p.activeScopes is list && p.activeScopes.size() >= 1 && p.activeScopes.size() <= 6 && p.activeScopes.hasOnly([
+          'base',
+          'missable',
+          'postgame',
+          'dlc',
+          'ng-plus',
+          'platform-specific'
+        ])));
+    }
+
+    function validNoteEntry(n, k) {
+      return !(k in n) || (n[k] is string && n[k].size() <= 4000);
+    }
+
+    function validNotes(n) {
+      return n is map
+        && n.size() <= 20
+        && n.keys().hasOnly([
+          'ch-1-notes',
+          'ch-2-notes',
+          'ch-3-notes',
+          'ch-4-notes',
+          'ch-5-notes',
+          'ch-6-notes',
+          'ch-7-notes',
+          'ch-8-notes',
+          'ch-9-notes',
+          'ch-10-notes',
+          'ch-11-notes',
+          'ch-12-notes',
+          'ch-13-notes',
+          'ch-14-notes',
+          'ch-15-notes',
+          'arms-menace-notes',
+          'hunts-quests-notes',
+          'recipes-fishing-notes',
+          'gear-notes',
+          'dlc-trophies-notes'
+        ])
+        && validNoteEntry(n, 'ch-1-notes')
+        && validNoteEntry(n, 'ch-2-notes')
+        && validNoteEntry(n, 'ch-3-notes')
+        && validNoteEntry(n, 'ch-4-notes')
+        && validNoteEntry(n, 'ch-5-notes')
+        && validNoteEntry(n, 'ch-6-notes')
+        && validNoteEntry(n, 'ch-7-notes')
+        && validNoteEntry(n, 'ch-8-notes')
+        && validNoteEntry(n, 'ch-9-notes')
+        && validNoteEntry(n, 'ch-10-notes')
+        && validNoteEntry(n, 'ch-11-notes')
+        && validNoteEntry(n, 'ch-12-notes')
+        && validNoteEntry(n, 'ch-13-notes')
+        && validNoteEntry(n, 'ch-14-notes')
+        && validNoteEntry(n, 'ch-15-notes')
+        && validNoteEntry(n, 'arms-menace-notes')
+        && validNoteEntry(n, 'hunts-quests-notes')
+        && validNoteEntry(n, 'recipes-fishing-notes')
+        && validNoteEntry(n, 'gear-notes')
+        && validNoteEntry(n, 'dlc-trophies-notes');
+    }
+
+    function validFf15Doc() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['checked', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.keys().hasOnly(['checked', 'notes', 'preferences', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.guideSlug == 'ff15'
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && data.checked is map
+        && data.checked.size() <= 320
+        && (data.checked.size() == 0 || data.checked.values().hasOnly([true]))
+        && data.updatedAt == request.time
+        && (!('notes' in data) || validNotes(data.notes))
+        && (!('preferences' in data) || validPreferences(data.preferences));
+    }
+
+    match /users/{userId}/guides/ff15 {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validFf15Doc();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

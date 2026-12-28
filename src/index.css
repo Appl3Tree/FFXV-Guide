@@ -1,0 +1,259 @@
+@import '@fontsource/cinzel/latin-700.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   HIGHWAY TOURING VELLUM (Light Theme)
+   WCAG 2.1 AA >= 4.5:1 text & >= 3.0:1 interactive control borders
+   ========================================================================= */
+:root {
+  --bg-ground: #f5f1e6;
+  --bg-header: #ebe4d5;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f0eadc;
+  --bg-inset: #e5decb;
+
+  --text-primary: #111827;     /* 17.7:1 on #fff */
+  --text-secondary: #2d3748;   /* 11.8:1 on #fff */
+  --text-muted: #4b5563;       /* 7.56:1 on #fff; 5.88:1 on #e5decb */
+
+  --border-subtle: #cbc1ac;
+  --border-control: #685f50;   /* >= 4.3:1 on #fff / #f0eadc (WCAG 1.4.11) */
+  --border-regal: #7a5814;     /* >= 4.4:1 on #e5decb */
+
+  --accent-astral: #1d4ed8;
+  --accent-astral-strong: #1e40af;  /* 8.7:1 on #fff */
+  --accent-astral-soft: #dbeafe;
+  --accent-astral-ink: #ffffff;     /* 6.70:1 on #1d4ed8 */
+
+  --accent-gold: #8a5b0c;
+  --accent-gold-strong: #714806;    /* 6.9:1 on #f7ecd5 */
+  --accent-gold-soft: #f7ecd5;
+  --accent-gold-ink: #ffffff;       /* 5.58:1 on #8a5b0c */
+
+  --accent-crimson: #be123c;
+  --accent-crimson-strong: #9f1239; /* 6.84:1 on #fce8ee */
+  --accent-crimson-soft: #fce8ee;
+  --accent-crimson-ink: #ffffff;    /* 6.29:1 on #be123c */
+
+  --accent-emerald-strong: #065f46;
+  --accent-emerald-soft: #d1fae5;
+
+  --scrim: rgba(12, 17, 29, 0.72);
+  --xv-header-height: 58px;
+}
+
+/* =========================================================================
+   LUCIAN NIGHT DRIVE (Dark Theme — Default)
+   ========================================================================= */
+.dark {
+  --bg-ground: #090d16;
+  --bg-header: #0c1220;
+  --bg-surface: #101726;
+  --bg-elevated: #162035;
+  --bg-inset: #0b101b;
+
+  --text-primary: #f1f5fb;     /* 16.4:1 on #101726 */
+  --text-secondary: #cbd5e1;   /* 11.7:1 on #101726 */
+  --text-muted: #94a3b8;       /* 6.67:1 on #101726; 5.95:1 on #162035 */
+
+  --border-subtle: #24324d;
+  --border-control: #5c7194;   /* >= 3.65:1 on #101726 / #162035 (WCAG 1.4.11) */
+  --border-regal: #9a7838;     /* >= 4.2:1 on #0b101b */
+
+  --accent-astral: #2563eb;
+  --accent-astral-strong: #60a5fa;  /* 7.05:1 on #101726 */
+  --accent-astral-soft: rgba(37, 99, 235, 0.18);
+  --accent-astral-ink: #ffffff;     /* 5.17:1 on #2563eb */
+
+  --accent-gold: #d4a44c;
+  --accent-gold-strong: #ecc373;    /* 10.1:1 on #101726 */
+  --accent-gold-soft: rgba(212, 164, 76, 0.16);
+  --accent-gold-ink: #0a0e17;       /* 8.85:1 on #d4a44c */
+
+  --accent-crimson: #be123c;
+  --accent-crimson-strong: #fb7185; /* 6.45:1 on #101726 */
+  --accent-crimson-soft: rgba(190, 18, 60, 0.2);
+  --accent-crimson-ink: #fff5f7;    /* 5.88:1 on #be123c */
+
+  --accent-emerald-strong: #34d399;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.16);
+
+  --scrim: rgba(4, 7, 13, 0.82);
+}
+
+html {
+  background-color: var(--bg-ground);
+  color: var(--text-primary);
+  scroll-padding-top: calc(var(--xv-header-height, 58px) + 18px);
+}
+
+body {
+  background-color: var(--bg-ground);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Subtle nocturnal starlight & Regalia dashboard pinstripe in Dark Mode (no GPU backing bloat) */
+.dark body {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.11) 0%, transparent 44%),
+    radial-gradient(circle at 84% 8%, rgba(212, 164, 76, 0.08) 0%, transparent 38%);
+}
+
+select option {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Sharp Lucian Regal Folio Plates — zero backdrop-filter so <select> never occludes */
+.xv-folio {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.xv-folio-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+}
+
+.xv-crest-rule {
+  position: relative;
+}
+
+.xv-crest-rule::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+  background: linear-gradient(90deg, var(--accent-astral), var(--accent-gold), var(--accent-crimson));
+  pointer-events: none;
+}
+
+/* Beveled Lucian Royal CTA */
+.xv-regal-cta {
+  background-color: var(--accent-gold);
+  color: var(--accent-gold-ink);
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-regal);
+  border-radius: 3px;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+  transition: filter 140ms ease, transform 140ms ease;
+}
+
+.xv-regal-cta:hover {
+  filter: brightness(1.08);
+}
+
+.xv-control {
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: 3px;
+}
+
+.xv-control::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.xv-btn-ghost {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: 3px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.xv-btn-ghost:hover {
+  border-color: var(--accent-gold);
+}
+
+.xv-btn-active {
+  background-color: var(--accent-astral);
+  color: var(--accent-astral-ink);
+  border: 1px solid var(--accent-astral);
+  border-radius: 3px;
+}
+
+/* Semantic Callouts */
+.callout-crimson {
+  background-color: var(--accent-crimson-soft);
+  border: 1px solid var(--accent-crimson);
+  border-left-width: 4px;
+  border-radius: 3px;
+}
+
+.callout-gold {
+  background-color: var(--accent-gold-soft);
+  border: 1px solid var(--border-regal);
+  border-left-width: 4px;
+  border-radius: 3px;
+}
+
+.callout-astral {
+  background-color: var(--accent-astral-soft);
+  border: 1px solid var(--accent-astral);
+  border-left-width: 4px;
+  border-radius: 3px;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* Mobile 44px touch target enforcement */
+@media (max-width: 639px), (pointer: coarse) {
+  .xv-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  input.xv-control,
+  select.xv-control {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .xv-regal-cta {
+    clip-path: none;
+    border: 2px solid ButtonText;
+  }
+}
