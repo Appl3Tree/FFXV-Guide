@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, BookOpen, Search, Shield, Swords, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Shield,
+  Swords,
+  X,
+} from 'lucide-react';
 import { ENEMY_ALMANAC_TOTAL, FFXV_BESTIARY } from '../../data/bestiary';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
@@ -10,6 +19,8 @@ interface BestiaryViewProps {
   onClearAnchor: () => void;
 }
 
+const PAGE_SIZE = 36;
+
 const CATEGORIES: readonly ('All' | FfxvBestiaryCategory)[] = [
   'All',
   'Story Boss',
@@ -17,8 +28,18 @@ const CATEGORIES: readonly ('All' | FfxvBestiaryCategory)[] = [
   'Menace Boss',
   'Randolph Boss',
   'Missable Foe',
+  'Beast',
+  'Daemon',
+  'Imperial',
+  'DLC Boss',
   'Enemy Family',
 ];
+
+const CATEGORY_COUNTS = new Map<string, number>();
+CATEGORY_COUNTS.set('All', FFXV_BESTIARY.length);
+for (const enemy of FFXV_BESTIARY) {
+  CATEGORY_COUNTS.set(enemy.category, (CATEGORY_COUNTS.get(enemy.category) ?? 0) + 1);
+}
 
 const REGIONS: readonly ('All' | EosRegion)[] = [
   'All',
@@ -47,6 +68,8 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
   const [category, setCategory] = useState<'All' | FfxvBestiaryCategory>('All');
   const [region, setRegion] = useState<'All' | EosRegion>('All');
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [showAll, setShowAll] = useState(false);
 
   const spoilerSafe = state.preferences.spoilerSafe;
 
@@ -55,10 +78,17 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
     setCategory('All');
     setRegion('All');
     setQuery('');
+    const idx = FFXV_BESTIARY.findIndex((e) => e.id === pendingAnchorId);
+    if (idx >= 0) {
+      setPage(Math.floor(idx / PAGE_SIZE) + 1);
+      setShowAll(false);
+    } else {
+      setShowAll(true);
+    }
     const timer = window.setTimeout(() => {
       scrollAndFocusElement(pendingAnchorId);
       onClearAnchor();
-    }, 60);
+    }, 70);
     return () => window.clearTimeout(timer);
   }, [pendingAnchorId, onClearAnchor]);
 
@@ -75,6 +105,15 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
       return true;
     }).map((r) => r.enemy);
   }, [category, region, trimmedQuery, spoilerSafe]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredEnemies.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+
+  const visibleEnemies = useMemo(() => {
+    if (showAll || filteredEnemies.length <= PAGE_SIZE) return filteredEnemies;
+    const start = (safePage - 1) * PAGE_SIZE;
+    return filteredEnemies.slice(start, start + PAGE_SIZE);
+  }, [filteredEnemies, showAll, safePage]);
 
   return (
     <div className="space-y-5">
@@ -110,7 +149,10 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
               type="search"
               value={query}
               maxLength={100}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
               placeholder="Search boss, weakness (Light, Fire, Daggers), break drop, region…"
               aria-label="Search Bestiary entries"
               className="xv-control w-full py-2 pl-9 pr-3 text-sm"
@@ -119,7 +161,10 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
           {query && (
             <button
               type="button"
-              onClick={() => setQuery('')}
+              onClick={() => {
+                setQuery('');
+                setPage(1);
+              }}
               className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -129,7 +174,10 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
           <select
             aria-label="Filter Bestiary by region"
             value={region}
-            onChange={(e) => setRegion(e.target.value as 'All' | EosRegion)}
+            onChange={(e) => {
+              setRegion(e.target.value as 'All' | EosRegion);
+              setPage(1);
+            }}
             className="xv-control xv-touch-target px-3 py-2 text-xs font-semibold sm:text-sm"
           >
             {REGIONS.map((r) => (
@@ -147,20 +195,36 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
                 key={cat}
                 type="button"
                 aria-pressed={category === cat}
-                onClick={() => setCategory(cat)}
+                onClick={() => {
+                  setCategory(cat);
+                  setPage(1);
+                }}
                 className={`xv-touch-target rounded-[3px] border px-2.5 py-1.5 font-hud text-xs font-bold uppercase tracking-wider transition-colors ${
                   category === cat
                     ? 'border-[var(--accent-astral)] bg-[var(--accent-astral)] text-[var(--accent-astral-ink)]'
                     : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
                 }`}
               >
-                {cat === 'All' ? `All · ${FFXV_BESTIARY.length}` : cat}
+                {cat} · {CATEGORY_COUNTS.get(cat) ?? 0}
               </button>
             ))}
           </div>
-          <span className="font-mono text-xs font-semibold tabular-nums text-[var(--text-muted)]">
-            Showing {filteredEnemies.length} / {FFXV_BESTIARY.length}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-mono text-xs font-semibold tabular-nums text-[var(--text-muted)]">
+              Showing {visibleEnemies.length} of {filteredEnemies.length} matched (
+              {FFXV_BESTIARY.length} total)
+            </span>
+            {filteredEnemies.length > PAGE_SIZE && (
+              <button
+                type="button"
+                aria-pressed={showAll}
+                onClick={() => setShowAll((prev) => !prev)}
+                className="xv-btn-ghost xv-touch-target px-2.5 py-1 text-xs font-semibold"
+              >
+                {showAll ? 'Paginate (36/pg)' : `Show All (${filteredEnemies.length})`}
+              </button>
+            )}
+          </div>
         </div>
       </section>
 
@@ -170,8 +234,9 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
           No enemies match your current search or filter settings.
         </div>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
-          {filteredEnemies.map((enemy) => {
+        <>
+          <div className="grid gap-4 lg:grid-cols-2">
+            {visibleEnemies.map((enemy) => {
             const displayName = spoilerSafe
               ? cleanSpoilerText(enemy.spoilerSafeName ?? enemy.name, true)
               : enemy.name;
@@ -306,7 +371,37 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
               </article>
             );
           })}
-        </div>
+          </div>
+
+          {!showAll && totalPages > 1 && (
+            <nav
+              aria-label="Bestiary pagination"
+              className="xv-folio flex flex-wrap items-center justify-between gap-2 p-3.5"
+            >
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold disabled:opacity-45"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Previous</span>
+              </button>
+              <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
+                Page {safePage} / {totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold disabled:opacity-45"
+              >
+                <span>Next</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </nav>
+          )}
+        </>
       )}
     </div>
   );

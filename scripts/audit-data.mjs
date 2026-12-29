@@ -156,12 +156,20 @@ checkIdParity('Royal Arms progressIds parity', arms.map((a) => a.id), progress.A
 check(arms.filter((a) => a.mandatory).length === 7, 'Expected 7 mandatory Royal Arms');
 check(arms.filter((a) => !a.mandatory).length === 6, 'Expected 6 optional Royal Arms');
 
+check(arms.find((a) => a.id === 'arm-04')?.region === 'Cleigne', 'Greyshire Glacial Grotto Royal Arm (arm-04) region must be Cleigne');
+
 const menaces = armsMenace.MENACE_DUNGEONS;
 check(menaces.length === 8, `Expected 8 Menace dungeons, got ${menaces.length}`);
 const menaceIds = checkUniqueIds('Menace Dungeons', menaces);
 checkIdParity('Menace progressIds parity', menaces.map((m) => m.id), progress.ALL_MENACE_IDS);
 check(menaces.find((m) => m.id === 'menace-06')?.floors === 100, 'Steyliff Menace must be 100 floors');
 check(menaces.find((m) => m.id === 'menace-08')?.floors === 60, 'Costlemark Menace must be 60 floors');
+const monolithHavenTotal = menaces.reduce((sum, m) => sum + (m.havenFloors?.length ?? 0), 0);
+check(monolithHavenTotal === 23, `Expected 23 Menace Haven floors/Monoliths total, got ${monolithHavenTotal}`);
+
+const pitiossChambers = armsMenace.PITIOSS_CHAMBERS;
+check(pitiossChambers.length === 9, `Expected 9 Pitioss Ruins chambers, got ${pitiossChambers.length}`);
+const pitiossIds = checkUniqueIds('Pitioss Chambers', pitiossChambers);
 
 // 4. Hunter Ranks (293 stars across 102 hunts), 24 Hunt Milestones, 22 Side Quest Chains
 const ranks = huntsQuests.HUNTER_RANKS;
@@ -184,6 +192,12 @@ const hunts = huntsQuests.HUNT_MILESTONES;
 check(hunts.length === 24, `Expected 24 Hunt Milestones, got ${hunts.length}`);
 const huntIds = checkUniqueIds('Hunt Milestones', hunts);
 checkIdParity('Hunts progressIds parity', hunts.map((h) => h.id), progress.ALL_HUNT_MILESTONE_IDS);
+
+const all102Hunts = huntsQuests.ALL_102_HUNTS;
+check(all102Hunts.length === 102, `Expected 102 Tipster Hunts in ALL_102_HUNTS, got ${all102Hunts.length}`);
+const tipsterHuntIds = checkUniqueIds('All 102 Tipster Hunts', all102Hunts);
+const all102StarSum = all102Hunts.reduce((sum, h) => sum + h.stars, 0);
+check(all102StarSum === 293, `Expected ALL_102_HUNTS star sum === 293, got ${all102StarSum}`);
 
 const quests = huntsQuests.SIDE_QUEST_CHAINS;
 check(quests.length === 22, `Expected 22 Side Quest Chains, got ${quests.length}`);
@@ -210,7 +224,7 @@ check(boatFish.length === 4, `Expected 4 Royal Vessel exclusive fish, got ${boat
 
 // 6. Bestiary
 const enemies = bestiary.FFXV_BESTIARY;
-check(enemies.length >= 55, `Expected 55+ Bestiary entries, got ${enemies.length}`);
+check(enemies.length >= 150, `Expected 150+ Bestiary entries, got ${enemies.length}`);
 const enemyIds = checkUniqueIds('Bestiary', enemies);
 const enemyById = new Map(enemies.map((e) => [e.id, e]));
 check(
@@ -235,6 +249,8 @@ check(/5,624,400/.test(enemyById.get('enemy-adamantoise')?.hp ?? ''), 'Adamantoi
 check(/555,300/.test(enemyById.get('enemy-omega')?.hp ?? ''), 'Omega HP must be 555,300');
 check(/647,900/.test(enemyById.get('enemy-bilrost')?.hp ?? ''), 'Bilröst HP must be 647,900');
 check(/9,100/.test(enemyById.get('enemy-bloodhorn')?.hp ?? ''), 'Bloodhorn HP must be 9,100');
+check(/238,200/.test(enemyById.get('enemy-jabberwock')?.hp ?? ''), 'Jabberwock HP must be 238,200');
+check(enemyById.get('enemy-psychomancer')?.level === '85', 'Insomnia Psychomancer level must be 85');
 check(/Rotten Splinterbone/i.test(enemyById.get('enemy-mictlantecihuatl')?.breakDrop ?? ''), 'Mictlantecihuatl must list Rotten Splinterbone break drop');
 
 // 7. Gear, Datalogs (94 total / 24 missables), Shops (8), Totomostro (13)
@@ -364,6 +380,11 @@ for (const h of hunts) {
     check(enemyIds.has(h.linkedBestiaryId), `Hunt ${h.id}: invalid linkedBestiaryId "${h.linkedBestiaryId}"`);
   }
 }
+for (const th of all102Hunts) {
+  if (th.linkedBestiaryId) {
+    check(enemyIds.has(th.linkedBestiaryId), `Tipster Hunt ${th.id}: invalid linkedBestiaryId "${th.linkedBestiaryId}"`);
+  }
+}
 for (const q of quests) {
   if (q.linkedBestiaryId) {
     check(enemyIds.has(q.linkedBestiaryId), `Side Quest ${q.id}: invalid linkedBestiaryId "${q.linkedBestiaryId}"`);
@@ -393,7 +414,9 @@ for (const [label, ids] of [
   ['Chapter Steps', stepIds],
   ['Royal Arms', armIds],
   ['Menace Dungeons', menaceIds],
+  ['Pitioss Chambers', pitiossIds],
   ['Hunt Milestones', huntIds],
+  ['All 102 Tipster Hunts', tipsterHuntIds],
   ['Side Quest Chains', questIds],
   ['Recipes', recipeIds],
   ['Fish', fishIds],

@@ -28,7 +28,12 @@ import { FFXV_DATALOG_ARCHIVES } from '../../data/gearArchivesShops';
 import { HUNT_MILESTONES, SIDE_QUEST_CHAINS } from '../../data/huntsAndQuests';
 import { getProgressLabel } from '../../data/progressLabels';
 import { KEY_FISH, KEY_RECIPES } from '../../data/recipesAndFishing';
-import { MENACE_DUNGEONS, ROYAL_ARMS } from '../../data/royalArmsAndMenace';
+import {
+  MENACE_DUNGEONS,
+  PITIOSS_CHAMBERS,
+  PITIOSS_PREP_NOTES,
+  ROYAL_ARMS,
+} from '../../data/royalArmsAndMenace';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
 import type {
@@ -647,10 +652,39 @@ function InlineDossierCard({
             </dd>
           </div>
           <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">Haven Camps: </dt>
+            <dd className="inline">{menace.havenFloors.join(' · ')}</dd>
+          </div>
+          <div>
+            <dt className="inline font-semibold text-[var(--text-primary)]">
+              Branch Directions:{' '}
+            </dt>
+            <dd className="inline">{cleanSpoilerText(menace.branchDirections, spoilerSafe)}</dd>
+          </div>
+          <div>
             <dt className="inline font-semibold text-[var(--text-primary)]">Key Loot: </dt>
             <dd className="inline">{cleanSpoilerText(menace.keyLoot, spoilerSafe)}</dd>
           </div>
         </dl>
+
+        {menace.floorLoot.length > 0 && (
+          <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-2.5">
+            <p className="mb-1.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+              Notable Floor-by-Floor Pickups
+            </p>
+            <ul className="space-y-1 text-xs text-[var(--text-secondary)]">
+              {menace.floorLoot.map((loot, idx) => (
+                <li key={idx}>
+                  <span className="font-mono font-semibold text-[var(--text-primary)]">
+                    {loot.floor}:
+                  </span>{' '}
+                  <strong className="text-[var(--accent-gold-strong)]">{loot.item}</strong>
+                  {loot.note ? ` — ${cleanSpoilerText(loot.note, spoilerSafe)}` : ''}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {menace.specialRule && (
           <div className="callout-crimson flex items-start gap-2 p-2.5 text-xs">
@@ -1076,6 +1110,26 @@ function InlineDossierCard({
             <li key={idx}>• {cleanSpoilerText(line, spoilerSafe)}</li>
           ))}
         </ul>
+
+        {dlc.walkthroughSections && dlc.walkthroughSections.length > 0 && (
+          <div className="space-y-2 pt-1">
+            {dlc.walkthroughSections.map((sec, sIdx) => (
+              <div
+                key={sIdx}
+                className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 text-xs"
+              >
+                <p className="mb-1 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                  {cleanSpoilerText(sec.title, spoilerSafe)}
+                </p>
+                <ul className="space-y-1 leading-relaxed text-[var(--text-secondary)]">
+                  {sec.items.map((item, iIdx) => (
+                    <li key={iIdx}>• {cleanSpoilerText(item, spoilerSafe)}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
@@ -1444,6 +1498,149 @@ export function ChaptersWalkthroughView({
                         </li>
                       ))}
                     </ul>
+                  )}
+
+                  {/* Collapsible Inline Dungeon / Pickup / Puzzle Route Guides (ZERO redirects) */}
+                  {step.routeNotes && step.routeNotes.length > 0 && (
+                    <div className="mt-3 space-y-2">
+                      {step.routeNotes.map((note, nIdx) => {
+                        const routeKey = `${step.id}::route::${nIdx}`;
+                        const isRouteOpen = Boolean(expandedDossiers[routeKey]);
+                        const routePanelId = `route-${step.id}-${nIdx}`;
+
+                        return (
+                          <div
+                            key={nIdx}
+                            className="rounded-[3px] border border-[var(--border-control)] bg-[var(--bg-elevated)]"
+                          >
+                            <button
+                              type="button"
+                              aria-expanded={isRouteOpen}
+                              aria-controls={isRouteOpen ? routePanelId : undefined}
+                              onClick={() => toggleDossier(routeKey)}
+                              className="xv-touch-target flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-inset)] sm:text-sm"
+                            >
+                              <span className="inline-flex items-center gap-2">
+                                <MapIcon
+                                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold-strong)]"
+                                  aria-hidden="true"
+                                />
+                                <span>{cleanSpoilerText(note.heading, spoilerSafe)}</span>
+                              </span>
+                              {isRouteOpen ? (
+                                <ChevronUp className="h-4 w-4 shrink-0" aria-hidden="true" />
+                              ) : (
+                                <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+                              )}
+                            </button>
+                            {isRouteOpen && (
+                              <ol
+                                id={routePanelId}
+                                className="list-decimal space-y-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-3 pl-7 pr-3.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm"
+                              >
+                                {note.steps.map((line, lIdx) => (
+                                  <li key={lIdx}>{cleanSpoilerText(line, spoilerSafe)}</li>
+                                ))}
+                              </ol>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Inline 9-Chamber Pitioss Ruins Walkthrough Toggle (Ch. 15 Step 3 — ZERO redirects) */}
+                  {step.linkedPitioss && (
+                    <div className="mt-3 rounded-[3px] border border-[var(--accent-crimson)] bg-[var(--bg-elevated)]">
+                      <button
+                        type="button"
+                        aria-expanded={Boolean(expandedDossiers[`${step.id}::pitioss`])}
+                        aria-controls={
+                          expandedDossiers[`${step.id}::pitioss`]
+                            ? `pitioss-inline-${step.id}`
+                            : undefined
+                        }
+                        onClick={() => toggleDossier(`${step.id}::pitioss`)}
+                        className="xv-touch-target flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold text-[var(--accent-crimson-strong)] transition-colors hover:bg-[var(--bg-inset)] sm:text-sm"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>
+                            Inline Pitioss Ruins — All 9 Chambers Step-by-Step Walkthrough
+                          </span>
+                        </span>
+                        {expandedDossiers[`${step.id}::pitioss`] ? (
+                          <ChevronUp className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        )}
+                      </button>
+                      {expandedDossiers[`${step.id}::pitioss`] && (
+                        <div
+                          id={`pitioss-inline-${step.id}`}
+                          className="space-y-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 text-xs"
+                        >
+                          <div className="callout-crimson p-2.5 font-semibold text-[var(--text-primary)]">
+                            {PITIOSS_PREP_NOTES.exitSaveRule}
+                          </div>
+                          <p className="text-[var(--text-secondary)]">
+                            <strong className="text-[var(--text-primary)]">
+                              Pre-Entry Inventory Caps:{' '}
+                            </strong>
+                            {PITIOSS_PREP_NOTES.inventoryCaps}
+                          </p>
+                          <div className="space-y-2">
+                            {PITIOSS_CHAMBERS.map((chamber) => {
+                              const cKey = `${step.id}::pitioss::${chamber.id}`;
+                              const cOpen = Boolean(expandedDossiers[cKey]);
+                              return (
+                                <div
+                                  key={chamber.id}
+                                  className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+                                >
+                                  <button
+                                    type="button"
+                                    aria-expanded={cOpen}
+                                    onClick={() => toggleDossier(cKey)}
+                                    className="xv-touch-target flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-inset)]"
+                                  >
+                                    <span>
+                                      <span className="font-mono text-[var(--accent-gold-strong)]">
+                                        Chamber {chamber.number}/9:
+                                      </span>{' '}
+                                      {chamber.name}
+                                    </span>
+                                    {cOpen ? (
+                                      <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                    ) : (
+                                      <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                    )}
+                                  </button>
+                                  {cOpen && (
+                                    <div className="space-y-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs text-[var(--text-secondary)]">
+                                      <p className="font-medium text-[var(--text-primary)]">
+                                        {chamber.summary}
+                                      </p>
+                                      <p>
+                                        <strong className="text-[var(--accent-gold-strong)]">
+                                          Key Loot:{' '}
+                                        </strong>
+                                        {chamber.keyPickups}
+                                      </p>
+                                      <ol className="list-decimal space-y-1 pl-4 leading-relaxed">
+                                        {chamber.steps.map((cStep, sIdx) => (
+                                          <li key={sIdx}>{cStep}</li>
+                                        ))}
+                                      </ol>
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   )}
 
                   {/* Inline checkIds sub-pills with in-place collapsible dossier toggles (ZERO redirects) */}

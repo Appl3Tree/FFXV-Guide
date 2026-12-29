@@ -66,14 +66,45 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
     spoilerRisk: 'Low (Ch. 8+)',
     bundledInRoyal: true,
     trophyCount: 7,
-    mainRewards: 'Genji Blade (426 ATK Greatsword) & Rugged Attire carried into the main game',
+    mainRewards: 'Genji Blade (426 ATK Greatsword) & Rugged Attire (500,000+ Score Attack) carried into the main game',
     missableOrRankNote:
-      '48 items (Picker-Upper) and 19 columns (Column Colossus) must ALL be collected/uprooted in a single playthrough! Score Attack requires 1,000,000 points for A New Blademaster—abuse Perfect Guards to keep your 4x multiplier maxed.',
+      'All 48 items (Picker-Upper) and all 19 columns (Column Colossus) must be collected/uprooted in a single playthrough! Score Attack requires 1,000,000 points for A New Blademaster.',
     checklistSummary: [
       'Complete trials on Normal (Shield of the Chosen King) & perform 5 Link-Strikes with Cor (Master and Pupil).',
-      'Collect all 48 items and uproot all 19 stone columns in one run (check alcoves before every boss door).',
-      'Clear Cor’s Final Trial (Transcendence) — stay patient, Parry his standard swings, and dodge his red-glowing Lion’s Roar.',
-      'Score 500,000 and 1,000,000+ in Score Attack (No Pain, No Gain / A New Blademaster).',
+      'Collect all 48 items (check checkpoints: 19 → 26 → 43 → 48) and uproot all 19 stone columns in one run.',
+      'Clear Cor’s Final Trial (Transcendence) — stay close, parry normal swings, and burn Glaive Arts for i-frames during red shield-break mode.',
+      'Score 500,000 (Rugged Attire / No Pain, No Gain) and 1,000,000+ in Score Attack (A New Blademaster).',
+    ],
+    walkthroughSections: [
+      {
+        title: 'All 19 Stone Columns (Column Colossus — Single Run, Uproot Even If Unused)',
+        items: [
+          'Columns 1–5 (Path to Perdition, post-Camp #2 Bulette + Wyvern clearing): 4 along the outer cliffs, 1 shaded inside the cave before crawling through.',
+          'Columns 6–7 (On Wings of Fire — Enkidu arena): 2 inside the arena — uproot BOTH before climbing out.',
+          'Columns 8–10 (Know Thine Enemy — soldier room past pedestal): 3 inside the room.',
+          'Columns 11–12 (Know Thine Enemy — Bandersnatch bridge arena): 2 inside the bridge arena.',
+          'Columns 13–15 (Know Thine Enemy — double-Bulette ledge arena): 2 on the entry side, 1 on the far side by torches/crates.',
+          'Columns 16–18 (Know Thine Enemy): #16 in the post-Camp #3 semicircle hall before the crawlspace; #17 inside the Inannaduru wall-daemon room; #18 on the cliffside beside Item #39 Hi-Potion before the Trial 3 sword.',
+          'Column 19 (Flames of the Smelter — Humbaba arena): 1 inside the arena — uproot BEFORE exiting!',
+        ],
+      },
+      {
+        title: '48 Items Checkpoint Counts (Picker-Upper — Single Run)',
+        items: [
+          '19/48 — End of The Well-Tempered Gladio (before touching Trial 1 sword).',
+          '26/48 — End of Path to Perdition (Item #24 sits on the south ledge above crates; #25 inside the cave with Column 5; #26 by the fallen soldier).',
+          '43/48 — End of Know Thine Enemy before Humbaba (Item #35 at Column 15; #36 hidden UNDERNEATH the wooden bridge; #41 Phoenix Down west up stairs; #42 rock alcove; #43 SW corner).',
+          '48/48 — To Serve as Shield final cave before Gilgamesh (#44–45 on trail/torch; #46–48 inside final cave north/SE/north walls).',
+        ],
+      },
+      {
+        title: 'Score Attack (1,000,000 pts) & Cor’s Final Trial (Transcendence)',
+        items: [
+          'Timers: 10 min per segment (15 min for Trial 3). No saves, no Cor, no pickups; unused items grant end-of-run bonus. Hold Guard ~1s then release to reliably Parry non-red swings toward a 4.0x multiplier, then open boss phases with 4.0x Rage Dual Master (press Attack on timing prompt after Maelstrom — avoid letting it land the killing blow for max bonus).',
+          'Score Attack pacing: ~50k after Hallway 1 → ~180k after Skeleton room → ~300k after Nergal → ~450k after Enkidu → ~600k+ after Bandersnatch bridge → ~800k entering Humbaba → ~850k+ before Gilgamesh.',
+          'Cor’s Final Trial (fixed 3 Potions + 1 Phoenix Down): hug close range so he stops throwing projectiles, parry normal swings (3-hit counter), and burn Glaive Arts for i-frames during his red shield-break mode. Phase 2 loop: parrying his red-prompt move and mashing/holding Attack can lock Cor into a repeating spin cycle.',
+        ],
+      },
     ],
     tags: ['dlc'],
   },
@@ -86,12 +117,30 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
     trophyCount: 7,
     mainRewards: 'Lionheart (Firearm) & Tundra Attire carried into the main game',
     missableOrRankNote:
-      'Dogged Rider (3-star gold ranking on all 3 Snowmobile Time Trials) is the hardest DLC challenge—hold boost smoothly over crests and avoid bumping rocks! Clear Kaiser Behemoth and Aranea’s Intensive Training after finishing the story.',
+      'Dogged Rider (3-star gold on all 3 Snowmobile Time Trials) is the toughest DLC trial—story snowmobile upgrades do NOT carry over! Kaiser Behemoth (Emperor of the Angoris) spawns ONLY at 15:00.',
     checklistSummary: [
-      'Complete Episode Prompto on Normal (Unbreakable Bonds).',
-      'Earn 3 stealth kills (Unseen Assassin), 30 Crackshot kills (Sharp Shooting), and 10 Selfie Shot mid-battle photos (Field Photographer).',
-      'Defeat the Kaiser Behemoth (An Emperor Deposed) in the open snowfield.',
+      'Complete Episode Prompto on Normal (Unbreakable Bonds): grab Lumen Flares in the north side of the defense-node room for Barbarus (Ice → Fire at 50% HP), and hold turret fire on Immortalis’s core then circular drills (no overheat!).',
+      'Earn 3 stealth kills in the opening facility (Unseen Assassin: hall guard, catwalk sniper, nearby patrol), 30 Crackshot kills (Sharp Shooting), and 10 Selfie Shot photos (Field Photographer).',
+      'Rest at Decratom Haven until 15:00 to spawn and fell Kaiser Behemoth (An Emperor Deposed).',
       'Defeat Aranea in Intensive Training (The Dragoonslayer) and earn 3 stars on all 3 Snowmobile Time Trials (Dogged Rider).',
+    ],
+    walkthroughSections: [
+      {
+        title: 'Snowmobile Time Trials — 3-Star Cutoff Times (Dogged Rider)',
+        items: [
+          'Slippery Slalom: 1:12.00 – 1:13.00.',
+          'Avalanche Ambush: 1:25.00 – 1:30.00.',
+          'Snowglide Run: 1:16.00 – 1:17.00.',
+          'Pro Mechanics: Story upgrades do NOT carry over. Mash boost right as the countdown hits "1" for a launch boost, hug yellow speedshards tightly, AVOID ALL RAMPS (airtime slows you down and ruins landings), and try first-person camera for tighter steering.',
+        ],
+      },
+      {
+        title: 'Kaiser Behemoth (15:00 Spawn) & Aranea Intensive Training',
+        items: [
+          'Kaiser Behemoth (Emperor of the Angoris): Rest at Decratom Haven until the top-right clock reads 15:00. Aranea cannot die—combo Starshell + Aranea’s Highwind for 3–4 Crackshots, and grab infinitely respawning Alea Bazookas from the wooden shed aiming straight at its face (green reticle).',
+          'Aranea (Intensive Training — The Dragoonslayer): Shoot her midair with the SMG during Highwind to stun her, rush in with Prompto’s melee blade / Crackshot, and unload Trigger-Happy at point-blank range.',
+        ],
+      },
     ],
     tags: ['dlc'],
   },
@@ -104,12 +153,32 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
     trophyCount: 7,
     mainRewards: 'Spelldaggers (main game weapon) & Unkempt Hair / Attire',
     missableOrRankNote:
-      'Altissian Ambassador (15 documents) is missable within a run—grab all 15 before advancing to the Altar! Play Chapter 3 Verse 2 ("Play Along / Resist") after clearing Verse 1 for the Alternate Ending trophy, then master the Noctis Friendly Match for A+ (A New Protagonist).',
+      'Altissian Ambassador (all 15 documents) is missable within a run—the true point of no return is boarding the boat after the Tigiano defense ("Hop in the boat", when Document #13 spawns)! Clear Verse 1 first to unlock Chapter 3 Verse 2 ("Play Along").',
     checklistSummary: [
-      'Complete Episode Ignis on Normal (A Noble Sacrifice) and collect all 15 Altissian documents (Altissian Ambassador).',
+      'Complete Episode Ignis on Normal (A Noble Sacrifice) and collect all 15 Altissian documents BEFORE boarding the boat (Altissian Ambassador).',
       'Clear 10 Spelldagger kills (Hidden Power), 10 Counterstrike kills (Swift Retaliation), and 100 Total Clarity kills (Master of the Elements).',
-      'Unlock and complete Chapter 3, Verse 2 (Another Path — alternate timeline boss fight!).',
-      'Achieve A+ Rank against Noctis in the Extra Verse Friendly Match (A New Protagonist — rack up Counterstrikes and High Jump/Total Clarity without burning too many items).',
+      'Unlock Chapter 3, Verse 2 (Extra Verse) after Verse 1, choose "Play Along", and finish the alternate ending (Another Path).',
+      'Achieve A+ Rank against Noctis in the Friendly Match at Hammerhead (A New Protagonist — 30+ max combo, finish before 15:00).',
+    ],
+    walkthroughSections: [
+      {
+        title: 'All 15 Altissian Documents (Archive Order — Grab Before "Hop in the Boat"!)',
+        items: [
+          '#1 Proposal for Operation: Tidequeller — Pacente Park (NW), east plaza under black tarp overlooking water. · #2 Petition for MA-X Aureus Changes — Gattodana District (SW), under green tarp in main plaza. · #3 Broken Magitek Core — Madrana Street (central), by crashed dropship.',
+          '#4 Magitek Rifle — East of Pacente Park across canal, north of ruined gondola station by fallen Imperials. · #5 Magitek Appendage — South-central round cathedral, NW balcony (hookshot up). · #6 Magitek Axe — Deutatuo Residential District (NE), near Axeman fight. · #7 Imperial Banner — Deutatuo (NE), near Bannerman.',
+          '#8 Tattered Plushie — East of Erteno Residential border, climb rubble on north side of crashed dropship. · #9 Family Portrait — Tigiano District (SE), table near southern ruined gondola station. · #10 Civilian Evacuation Orders — South-central round cathedral, east balcony (drop from main roof).',
+          '#11 Soldier’s Letter — West of Aracleo border near canal, red bench on south wall of yellow building. · #12 Note from Prompto — Aracleo District, green crate beside resting spot. · #13 Note from Gladiolus — Finangia District, green crate across from resting spot (ONLY spawns once objective says "Hop in the boat"!).',
+          '#14 Letter to Camelia — Strip between Deutatuo & Tigiano near curved overpass; east through arch from gondola station, on north crates. · #15 Bottled Message — NE Tigiano, west of undamaged gondola station in rubble by red-and-white water pole.',
+        ],
+      },
+      {
+        title: 'Verse 2 Dialogue Choices (Another Path) & Noctis Friendly Match (A+)',
+        items: [
+          'Verse 2 (unlocks after clearing Verse 1): Choose "Play Along" to diverge. Fight the Chancellor for 4 minutes, then pick "Risk Your Life" (up to 2x to chip extra HP at the cost of healing items) or "Sacrifice Your Life" (forced on 3rd prompt, or pick immediately — empowers Ignis for 4 min to unlock Another Path). ("Give Up" triggers the 3rd/Game Over ending.)',
+          'Friendly Match vs. Noctis (A+ Rank — A New Protagonist): Requires 30+ max combo and finishing BEFORE Ravus intervenes at 15:00 real-time (unless Noctis is <20% HP). Phase shifts: 80% (Elemancy + Parry), 50% (Armiger — pop a Tech for i-frames!), 25% (Ring of the Lucii — rush close to interrupt).',
+          'Billboard & Corner Loop: When Noctis warps onto the east billboard, hookshot + QTE for 3,000 damage (once). Run to the SW corner fence by the trailer and land a 30+ Flamebound combo when he hits Stasis; when he leaps onto roofs, hug the south wall plants and fire Stormbound Total Clarity near the 3rd-to-last parking spot, resetting west to recharge.',
+        ],
+      },
     ],
     tags: ['dlc', 'missable'],
   },
@@ -122,12 +191,37 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
     trophyCount: 7,
     mainRewards: 'Rakshasa Blade (Sword) & Ardyn’s Ensemble carried into the main game',
     missableOrRankNote:
-      'SOLD SEPARATELY from Royal & Windows Editions! Top rank for Return of the Founder King is A+ ("Absolutely Astounding")—achievable on Easy OR Normal! Hat shop cosmetics have NO achievement/trophy.',
+      'SOLD SEPARATELY from Royal & Windows Editions! Top rank for Return of the Founder King is A+ ("Absolutely Astounding")—achievable on Easy OR Normal (The Nightmare Ends strictly requires Normal, so a single Normal run or Normal + Easy cleanup is safest). Hat shop cosmetics have NO achievement/trophy! Note: Bahamut appears only in a cutscene here (playable boss is in Comrades).',
     checklistSummary: [
-      'Complete Episode Ardyn on Normal (The Nightmare Ends) — then replay on Easy if desired for an effortless A+ rank (Return of the Founder King).',
-      'Daemonify 100 enemies (King of the Daemons), inflict Royal Retribution 10 times (Fallen Savior), and use the Flame Astral’s techniques 10 times (The Pyreburner’s Keeper).',
-      'Capture all 7 Insomnia sectors (Insomnia Insurgence) and unlock every Descension ability node (Mastering the Darkness).',
-      'For A+ Rank: maximize Daemonifications, Spectral Charge combos, sector clears, and keep damage taken & time low.',
+      'Complete Episode Ardyn on Normal (The Nightmare Ends), deliberately clearing ALL 7 Insomnia sector amplifiers (only 3 are mandatory!) for Insomnia Insurgence.',
+      'Daemonify 100 enemies (King of the Daemons), land Royal Retribution 10x (Fallen Savior), use Flame Astral skills 10x (The Pyreburner’s Keeper), and unlock every Descension node (Mastering the Darkness).',
+      'Optional lore: read all 10 dated Chief Besithia’s Journal entries during Awakening (bedroom, lounge, hallway, Verstael’s library/catwalk).',
+      'Hit A+ in all 9 ranking categories (allowing at most two A’s OR one B; any C drops you to A) for Return of the Founder King.',
+    ],
+    walkthroughSections: [
+      {
+        title: '7 Amplifiers, Safety Helmet & West-Road Daemonification Farm',
+        items: [
+          '7 Sectors (Insomnia Insurgence): Destroy each amplifier’s 4 manafonts to awaken its Royal Guardian (use your Flame Astral summon to melt Guardians fast). Clearing a sector reveals local map treasures. Buy the Safety Helmet hat (7,500 yen, SW / lower-right rooftop hat shop west of SE amplifier) for durability.',
+          'Daemonification & AP Loop: Strike foes 5 times → Daemonify prompt (or QTE knockdown / Big Phantom / Rising Phantom). After clearing all 7 amplifiers, run north–south along the FAR-WEST ROAD to spawn endless 2–3 Lucian warp-strike squads until you have 100+ Daemonifications and every Descension node (prioritize Spectral Charge + Meteor Strike early, then Rising Phantom + row 3).',
+        ],
+      },
+      {
+        title: 'Exact 9-Category A+ ("Absolutely Astounding") Thresholds',
+        items: [
+          'Rule: A+ overall requires A+ in all 9 categories with at most TWO A’s OR ONE B (any C immediately caps you at A). Make backup saves before Awakening’s Flame Astral fight and before entering the Citadel gate!',
+          'Total Score: 1,500,000+ (enter Citadel gates with 1,375,000+; smash festival props + Daemonify) · Max Combo: 350+ (at a Fierce Guardian, hit 12x multiplier → Meteor Strike → circle/strafe sawblade combo) · Enemies Defeated: ~134+ · Daemonifications: 100+ (count manually!).',
+          'Sectors Controlled: 7/7 · Undying States (Overkill): 1 ONLY (the mandatory Angelgard tutorial; never trigger again) · Damage Incurred: ≤ 15,000 for A+ (≤ 20,000 = A) · Successful Strategies: 4/4 tutorial prompts · Battle Time: ≤ 50 minutes cumulative combat.',
+        ],
+      },
+      {
+        title: 'Citadel Bosses & Post-Clear Kingly Clash',
+        items: [
+          'Regis: Parry the Royal Arms barrage QTE for a long Vulnerable window, then summon your Flame Astral to strip his barrier. · Somnus: Warp onto side-street rooftops to evade his OHKO beam and Blizzard AoE, countering with Royal Retribution + Rising Phantom + Flame Astral.',
+          'Bahamut Clarification: Bahamut appears ONLY in a post-fight cutscene in Episode Ardyn (his playable Lv. 50 rematch boss is in Multiplayer Expansion: Comrades — The Bladekeeper’s Trial).',
+          'Kingly Clash (post-clear bonus, no trophy): Focus down Noctis → Prompto → Ignis → Gladiolus in order while spamming AoE Tornado.',
+        ],
+      },
     ],
     tags: ['dlc'],
   },

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Award, EyeOff, Search, Swords, X } from 'lucide-react';
+import { AlertTriangle, Award, EyeOff, MapPin, Search, Swords, X } from 'lucide-react';
 import {
+  ALL_102_HUNTS,
   HUNT_MILESTONES,
   HUNT_TOTAL_COUNT,
   HUNT_TOTAL_STARS,
@@ -20,7 +21,7 @@ interface HuntsQuestsViewProps {
   onClearAnchor: () => void;
 }
 
-type SectionFilter = 'all' | 'hunts' | 'quests';
+type SectionFilter = 'all' | 'hunts' | 'directory' | 'quests';
 
 const REGIONS: readonly ('All' | EosRegion)[] = [
   'All',
@@ -33,6 +34,18 @@ const REGIONS: readonly ('All' | EosRegion)[] = [
   'Global',
 ];
 
+const OUTPOST_OPTIONS: readonly string[] = [
+  'All',
+  ...Array.from(new Set(ALL_102_HUNTS.map((h) => h.outpost))),
+];
+
+const TIME_OPTIONS: readonly ('All' | 'Day' | 'Night' | 'Day / Rain')[] = [
+  'All',
+  'Day',
+  'Night',
+  'Day / Rain',
+];
+
 // Precompute lowercase search haystacks once at module load (spoiler-safe and full)
 const HUNT_SEARCH_ROWS = HUNT_MILESTONES.map((hunt) => {
   const raw = `${hunt.name} ${hunt.target} ${hunt.outpost} ${hunt.region} rank ${hunt.rankRequired} ${hunt.reward} ${hunt.notes}`;
@@ -40,6 +53,14 @@ const HUNT_SEARCH_ROWS = HUNT_MILESTONES.map((hunt) => {
     hunt,
     safeHaystack: cleanSpoilerText(raw, true).toLowerCase(),
     fullHaystack: raw.toLowerCase(),
+  };
+});
+
+const DIRECTORY_SEARCH_ROWS = ALL_102_HUNTS.map((hunt) => {
+  const raw = `${hunt.number} ${hunt.name} ${hunt.target} ${hunt.timeOfDay} ${hunt.outpost} ${hunt.tipster} ${hunt.region} ${hunt.rankOrPrereq} rank ${hunt.rankRequired} lv ${hunt.level} ${hunt.reward}`;
+  return {
+    hunt,
+    haystack: raw.toLowerCase(),
   };
 });
 
@@ -60,6 +81,8 @@ export function HuntsQuestsView({
   const { state, isChecked, toggleChecked, setHideCompleted } = useGuideProgress();
   const [section, setSection] = useState<SectionFilter>('all');
   const [regionFilter, setRegionFilter] = useState<'All' | EosRegion>('All');
+  const [outpostFilter, setOutpostFilter] = useState<string>('All');
+  const [timeFilter, setTimeFilter] = useState<'All' | 'Day' | 'Night' | 'Day / Rain'>('All');
   const [query, setQuery] = useState('');
 
   const spoilerSafe = state.preferences.spoilerSafe;
@@ -69,6 +92,8 @@ export function HuntsQuestsView({
     if (!pendingAnchorId) return;
     setSection('all');
     setRegionFilter('All');
+    setOutpostFilter('All');
+    setTimeFilter('All');
     setQuery('');
     if (hideCompleted && isChecked(pendingAnchorId)) {
       setHideCompleted(false);
@@ -83,7 +108,7 @@ export function HuntsQuestsView({
   const trimmedQuery = query.trim().toLowerCase();
 
   const filteredHunts = useMemo(() => {
-    if (section === 'quests') return [];
+    if (section === 'quests' || section === 'directory') return [];
     return HUNT_SEARCH_ROWS.filter(({ hunt, safeHaystack, fullHaystack }) => {
       if (regionFilter !== 'All' && hunt.region !== regionFilter) return false;
       if (hideCompleted && isChecked(hunt.id)) return false;
@@ -94,8 +119,24 @@ export function HuntsQuestsView({
     }).map((r) => r.hunt);
   }, [section, regionFilter, hideCompleted, isChecked, trimmedQuery, spoilerSafe]);
 
+  const filteredDirectoryHunts = useMemo(() => {
+    if (section === 'hunts' || section === 'quests') return [];
+    return DIRECTORY_SEARCH_ROWS.filter(({ hunt, haystack }) => {
+      if (regionFilter !== 'All' && hunt.region !== regionFilter) return false;
+      if (outpostFilter !== 'All' && hunt.outpost !== outpostFilter) return false;
+      if (timeFilter !== 'All' && hunt.timeOfDay !== timeFilter) return false;
+      if (trimmedQuery && !haystack.includes(trimmedQuery)) return false;
+      return true;
+    }).map((r) => r.hunt);
+  }, [section, regionFilter, outpostFilter, timeFilter, trimmedQuery]);
+
+  const directoryStarSum = useMemo(
+    () => filteredDirectoryHunts.reduce((sum, h) => sum + h.stars, 0),
+    [filteredDirectoryHunts],
+  );
+
   const filteredQuests = useMemo(() => {
-    if (section === 'hunts') return [];
+    if (section === 'hunts' || section === 'directory') return [];
     return QUEST_SEARCH_ROWS.filter(({ sq, safeHaystack, fullHaystack }) => {
       if (regionFilter !== 'All' && sq.region !== regionFilter) return false;
       if (hideCompleted && isChecked(sq.id)) return false;
@@ -250,8 +291,9 @@ export function HuntsQuestsView({
         <div role="group" aria-label="Filter hunts or side quests" className="flex flex-wrap gap-1.5">
           {(
             [
-              { id: 'all', label: 'All (46)' },
-              { id: 'hunts', label: `Hunt Milestones · ${HUNT_MILESTONES.length}` },
+              { id: 'all', label: 'All Sections' },
+              { id: 'hunts', label: `Tracked Milestones · ${HUNT_MILESTONES.length}` },
+              { id: 'directory', label: `Complete 102 Hunts · ${ALL_102_HUNTS.length}` },
               { id: 'quests', label: `Side Quest Chains · ${SIDE_QUEST_CHAINS.length}` },
             ] as const
           ).map((opt) => (
@@ -273,7 +315,7 @@ export function HuntsQuestsView({
       </section>
 
       {/* HUNT MILESTONES */}
-      {section !== 'quests' && (
+      {(section === 'all' || section === 'hunts') && (
         <section aria-labelledby="hunts-list-heading" className="space-y-3">
           <h3
             id="hunts-list-heading"
@@ -348,8 +390,148 @@ export function HuntsQuestsView({
         </section>
       )}
 
+      {/* COMPLETE 102 TIPSTER HUNTS DIRECTORY */}
+      {(section === 'all' || section === 'directory') && (
+        <section aria-labelledby="all-102-hunts-heading" className="xv-folio space-y-3.5 p-4 sm:p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3
+                id="all-102-hunts-heading"
+                className="flex items-center gap-2 font-display text-base font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-lg"
+              >
+                <MapPin className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
+                <span>
+                  Complete 102 Tipster Hunts Directory ({filteredDirectoryHunts.length}/
+                  {ALL_102_HUNTS.length} Hunts · {directoryStarSum}★)
+                </span>
+              </h3>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Every bounty across all 13 Tipster outposts from Hammerhead to Altissia Maagho
+                (exact sum: 102 hunts / 293 stars).
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Filter 102 hunts by Tipster outpost"
+                value={outpostFilter}
+                onChange={(e) => setOutpostFilter(e.target.value)}
+                className="xv-control xv-touch-target px-2.5 py-1.5 text-xs font-semibold"
+              >
+                {OUTPOST_OPTIONS.map((op) => (
+                  <option key={op} value={op}>
+                    {op === 'All' ? 'All 13 Outposts' : op}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label="Filter 102 hunts by time of day"
+                value={timeFilter}
+                onChange={(e) =>
+                  setTimeFilter(e.target.value as 'All' | 'Day' | 'Night' | 'Day / Rain')
+                }
+                className="xv-control xv-touch-target px-2.5 py-1.5 text-xs font-semibold"
+              >
+                {TIME_OPTIONS.map((t) => (
+                  <option key={t} value={t}>
+                    {t === 'All' ? 'Any Time' : t}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {filteredDirectoryHunts.length === 0 ? (
+            <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5 text-center text-sm text-[var(--text-secondary)]">
+              No Tipster hunts match your active search, region, outpost, or time filter.
+            </div>
+          ) : (
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Complete 102 Tipster Hunts Directory Table"
+              className="overflow-x-auto rounded-[3px] border border-[var(--border-subtle)]"
+            >
+              <table className="w-full min-w-[760px] border-collapse text-left text-xs">
+                <thead className="bg-[var(--bg-elevated)] font-hud uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                  <tr>
+                    <th className="border-b border-[var(--border-subtle)] px-2.5 py-2">#</th>
+                    <th className="border-b border-[var(--border-subtle)] px-2.5 py-2">Outpost</th>
+                    <th className="border-b border-[var(--border-subtle)] px-2.5 py-2">Hunt Name</th>
+                    <th className="border-b border-[var(--border-subtle)] px-2.5 py-2">
+                      Target (Time)
+                    </th>
+                    <th className="border-b border-[var(--border-subtle)] px-2.5 py-2">
+                      Rank / Unlock
+                    </th>
+                    <th className="border-b border-[var(--border-subtle)] px-2.5 py-2">Lv</th>
+                    <th className="border-b border-[var(--border-subtle)] px-2.5 py-2">Stars</th>
+                    <th className="border-b border-[var(--border-subtle)] px-2.5 py-2">
+                      First-Time Reward
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                  {filteredDirectoryHunts.map((hunt) => (
+                    <tr
+                      key={hunt.id}
+                      id={hunt.id}
+                      className="transition-colors hover:bg-[var(--bg-elevated)]"
+                    >
+                      <td className="px-2.5 py-2 font-mono tabular-nums text-[var(--text-muted)]">
+                        {String(hunt.number).padStart(3, '0')}
+                      </td>
+                      <td className="px-2.5 py-2 text-[var(--text-secondary)]">
+                        <span className="font-semibold text-[var(--text-primary)]">
+                          {hunt.outpost}
+                        </span>
+                        <span className="block text-[11px] text-[var(--text-muted)]">
+                          {hunt.region}
+                        </span>
+                      </td>
+                      <td className="px-2.5 py-2 font-semibold text-[var(--text-primary)]">
+                        {hunt.name}
+                      </td>
+                      <td className="px-2.5 py-2 text-[var(--text-secondary)]">
+                        <span>{hunt.target}</span>
+                        <span className="ml-1.5 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1 py-0.5 font-mono text-[10px] font-semibold text-[var(--text-muted)]">
+                          {hunt.timeOfDay}
+                        </span>
+                        {hunt.linkedBestiaryId && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onNavigate({ view: 'bestiary', anchorId: hunt.linkedBestiaryId })
+                            }
+                            aria-label={`Inspect ${hunt.target} in Bestiary`}
+                            className="ml-1.5 inline-flex items-center gap-0.5 rounded-[2px] border border-[var(--border-control)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent-crimson-strong)] hover:border-[var(--accent-gold)]"
+                          >
+                            <Swords className="h-2.5 w-2.5" aria-hidden="true" />
+                            <span>Stats</span>
+                          </button>
+                        )}
+                      </td>
+                      <td className="px-2.5 py-2 font-mono text-[11px] text-[var(--accent-astral-strong)]">
+                        {hunt.rankOrPrereq}
+                      </td>
+                      <td className="px-2.5 py-2 font-mono font-semibold tabular-nums text-[var(--text-secondary)]">
+                        {hunt.level}
+                      </td>
+                      <td className="px-2.5 py-2 font-mono font-semibold tabular-nums text-[var(--accent-gold-strong)]">
+                        {hunt.stars}★
+                      </td>
+                      <td className="px-2.5 py-2 text-[var(--text-secondary)]">{hunt.reward}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* SIDE QUEST CHAINS */}
-      {section !== 'hunts' && (
+      {(section === 'all' || section === 'quests') && (
         <section aria-labelledby="quests-list-heading" className="space-y-3">
           <h3
             id="quests-list-heading"

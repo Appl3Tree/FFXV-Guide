@@ -8,9 +8,9 @@ import {
   FFXV_WEAPONS,
   TOTOMOSTRO_PRIZES,
 } from '../data/gearArchivesShops';
-import { HUNT_MILESTONES, SIDE_QUEST_CHAINS } from '../data/huntsAndQuests';
+import { ALL_102_HUNTS, HUNT_MILESTONES, SIDE_QUEST_CHAINS } from '../data/huntsAndQuests';
 import { KEY_FISH, KEY_RECIPES } from '../data/recipesAndFishing';
-import { MENACE_DUNGEONS, ROYAL_ARMS } from '../data/royalArmsAndMenace';
+import { MENACE_DUNGEONS, PITIOSS_CHAMBERS, ROYAL_ARMS } from '../data/royalArmsAndMenace';
 import type { ScopeTag, SearchResultItem } from '../types/guide';
 import { cleanSpoilerText } from './spoiler';
 
@@ -86,6 +86,8 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         stepTags.push('missable');
       }
 
+      const routeText =
+        step.routeNotes?.map((r) => `${r.heading} ${r.steps.join(' ')}`).join(' ') ?? '';
       pushItem({
         id: `search-step-${step.id}`,
         title: stepTitle,
@@ -94,7 +96,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         targetView: 'chapters',
         targetChapter: ch.chapter,
         targetAnchorId: step.id,
-        keywords: `walkthrough step ${ch.chapterCode} chapter ${ch.chapter} ${step.region} ${step.kind} ${step.details} ${step.tactics?.join(' ') ?? ''}`,
+        keywords: `walkthrough step ${ch.chapterCode} chapter ${ch.chapter} ${step.region} ${step.kind} ${step.details} ${step.tactics?.join(' ') ?? ''} ${routeText}`,
         tags: stepTags,
       });
     }
@@ -116,6 +118,9 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
 
   // 3. All 8 Menace Beneath Lucis Dungeons
   for (const menace of MENACE_DUNGEONS) {
+    const floorLootText = menace.floorLoot
+      .map((l) => `${l.floor} ${l.item} ${l.note ?? ''}`)
+      .join(' ');
     pushItem({
       id: `search-${menace.id}`,
       title: menace.name,
@@ -123,12 +128,26 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       badge: `Menace ${menace.floors}F`,
       targetView: 'arms-menace',
       targetAnchorId: menace.id,
-      keywords: `menace beneath lucis sealed dungeon ezma sealbreaker key ${menace.region} ${menace.finalBoss} ${menace.bossHp} ${menace.keyLoot} ${menace.specialRule ?? ''} ${menace.missableWarning ?? ''} ${menace.tactics.join(' ')}`,
+      keywords: `menace beneath lucis sealed dungeon ezma sealbreaker key ${menace.region} ${menace.havenFloors.join(' ')} ${menace.branchDirections} ${menace.finalBoss} ${menace.bossHp} ${menace.keyLoot} ${floorLootText} ${menace.specialRule ?? ''} ${menace.missableWarning ?? ''} ${menace.tactics.join(' ')}`,
       tags: menace.tags,
     });
   }
 
-  // 4. All 24 Hunt Milestones
+  // 3b. All 9 Pitioss Ruins Sequential Chambers
+  for (const chamber of PITIOSS_CHAMBERS) {
+    pushItem({
+      id: `search-${chamber.id}`,
+      title: `Pitioss Chamber ${chamber.number}: ${chamber.name}`,
+      subtitle: `${chamber.summary} · Loot: ${chamber.keyPickups}`,
+      badge: `Pitioss ${chamber.number}/9`,
+      targetView: 'arms-menace',
+      targetAnchorId: chamber.id,
+      keywords: `pitioss ruins stealing the past black hood genji gloves platforming chamber ${chamber.number} ${chamber.name} ${chamber.keyPickups} ${chamber.steps.join(' ')}`,
+      tags: ['postgame'],
+    });
+  }
+
+  // 4. All 24 Tracked Hunt Milestones
   for (const hunt of HUNT_MILESTONES) {
     pushItem({
       id: `search-${hunt.id}`,
@@ -139,6 +158,20 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       targetAnchorId: hunt.id,
       keywords: `hunt bounty tipster hunter rank ${hunt.rankRequired} ${hunt.target} ${hunt.outpost} ${hunt.region} ${hunt.reward} ${hunt.notes}`,
       tags: hunt.tags,
+    });
+  }
+
+  // 4b. Complete 102 Tipster Hunts Directory
+  for (const th of ALL_102_HUNTS) {
+    pushItem({
+      id: `search-${th.id}`,
+      title: th.name,
+      subtitle: `Tipster Hunt #${th.number} (${th.stars}★, Lv. ${th.level}, ${th.timeOfDay}) · ${th.target} · ${th.outpost} — ${th.reward}`,
+      badge: `Hunt #${th.number}`,
+      targetView: 'hunts-quests',
+      targetAnchorId: th.id,
+      keywords: `hunt bounty tipster directory ${th.outpost} ${th.tipster} ${th.region} ${th.target} ${th.timeOfDay} ${th.rankOrPrereq} rank ${th.rankRequired} ${th.reward}`,
+      tags: th.rankRequired >= 7 || th.level >= 55 ? ['postgame'] : ['base'],
     });
   }
 
@@ -271,6 +304,8 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
 
   // 14. All 4 DLC Episodes
   for (const dlc of DLC_EPISODES) {
+    const guideText =
+      dlc.walkthroughSections?.map((s) => `${s.title} ${s.items.join(' ')}`).join(' ') ?? '';
     pushItem({
       id: `search-${dlc.id}`,
       title: dlc.title,
@@ -278,7 +313,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       badge: dlc.bundledInRoyal ? 'DLC · Bundled' : 'DLC · Separate',
       targetView: 'dlc-trophies',
       targetAnchorId: dlc.id,
-      keywords: `dlc episode expansion ${dlc.safePlayPoint} ${dlc.spoilerRisk} ${dlc.mainRewards} ${dlc.missableOrRankNote} ${dlc.checklistSummary.join(' ')}`,
+      keywords: `dlc episode expansion ${dlc.safePlayPoint} ${dlc.spoilerRisk} ${dlc.mainRewards} ${dlc.missableOrRankNote} ${dlc.checklistSummary.join(' ')} ${guideText}`,
       tags: dlc.tags,
     });
   }

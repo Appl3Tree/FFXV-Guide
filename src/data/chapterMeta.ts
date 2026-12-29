@@ -1,6 +1,6 @@
 import type { ChapterMetaEntry } from '../types/guide';
 
-export const BESTIARY_TOTAL_COUNT = 69;
+export const BESTIARY_TOTAL_COUNT = 195;
 export const RECIPE_TOTAL_SUMMARY = '115 Numbered + 1 DLC (Crispy Cheese Pizza)';
 export const FISH_TOTAL_SUMMARY = '104 Fish (100 Base + 4 Royal Vessel)';
 export const DATALOG_TOTAL_COUNT = 94;

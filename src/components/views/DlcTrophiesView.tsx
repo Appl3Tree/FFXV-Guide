@@ -1,5 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Award, EyeOff, Search, ShieldAlert, Trophy, X } from 'lucide-react';
+import {
+  AlertTriangle,
+  Award,
+  ChevronDown,
+  ChevronUp,
+  EyeOff,
+  Search,
+  ShieldAlert,
+  Trophy,
+  X,
+} from 'lucide-react';
 import {
   DLC_EPISODES,
   FFXV_ACHIEVEMENTS,
@@ -45,6 +55,7 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
   const { state, isChecked, toggleChecked, setPlatform, setHideCompleted } = useGuideProgress();
   const [packFilter, setPackFilter] = useState<'All' | AchievementEntry['pack']>('All');
   const [query, setQuery] = useState('');
+  const [openDlcGuides, setOpenDlcGuides] = useState<Record<string, boolean>>({});
 
   const spoilerSafe = state.preferences.spoilerSafe;
   const activePlatform = state.preferences.platform;
@@ -217,6 +228,47 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
                     <li key={i}>• {cleanSpoilerText(line, spoilerSafe)}</li>
                   ))}
                 </ul>
+
+                {dlc.walkthroughSections && dlc.walkthroughSections.length > 0 && (
+                  <div className="space-y-2 pt-1">
+                    {dlc.walkthroughSections.map((sec, sIdx) => {
+                      const guideKey = `${dlc.id}::${sIdx}`;
+                      const isOpen = Boolean(openDlcGuides[guideKey]);
+                      return (
+                        <div
+                          key={sIdx}
+                          className="rounded-[3px] border border-[var(--border-control)] bg-[var(--bg-elevated)]"
+                        >
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            onClick={() =>
+                              setOpenDlcGuides((prev) => ({
+                                ...prev,
+                                [guideKey]: !prev[guideKey],
+                              }))
+                            }
+                            className="xv-touch-target flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs font-semibold text-[var(--accent-gold-strong)] hover:bg-[var(--bg-inset)]"
+                          >
+                            <span>{cleanSpoilerText(sec.title, spoilerSafe)}</span>
+                            {isOpen ? (
+                              <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            ) : (
+                              <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            )}
+                          </button>
+                          {isOpen && (
+                            <ul className="space-y-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                              {sec.items.map((item, iIdx) => (
+                                <li key={iIdx}>• {cleanSpoilerText(item, spoilerSafe)}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </article>
           ))}

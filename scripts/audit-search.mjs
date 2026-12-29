@@ -156,9 +156,11 @@ const validAnchorsByView = {
   'arms-menace': new Set([
     ...armsMenace.ROYAL_ARMS.map((a) => a.id),
     ...armsMenace.MENACE_DUNGEONS.map((m) => m.id),
+    ...armsMenace.PITIOSS_CHAMBERS.map((p) => p.id),
   ]),
   'hunts-quests': new Set([
     ...huntsQuests.HUNT_MILESTONES.map((h) => h.id),
+    ...huntsQuests.ALL_102_HUNTS.map((t) => t.id),
     ...huntsQuests.SIDE_QUEST_CHAINS.map((q) => q.id),
   ]),
   'recipes-fishing': new Set([
@@ -217,6 +219,10 @@ const relevanceCases = [
   ['Big Blaze Bahamut', 'search-fish-07', 'recipes-fishing', safe],
   ['Pilgrimage', 'search-sq-14', 'hunts-quests', safe],
   ['Dead General Strikes Down the King', 'search-hunt-20', 'hunts-quests', safe],
+  ['Verinas Mart Under Threat', 'search-th-089', 'hunts-quests', safe],
+  ['Daemonwall', 'search-enemy-daemonwall', 'bestiary', safe],
+  ['Goddess’ Sanctum', 'search-pitioss-07', 'arms-menace', safe],
+  ['Hypno Crown', 'search-menace-08', 'arms-menace', safe],
   ['Episode Ardyn', 'search-dlc-04', 'dlc-trophies', safe],
   ['Pursuit of Knowledge', 'search-ach-xv-23', 'dlc-trophies', safe],
   ['Ifrit', 'search-enemy-ifrit', 'bestiary', full],

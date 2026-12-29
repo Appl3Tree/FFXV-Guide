@@ -29,6 +29,11 @@ export type EosRegion =
 
 export type ChapterStepKind = 'story' | 'missable' | 'cutoff' | 'boss' | 'side' | 'postgame';
 
+export interface ChapterRouteNote {
+  heading: string;
+  steps: string[];
+}
+
 export interface ChapterStep {
   id: string;
   title: string;
@@ -37,12 +42,14 @@ export interface ChapterStep {
   kind: ChapterStepKind;
   details: string;
   tactics?: string[];
+  routeNotes?: ChapterRouteNote[];
   checkIds?: string[];
   missable?: boolean;
   linkedBestiaryId?: string;
   linkedArmId?: string;
   linkedQuestId?: string;
   linkedArchiveId?: string;
+  linkedPitioss?: boolean;
 }
 
 export interface ChapterWalkthroughEntry {
@@ -88,6 +95,12 @@ export interface RoyalArmEntry {
   tags: ScopeTag[];
 }
 
+export interface MenaceFloorLoot {
+  floor: string;
+  item: string;
+  note?: string;
+}
+
 export interface MenaceDungeonEntry {
   id: string;
   order: number;
@@ -96,15 +109,27 @@ export interface MenaceDungeonEntry {
   recommendedLevel: number;
   floors: number;
   camps: number;
+  havenFloors: string[];
+  branchDirections: string;
   finalBoss: string;
   bossLevel: number;
   bossHp: string;
   keyLoot: string;
+  floorLoot: MenaceFloorLoot[];
   specialRule?: string;
   missableWarning?: string;
   tactics: string[];
   linkedBestiaryId: string;
   tags: ScopeTag[];
+}
+
+export interface PitiossChamberEntry {
+  id: string;
+  number: number;
+  name: string;
+  summary: string;
+  keyPickups: string;
+  steps: string[];
 }
 
 export interface HuntMilestoneEntry {
@@ -120,6 +145,23 @@ export interface HuntMilestoneEntry {
   notes: string;
   linkedBestiaryId?: string;
   tags: ScopeTag[];
+}
+
+export interface TipsterHuntEntry {
+  id: string;
+  number: number;
+  name: string;
+  target: string;
+  timeOfDay: 'All' | 'Day' | 'Night' | 'Day / Rain';
+  outpost: string;
+  tipster: string;
+  region: EosRegion;
+  rankOrPrereq: string;
+  rankRequired: number;
+  level: number;
+  stars: number;
+  reward: string;
+  linkedBestiaryId?: string;
 }
 
 export interface SideQuestChainEntry {
@@ -165,6 +207,10 @@ export type FfxvBestiaryCategory =
   | 'Menace Boss'
   | 'Randolph Boss'
   | 'Missable Foe'
+  | 'Beast'
+  | 'Daemon'
+  | 'Imperial'
+  | 'DLC Boss'
   | 'Enemy Family';
 
 export interface BestiaryEntry {
@@ -239,6 +285,11 @@ export interface TotomostroPrizeEntry {
   notes: string;
 }
 
+export interface DlcWalkthroughSection {
+  title: string;
+  items: string[];
+}
+
 export interface DlcEpisodeEntry {
   id: string;
   title: string;
@@ -249,6 +300,7 @@ export interface DlcEpisodeEntry {
   mainRewards: string;
   missableOrRankNote: string;
   checklistSummary: string[];
+  walkthroughSections?: DlcWalkthroughSection[];
   tags: ScopeTag[];
 }
 
