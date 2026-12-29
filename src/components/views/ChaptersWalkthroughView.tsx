@@ -3,15 +3,18 @@ import {
   AlertTriangle,
   Bookmark,
   Check,
+  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
   EyeOff,
   Fish,
+  Focus,
   Map as MapIcon,
   Shield,
   ShieldAlert,
+  Smartphone,
   Swords,
   X,
 } from 'lucide-react';
@@ -27,7 +30,7 @@ import { FFXV_BESTIARY } from '../../data/bestiary';
 import { CHAPTER_META } from '../../data/chapterMeta';
 import { CHAPTERS_WALKTHROUGH } from '../../data/chaptersWalkthrough';
 import { DLC_EPISODES, FFXV_ACHIEVEMENTS } from '../../data/dlcAndAchievements';
-import { FFXV_DATALOG_ARCHIVES } from '../../data/gearArchivesShops';
+import { FFXV_DATALOG_ARCHIVES, FFXV_SHOPS } from '../../data/gearArchivesShops';
 import { HUNT_MILESTONES, SIDE_QUEST_CHAINS } from '../../data/huntsAndQuests';
 import { getProgressLabel } from '../../data/progressLabels';
 import { KEY_FISH, KEY_RECIPES } from '../../data/recipesAndFishing';
@@ -37,7 +40,16 @@ import {
   PITIOSS_PREP_NOTES,
   ROYAL_ARMS,
 } from '../../data/royalArmsAndMenace';
+import { useCompanionState } from '../../hooks/useCompanionState';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { useWakeLock } from '../../hooks/useWakeLock';
+import {
+  findNextUpcomingCutoff,
+  isCompanionOrTrackableChecked,
+  isStepRequiredOrGuarded,
+  isTierIncludedInPlaystyle,
+  PLAYSTYLE_OPTIONS,
+} from '../../lib/playstyle';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
 import type {
   AchievementEntry,
@@ -51,12 +63,22 @@ import type {
   MenaceDungeonEntry,
   RecipeEntry,
   RoyalArmEntry,
+  ShopEntry,
   SideQuestChainEntry,
 } from '../../types/guide';
 import { ChapterPonrFlowSvg } from '../svg/ChapterPonrFlowSvg';
 import { EosHighwayBanner } from '../svg/EosHighwayBanner';
 import { RegaliaOdometerGauge } from '../svg/RegaliaOdometerGauge';
+import {
+  BeforeYouLeave,
+  BossQuickCard,
+  InlineShopStock,
+  StepPickupChecklist,
+} from '../ui/CompanionFieldCards';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
+import { SpoilerText } from '../ui/SpoilerText';
 import { XvCheckbox } from '../ui/XvCheckbox';
 import { handleTabListKeyDown } from './tabListNav';
 
@@ -85,6 +107,15 @@ const DLC_BY_ID = new Map<string, DlcEpisodeEntry>(DLC_EPISODES.map((d) => [d.id
 const ACHIEVEMENTS_BY_ID = new Map<string, AchievementEntry>(
   FFXV_ACHIEVEMENTS.map((a) => [a.id, a]),
 );
+const SHOPS_BY_ID = new Map<string, ShopEntry>(FFXV_SHOPS.map((s) => [s.id, s]));
+
+function lastRouteStep(steps: readonly ChapterStep[], playstyle: keyof typeof PLAYSTYLE_OPTIONS): ChapterStep {
+  for (let index = steps.length - 1; index >= 0; index -= 1) {
+    const step = steps[index]!;
+    if (isStepRequiredOrGuarded(step, playstyle)) return step;
+  }
+  return steps[0]!;
+}
 
 function hasInlineDossier(id: string): boolean {
   return (
@@ -1207,11 +1238,17 @@ export function ChaptersWalkthroughView({
     state,
     isChecked,
     toggleChecked,
+    setCheckedMany,
     setActiveChapter,
     setRouteBookmark,
     setHideCompleted,
   } = useGuideProgress();
+  const { companion, toggleFocusMode, updateCompanionMeta } = useCompanionState();
+  const wakeLock = useWakeLock();
   const [showFlowSvg, setShowFlowSvg] = useState(false);
+  const [optionalRoute, setOptionalRoute] = useState<string | null>(null);
+  const [focusedStepId, setFocusedStepId] = useState<string | null>(null);
+  const [localAnchorId, setLocalAnchorId] = useState<string | null>(null);
   const [expandedDossiers, setExpandedDossiers] = useState<Record<string, boolean>>({});
 
   const toggleDossier = useCallback((key: string) => {
@@ -1223,48 +1260,192 @@ export function ChaptersWalkthroughView({
 
   const spoilerSafe = state.preferences.spoilerSafe;
   const hideCompleted = state.preferences.hideCompleted;
-  const activeChapterNum = state.preferences.activeChapter;
+  const { playstyle, focusMode, checkedPickups } = companion;
+  const activeModeMeta = PLAYSTYLE_OPTIONS[playstyle];
+  const chapter = CHAPTERS_WALKTHROUGH[state.preferences.activeChapter - 1]!;
+  const routeKey = `${chapter.chapter}:${playstyle}`;
+  const showOptionalSteps = optionalRoute === routeKey;
 
-  const chapter = useMemo(
-    () =>
-      CHAPTERS_WALKTHROUGH.find((c) => c.chapter === activeChapterNum) ?? CHAPTERS_WALKTHROUGH[0]!,
-    [activeChapterNum],
+  const includedSteps = useMemo(
+    () => playstyle === '100%' ? chapter.steps : chapter.steps.filter((s) => isStepRequiredOrGuarded(s, playstyle)),
+    [chapter.steps, playstyle],
+  );
+  const optionalCount = chapter.steps.length - includedSteps.length;
+  const completedInChapter = includedSteps.filter((s) => isChecked(s.id)).length;
+  const chapterPercent = Math.round((completedInChapter / includedSteps.length) * 100);
+
+  const gateHasRemaining = (gate: ChapterStep['beforeGate'], completing?: string) =>
+    gate?.checks.some((item) =>
+      item.id !== completing &&
+      isTierIncludedInPlaystyle(item.minPlaystyle, item.recoveryStatus, playstyle) &&
+      !isCompanionOrTrackableChecked(item.id, state.checked, checkedPickups),
+    ) ?? false;
+
+  const stepNeedsAttention = (step: ChapterStep) =>
+    !isChecked(step.id) || gateHasRemaining(step.beforeGate) || gateHasRemaining(step.afterGate);
+
+  const targetStepId = chapter.steps.find((step) => step.id === pendingAnchorId)?.id ?? focusedStepId;
+  const targetStep = chapter.steps.find((step) => step.id === targetStepId);
+  const focusPool = showOptionalSteps || (targetStep && !isStepRequiredOrGuarded(targetStep, playstyle))
+    ? chapter.steps
+    : includedSteps;
+  const currentStep = targetStep ?? focusPool.find(stepNeedsAttention) ?? focusPool[focusPool.length - 1]!;
+  const focusedIndex = focusPool.indexOf(currentStep);
+  const visibleSteps = focusMode
+    ? [currentStep]
+    : hideCompleted
+      ? focusPool.filter((step) => step === targetStep || step.recoveryStatus === 'permanent' || stepNeedsAttention(step))
+      : focusPool;
+
+  const anchorId = pendingAnchorId ?? localAnchorId;
+  useEffect(() => {
+    if (!anchorId) return;
+    if (pendingAnchorId && targetStep?.id === pendingAnchorId) setFocusedStepId(pendingAnchorId);
+    const frame = window.requestAnimationFrame(() => {
+      scrollAndFocusElement(anchorId);
+      if (pendingAnchorId) onClearAnchor();
+      else setLocalAnchorId(null);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [anchorId, pendingAnchorId, targetStep, onClearAnchor]);
+
+  const nextCutoff = useMemo(
+    () => findNextUpcomingCutoff(CHAPTERS_WALKTHROUGH, state.checked, checkedPickups, chapter.chapter, playstyle),
+    [state.checked, checkedPickups, chapter.chapter, playstyle],
   );
 
-  // Ensure jumped-to anchor is visible even if Hide Completed is active
+  // Persist only spoiler-safe labels for the side-by-side companion.
   useEffect(() => {
-    if (!pendingAnchorId) return;
-    if (hideCompleted && isChecked(pendingAnchorId)) {
-      setHideCompleted(false);
-    }
-    const timer = window.setTimeout(() => {
-      scrollAndFocusElement(pendingAnchorId);
-      onClearAnchor();
-    }, 60);
-    return () => window.clearTimeout(timer);
-  }, [pendingAnchorId, hideCompleted, isChecked, setHideCompleted, onClearAnchor, activeChapterNum]);
+    updateCompanionMeta({
+      currentLabel: `${chapter.chapterCode} · ${cleanSpoilerText(currentStep.safeTitle ?? currentStep.title, true)}`,
+      nextCutoff: nextCutoff
+        ? `${nextCutoff.chapterCode}: ${cleanSpoilerText(nextCutoff.gateTitle, true)} (${nextCutoff.remainingCount} left)`
+        : '',
+    });
+  }, [chapter.chapterCode, currentStep, nextCutoff, updateCompanionMeta]);
 
-  const completedInChapter = chapter.steps.filter((s) => isChecked(s.id)).length;
-  const chapterPercent = Math.round((completedInChapter / chapter.steps.length) * 100);
-  const visibleSteps = hideCompleted
-    ? chapter.steps.filter((s) => !isChecked(s.id))
-    : chapter.steps;
+  const selectChapter = (chapterNumber: number) => {
+    setFocusedStepId(null);
+    setOptionalRoute(null);
+    setActiveChapter(chapterNumber);
+  };
+
+  const goToStep = (chapterNumber: number, stepId: string, targetId = stepId) => {
+    if (chapterNumber !== chapter.chapter) selectChapter(chapterNumber);
+    setFocusedStepId(stepId);
+    setLocalAnchorId(targetId);
+  };
+
+  const handleFocusToggle = () => {
+    setFocusedStepId(null);
+    toggleFocusMode();
+  };
+
+  const handleFocusPrev = () => {
+    const previous = focusPool[focusedIndex - 1];
+    if (previous) {
+      goToStep(chapter.chapter, previous.id);
+    } else if (chapter.chapter > 1) {
+      const previousChapter = CHAPTERS_WALKTHROUGH[chapter.chapter - 2]!;
+      goToStep(previousChapter.chapter, lastRouteStep(previousChapter.steps, playstyle).id);
+    }
+  };
+
+  const handleFocusNext = () => {
+    const next = focusPool[focusedIndex + 1];
+    if (next) goToStep(chapter.chapter, next.id);
+    else if (chapter.chapter < 15) selectChapter(chapter.chapter + 1);
+  };
+
+  const nextUnchecked = focusPool.find((step, index) => index > focusedIndex && stepNeedsAttention(step))
+    ?? focusPool.find((step, index) => index < focusedIndex && stepNeedsAttention(step));
+  const isStepCompleteAlready = isChecked(currentStep.id);
+  const beforeGatePending = gateHasRemaining(currentStep.beforeGate);
+  const afterGatePending = gateHasRemaining(currentStep.afterGate, currentStep.id);
+  const routeComplete = chapter.chapter === 15 && isStepCompleteAlready &&
+    !nextUnchecked && !beforeGatePending && !afterGatePending;
+
+  const handleCompleteAndAdvance = () => {
+    if (beforeGatePending) {
+      goToStep(chapter.chapter, currentStep.id, `${currentStep.id}-before-gate`);
+      return;
+    }
+    if (!isStepCompleteAlready) setCheckedMany([currentStep.id], true);
+    if (afterGatePending) {
+      goToStep(chapter.chapter, currentStep.id, `${currentStep.id}-after-gate`);
+      return;
+    }
+    if (nextUnchecked) goToStep(chapter.chapter, nextUnchecked.id);
+    else if (chapter.chapter < 15) {
+      const nextChapter = CHAPTERS_WALKTHROUGH[chapter.chapter]!;
+      const next = nextChapter.steps.find((step) => isStepRequiredOrGuarded(step, playstyle) && stepNeedsAttention(step));
+      goToStep(nextChapter.chapter, (next ?? lastRouteStep(nextChapter.steps, playstyle)).id);
+    }
+  };
+
+  const wakeLockMessage = !wakeLock.supported
+    ? 'This browser does not support screen wake lock.'
+    : wakeLock.status === 'active'
+      ? 'Screen wake lock is active.'
+      : wakeLock.status === 'requesting'
+        ? 'Requesting screen wake lock…'
+        : wakeLock.status === 'unavailable'
+          ? 'Screen wake lock is unavailable. You can switch it off and try again.'
+          : '';
+
   const umbraBanner = getUmbraStatusBanner(chapter.umbraStatus);
 
   const chapterTitle = spoilerSafe
     ? cleanSpoilerText(chapter.safeTitle, true)
     : chapter.realTitle;
 
+  const isAtVeryStart = chapter.chapter === 1 && focusedIndex === 0;
+
   return (
     <div className="space-y-5">
-      {/* CHAPTER 1-15 WAI-ARIA TABLIST */}
-      <section className="xv-folio p-3.5 sm:p-4">
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+      {/* CHAPTER 1-15 WAI-ARIA TABLIST & COMPANION CONTROLS */}
+      <section className="xv-folio space-y-3 p-3.5 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 font-serif text-base font-normal uppercase tracking-[0.14em] text-[var(--text-primary)] sm:text-lg">
             <EngineBladeIcon className="h-4 w-4 shrink-0 text-[var(--accent-astral-strong)]" />
             <span>Chapters 1–15 Chronological Walkthrough</span>
           </h2>
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={focusMode}
+              onClick={handleFocusToggle}
+              className={`xv-touch-target inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                focusMode
+                  ? 'xv-btn-active'
+                  : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-astral)]'
+              }`}
+            >
+              <Focus className="h-3.5 w-3.5 text-[var(--accent-astral-strong)]" aria-hidden="true" />
+              <span>Focus / Current Step</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={!wakeLock.supported}
+              aria-pressed={wakeLock.enabled}
+              aria-describedby={wakeLockMessage ? 'companion-wake-status' : undefined}
+              onClick={wakeLock.toggle}
+              title={
+                wakeLock.supported
+                  ? 'Keep your phone or tablet screen awake while following the walkthrough'
+                  : 'Screen Wake Lock is not supported in this browser'
+              }
+              className={`xv-touch-target inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55 ${
+                wakeLock.status === 'active'
+                  ? 'border-[var(--accent-emerald-strong)] bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald-strong)]'
+                  : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
+              }`}
+            >
+              <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Keep Screen Awake</span>
+            </button>
+
             <button
               type="button"
               aria-expanded={showFlowSvg}
@@ -1282,21 +1463,115 @@ export function ChaptersWalkthroughView({
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
               )}
             </button>
-            <button
-              type="button"
-              aria-pressed={hideCompleted}
-              onClick={() => setHideCompleted(!hideCompleted)}
-              className={`xv-touch-target inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                hideCompleted
-                  ? 'border-[var(--accent-astral)] bg-[var(--accent-astral)] text-[var(--accent-astral-ink)]'
-                  : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
-              }`}
-            >
-              <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Hide Completed</span>
-            </button>
+
+            {!focusMode && (
+              <button
+                type="button"
+                aria-pressed={hideCompleted}
+                onClick={() => setHideCompleted(!hideCompleted)}
+                className={`xv-touch-target inline-flex items-center gap-1.5 rounded-[2px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  hideCompleted
+                    ? 'border-[var(--accent-astral)] bg-[var(--accent-astral)] text-[var(--accent-astral-ink)]'
+                    : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
+                }`}
+              >
+                <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Hide Completed</span>
+              </button>
+            )}
           </div>
         </div>
+
+        {wakeLockMessage && (
+          <p id="companion-wake-status" role="status" className="text-xs text-[var(--text-secondary)]">
+            {wakeLockMessage}
+          </p>
+        )}
+
+        {/* PLAYSTYLE MODE BAR (LOCAL-ONLY COMPANION SETTING) */}
+        <div className="xv-stitch-divider flex flex-wrap items-center justify-between gap-2 pt-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold-strong)]">
+              Playstyle:
+            </span>
+            <PlaystyleSelector compact={true} />
+          </div>
+          {optionalCount > 0 && (
+            <button
+              type="button"
+              aria-pressed={focusPool === chapter.steps}
+              onClick={() => {
+                setOptionalRoute(focusPool === chapter.steps ? null : routeKey);
+                setFocusedStepId(null);
+              }}
+              className="xv-btn-ghost xv-touch-target px-2.5 py-1 text-xs font-medium text-[var(--accent-astral-strong)]"
+            >
+              {focusPool === chapter.steps ? 'Hide' : 'Show'} {optionalCount} Optional {optionalCount === 1 ? 'Step' : 'Steps'}
+            </button>
+          )}
+        </div>
+
+        {/* LIVE "NEXT MISSABLE CUTOFF" CALLOUT */}
+        {nextCutoff ? (
+          <div
+            className={`${
+              nextCutoff.kind === 'lockout' ? 'callout-crimson' : 'callout-astral'
+            } flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs`}
+          >
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+              <ShieldAlert
+                className={`h-4 w-4 shrink-0 ${
+                  nextCutoff.kind === 'lockout'
+                    ? 'text-[var(--accent-crimson-strong)]'
+                    : 'text-[var(--accent-astral-strong)]'
+                }`}
+                aria-hidden="true"
+              />
+              <span
+                className={`font-hud font-bold uppercase tracking-wider ${
+                  nextCutoff.kind === 'lockout'
+                    ? 'text-[var(--accent-crimson-strong)]'
+                    : 'text-[var(--accent-astral-strong)]'
+                }`}
+              >
+                {nextCutoff.kind === 'lockout'
+                  ? `${nextCutoff.chapter < chapter.chapter ? 'Earlier' : 'Next'} Missable Cutoff (${nextCutoff.chapterCode}):`
+                  : `Next Umbra Cleanup Gate (${nextCutoff.chapterCode}):`}
+              </span>
+              <span role="status" className="font-semibold text-[var(--text-primary)]">
+                <SpoilerText text={nextCutoff.gateTitle} /> · {nextCutoff.remainingCount} remaining
+              </span>
+              <span
+                className={`xv-milepost ${
+                  nextCutoff.kind === 'lockout' ? 'xv-milepost-crimson' : 'xv-milepost-astral'
+                }`}
+              >
+                {nextCutoff.kind === 'lockout' && nextCutoff.cleanupCount > 0
+                  ? `${nextCutoff.lockoutCount} Cutoff · ${nextCutoff.cleanupCount} Cleanup`
+                  : nextCutoff.kind === 'lockout' ? 'Chapter Cutoff' : 'Route Cleanup'}
+              </span>
+              {nextCutoff.recoveryStatus && <RecoveryBadge status={nextCutoff.recoveryStatus} />}
+            </div>
+            <button
+              type="button"
+              onClick={() => goToStep(nextCutoff.chapter, nextCutoff.stepId, `${nextCutoff.stepId}-${nextCutoff.placement}-gate`)}
+              className={`xv-btn-ghost xv-touch-target shrink-0 px-2.5 py-1 text-xs font-semibold ${
+                nextCutoff.kind === 'lockout'
+                  ? 'text-[var(--accent-crimson-strong)]'
+                  : 'text-[var(--accent-astral-strong)]'
+              }`}
+            >
+              Jump to {nextCutoff.chapterCode} →
+            </button>
+          </div>
+        ) : (
+          <div className="callout-emerald flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs">
+            <div className="flex items-center gap-2 font-semibold text-[var(--accent-emerald-strong)]">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>All Departure &amp; Cutoff Gates Cleared — Safe Route!</span>
+            </div>
+          </div>
+        )}
 
         <div
           role="tablist"
@@ -1306,7 +1581,7 @@ export function ChaptersWalkthroughView({
               e,
               CHAPTER_TAB_IDS,
               String(chapter.chapter),
-              (next) => setActiveChapter(Number(next)),
+              (next) => selectChapter(Number(next)),
               'chapter',
             )
           }
@@ -1314,7 +1589,8 @@ export function ChaptersWalkthroughView({
         >
           {CHAPTERS_WALKTHROUGH.map((c) => {
             const selected = c.chapter === chapter.chapter;
-            const chDone = c.steps.every((s) => isChecked(s.id));
+            const modeSteps = c.steps.filter((s) => isStepRequiredOrGuarded(s, playstyle));
+            const chDone = modeSteps.length > 0 && modeSteps.every((s) => isChecked(s.id));
             const hasCutoff = CHAPTER_CUTOFF_SET.has(c.chapter);
             return (
               <button
@@ -1326,7 +1602,7 @@ export function ChaptersWalkthroughView({
                 aria-controls="chapter-tabpanel"
                 aria-label={`Chapter ${c.chapter}${hasCutoff ? ' (Missable Cutoff)' : ''}`}
                 tabIndex={selected ? 0 : -1}
-                onClick={() => setActiveChapter(c.chapter)}
+                onClick={() => selectChapter(c.chapter)}
                 className={`xv-touch-target relative inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-1.5 font-mono text-xs font-semibold uppercase tabular-nums transition-colors ${
                   selected
                     ? 'border-2 border-[var(--border-regal)] bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]'
@@ -1365,9 +1641,11 @@ export function ChaptersWalkthroughView({
         aria-labelledby={`chapter-tab-${chapter.chapter}`}
         className="space-y-4"
       >
-        {/* Chapter Hero Plate */}
+        {/* Chapter Hero Plate (compact in Focus Mode for couch/phone ergonomics) */}
         <section id={`chapter-${chapter.chapter}`} className="xv-folio xv-crest-rule overflow-hidden">
-          <EosHighwayBanner chapter={chapter.chapter} className="h-20 w-full sm:h-24" />
+          {!focusMode && (
+            <EosHighwayBanner chapter={chapter.chapter} className="h-20 w-full sm:h-24" />
+          )}
           <div className="space-y-3 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -1377,9 +1655,15 @@ export function ChaptersWalkthroughView({
                 <span className={`xv-milepost ${umbraBanner.classes}`}>
                   {umbraBanner.label}
                 </span>
+                {focusMode && (
+                  <span className="xv-milepost xv-milepost-astral">
+                    Focus · Step {focusedIndex + 1}/{focusPool.length}
+                  </span>
+                )}
               </div>
               <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
-                {completedInChapter} / {chapter.steps.length} Steps ({chapterPercent}%)
+                {completedInChapter} / {includedSteps.length} {activeModeMeta.shortLabel} Steps (
+                {chapterPercent}%)
               </span>
             </div>
 
@@ -1390,9 +1674,11 @@ export function ChaptersWalkthroughView({
               <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-astral-strong)]">
                 {chapter.regions}
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                {cleanSpoilerText(chapter.summary, spoilerSafe)}
-              </p>
+              {!focusMode && (
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {cleanSpoilerText(chapter.summary, spoilerSafe)}
+                </p>
+              )}
             </div>
 
             <RegaliaOdometerGauge
@@ -1400,7 +1686,7 @@ export function ChaptersWalkthroughView({
               tone={chapter.umbraStatus === 'one-way-corridor' ? 'crimson' : 'gold'}
               percent={chapterPercent}
               label={`${chapter.chapterCode} completion ${chapterPercent}%`}
-              readout={`${completedInChapter}/${chapter.steps.length} · ${chapterPercent}%`}
+              readout={`${completedInChapter}/${includedSteps.length} · ${chapterPercent}%`}
             />
 
             {chapter.cutoffWarning && (
@@ -1420,8 +1706,7 @@ export function ChaptersWalkthroughView({
         {/* STEP CARDS (100% ZERO-REDIRECT INLINE COLLAPSIBLE DOSSIERS) */}
         {visibleSteps.length === 0 ? (
           <div className="xv-folio p-6 text-center text-sm text-[var(--text-secondary)]">
-            Every step in {chapter.chapterCode} is checked off! Toggle “Hide Completed” off to review
-            completed steps, or advance to the next chapter below.
+            All visible {activeModeMeta.shortLabel} steps are checked. Turn off “Hide Completed” to review them.
           </div>
         ) : (
           <div className="space-y-3">
@@ -1433,6 +1718,9 @@ export function ChaptersWalkthroughView({
               const displayTitle = spoilerSafe
                 ? cleanSpoilerText(step.safeTitle ?? step.title, true)
                 : step.title;
+              const linkedShops = (step.linkedShopIds ?? [])
+                .map((sid) => SHOPS_BY_ID.get(sid))
+                .filter((s): s is ShopEntry => Boolean(s));
 
               const { checkIds, intelIds, intelIdSet } = collectStepInlineIntel(step);
               const openCheckIds = checkIds.filter((cid) =>
@@ -1443,52 +1731,85 @@ export function ChaptersWalkthroughView({
               );
 
               return (
-                <article
-                  key={step.id}
-                  id={step.id}
-                  className={`xv-folio p-4 sm:p-5 ${
-                    step.kind === 'cutoff' || step.missable
-                      ? 'xv-folio-crimson'
-                      : step.kind === 'side'
-                        ? 'xv-folio-astral'
-                        : ''
-                  }`}
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0 flex-1">
-                      <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                        <span className={`xv-milepost ${badge.classes}`}>
-                          {badge.label}
-                        </span>
-                        <span className="xv-milepost xv-milepost-neutral">
-                          {step.region}
-                        </span>
+                <div key={step.id} className="space-y-3">
+                  {/* Live "Before You Leave / Safe to Advance?" Pre-Step Cutoff Gate */}
+                  {step.beforeGate && (
+                    <BeforeYouLeave id={`${step.id}-before-gate`} gate={step.beforeGate} />
+                  )}
+
+                  <article
+                    id={step.id}
+                    className={`xv-folio p-4 sm:p-5 ${
+                      step.kind === 'cutoff' || step.missable
+                        ? 'xv-folio-crimson'
+                        : step.kind === 'side'
+                          ? 'xv-folio-astral'
+                          : ''
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+                          <span className={`xv-milepost ${badge.classes}`}>
+                            {badge.label}
+                          </span>
+                          <span className="xv-milepost xv-milepost-neutral">
+                            {step.region}
+                          </span>
+                          {step.recoveryStatus && <RecoveryBadge status={step.recoveryStatus} />}
+                        </div>
+                        <XvCheckbox
+                          checked={stepDone}
+                          onChange={() => toggleChecked(step.id)}
+                          label={displayTitle}
+                        />
                       </div>
-                      <XvCheckbox
-                        checked={stepDone}
-                        onChange={() => toggleChecked(step.id)}
-                        label={displayTitle}
-                      />
+
+                      <button
+                        type="button"
+                        aria-pressed={isBookmarked}
+                        onClick={() => setRouteBookmark(isBookmarked ? '' : bookmarkKey)}
+                        className={`xv-touch-target inline-flex shrink-0 items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                          isBookmarked
+                            ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]'
+                            : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]'
+                        }`}
+                      >
+                        <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+                      </button>
                     </div>
 
-                    <button
-                      type="button"
-                      aria-pressed={isBookmarked}
-                      onClick={() => setRouteBookmark(isBookmarked ? '' : bookmarkKey)}
-                      className={`xv-touch-target inline-flex shrink-0 items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-                        isBookmarked
-                          ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]'
-                          : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)]'
-                      }`}
-                    >
-                      <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
-                    </button>
-                  </div>
+                    {/* Compact Mid-Combat Boss Quick-Card(s) — 100% Spoiler-Safe */}
+                    {step.bossQuickCards && step.bossQuickCards.length > 0 && (
+                      <div className="mt-3 space-y-2.5">
+                        {step.bossQuickCards.map((card) => {
+                          const enemy = BESTIARY_BY_ID.get(card.enemyId);
+                          const name = card.name ?? enemy?.name ?? card.enemyId;
+                          const safeName = enemy?.spoilerSafeName ?? name;
+                          return (
+                            <BossQuickCard
+                              key={card.enemyId}
+                              card={card}
+                              name={name}
+                              safeName={safeName}
+                            />
+                          );
+                        })}
+                      </div>
+                    )}
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {cleanSpoilerText(step.details, spoilerSafe)}
-                  </p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {cleanSpoilerText(step.details, spoilerSafe)}
+                    </p>
+
+                  {playstyle === 'platinum' && (step.linkedPitioss || step.id === 'ch15-07') && (
+                    <p className="callout-astral mt-2 px-2.5 py-2 text-xs text-[var(--text-primary)]">
+                      {step.linkedPitioss
+                        ? 'Trophy route: stop after Regalia Type-F. Pitioss is optional.'
+                        : 'Trophy route: 80 side quests, 76 Datalogs, skills, Ascension and the platform’s obtainable achievements. The full Hunt list is optional.'}
+                    </p>
+                  )}
 
                   {step.tactics && step.tactics.length > 0 && (
                     <ul className="mt-3 space-y-1.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
@@ -1645,6 +1966,14 @@ export function ChaptersWalkthroughView({
                         </div>
                       )}
                     </div>
+                  )}
+
+                  {/* Inline New Shop Stock & Recommended Buys (<details> disclosure — ZERO redirects) */}
+                  {linkedShops.length > 0 && <InlineShopStock shops={linkedShops} stepId={step.id} />}
+
+                  {/* Inline Checkable Route Pickups & Missable Checks */}
+                  {step.pickupChecks && step.pickupChecks.length > 0 && (
+                    <StepPickupChecklist pickups={step.pickupChecks} />
                   )}
 
                   {/* Inline checkIds sub-pills with in-place collapsible dossier toggles (ZERO redirects) */}
@@ -1804,40 +2133,78 @@ export function ChaptersWalkthroughView({
                       )}
                     </div>
                   )}
-                </article>
+                  </article>
+
+                  {/* Live "Before You Leave / Safe to Advance?" Post-Step Cutoff Gate */}
+                  {step.afterGate && (
+                    <BeforeYouLeave id={`${step.id}-after-gate`} gate={step.afterGate} />
+                  )}
+                </div>
               );
             })}
           </div>
         )}
 
-        {/* Prev / Next Chapter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <button
-            type="button"
-            disabled={chapter.chapter <= 1}
-            onClick={() => setActiveChapter(chapter.chapter - 1)}
-            className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold disabled:opacity-45 sm:text-sm"
-          >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Previous Chapter</span>
-          </button>
-          <button
-            type="button"
-            disabled={chapter.chapter >= 15}
-            onClick={() => setActiveChapter(chapter.chapter + 1)}
-            className="xv-regal-cta xv-touch-target inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm disabled:opacity-45"
-          >
-            <span>Next Chapter</span>
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+        {/* FOCUS MODE THUMB-FRIENDLY BOTTOM NAVIGATION BAR OR CHAPTER PREV/NEXT BAR */}
+        {focusMode ? (
+          <nav aria-label="Current step controls" className="xv-folio xv-folio-astral sticky bottom-0 z-20 flex flex-wrap items-center justify-between gap-2 p-2.5">
+            <button
+              type="button"
+              disabled={isAtVeryStart}
+              onClick={handleFocusPrev}
+              className="xv-btn-ghost xv-touch-target inline-flex min-h-[44px] items-center gap-1 px-2.5 py-2 text-sm font-semibold disabled:opacity-45"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              Prev
+            </button>
+            <button
+              type="button"
+              disabled={routeComplete}
+              onClick={handleCompleteAndAdvance}
+              className="xv-regal-cta xv-touch-target inline-flex min-h-[44px] flex-1 items-center justify-center gap-1 px-2.5 py-2 text-xs disabled:opacity-45 sm:flex-none sm:text-sm"
+            >
+              {routeComplete ? 'Route Complete' : beforeGatePending || (isStepCompleteAlready && afterGatePending)
+                ? 'Review Cutoff Checks'
+                : isStepCompleteAlready ? 'Advance to Next Step' : 'Complete Step & Advance'}
+              {!routeComplete && <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />}
+            </button>
+            {!routeComplete && (focusedIndex < focusPool.length - 1 || chapter.chapter < 15) && (
+              <button type="button" onClick={handleFocusNext} className="xv-btn-ghost xv-touch-target px-2.5 py-2 text-xs font-semibold">
+                Skip for Now
+              </button>
+            )}
+          </nav>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button
+              type="button"
+              disabled={chapter.chapter <= 1}
+              onClick={() => selectChapter(chapter.chapter - 1)}
+              className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold disabled:opacity-45 sm:text-sm"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              <span>Previous Chapter</span>
+            </button>
+            <button
+              type="button"
+              disabled={chapter.chapter >= 15}
+              onClick={() => selectChapter(chapter.chapter + 1)}
+              className="xv-regal-cta xv-touch-target inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm disabled:opacity-45"
+            >
+              <span>Next Chapter</span>
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
 
         {/* Per-chapter Scratchpad */}
-        <ScratchpadBox
-          noteKey={`ch-${chapter.chapter}-notes`}
-          label={`Chapter ${chapter.chapter} Field Notes`}
-          placeholder={`Track your Chapter ${chapter.chapter} pickups, remaining photos, Cid parts, or boss loadouts…`}
-        />
+        {!focusMode && (
+          <ScratchpadBox
+            noteKey={`ch-${chapter.chapter}-notes`}
+            label={`Chapter ${chapter.chapter} Field Notes`}
+            placeholder={`Track your Chapter ${chapter.chapter} pickups, remaining photos, Cid parts, or boss loadouts…`}
+          />
+        )}
       </div>
     </div>
   );

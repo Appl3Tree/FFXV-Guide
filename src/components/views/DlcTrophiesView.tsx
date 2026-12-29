@@ -19,6 +19,7 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
 import type { AchievementEntry, GuidePlatform } from '../../types/guide';
 import { RegaliaOdometerGauge } from '../svg/RegaliaOdometerGauge';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XvCheckbox } from '../ui/XvCheckbox';
 
@@ -467,11 +468,7 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
                           : 'Console Discontinued'}
                       </span>
                     )}
-                    {ach.missable && (
-                      <span className="xv-milepost xv-milepost-crimson">
-                        Missable
-                      </span>
-                    )}
+                    {ach.recoveryStatus && <RecoveryBadge status={ach.recoveryStatus} />}
                   </div>
 
                   <XvCheckbox

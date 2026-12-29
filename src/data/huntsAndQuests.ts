@@ -509,6 +509,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     questCount: 15,
     keyRewards: 'Ultima Blade (364 ATK), Drain Lance III, Force Stealer II, Plunderers II, Valiant II, Absorb Shield II + all 6 Machinery Plus weapons',
     cutoffNote: 'NEVER sell yellow-icon upgradable weapons—Engine Blade is strictly 1 per playthrough!',
+    recoveryStatus: 'permanent',
     walkthroughSummary:
       'Give Cid each base weapon + required part, clear 1–3 hunts/quests, and rest at a camp/motel until he phones. Engine Blade upgrades 3 times (Rusted Bit → Glass Gemstone → Sturdy Helixhorn from Ch. 3 Old Lestallum Duplicorns!).',
     linkedBestiaryId: 'enemy-spiracorn',
@@ -658,7 +659,8 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     chapterStart: 'Chapter 14 (3 Base Camp) & Chapter 15 Postgame (A Gift from Cid)',
     questCount: 4,
     keyRewards: 'Wanderer’s / Clever’s / Tall’s Talismans, Cor joins Phase 2 of the Citadel Gate Boss fight (Ch. 14), and replica Regalia Type-D inside Insomnia (Ch. 15)',
-    cutoffNote: 'ONLY the 3 Base Camp quests (Relics of the Empire, A Glaive Out of Time, Crown City Without a King) appear in Chapter 14—complete all 3 BEFORE fighting the Citadel Gate Boss so Cor joins Phase 2. A Gift from Cid unlocks in Chapter 15 Postgame!',
+    cutoffNote: 'Complete Relics of the Empire, A Glaive Out of Time, and Crown City Without a King before the Citadel Gate fight if you want Cor to join phase two. Quests can still be finished in present Insomnia, but replay Chapter 14 to recover Cor’s assist. A Gift from Cid unlocks in Chapter 15.',
+    recoveryStatus: 'chapter-select',
     walkthroughSummary:
       'In Royal/Windows Edition’s expanded Chapter 14 Insomnia: (1) A Glaive Out of Time (9 batteries around Vesperway → Wanderer’s Talisman), (2) Crown City Without a King (5 zoomed-out photos → Clever’s Talisman), and (3) Relics of the Empire (Josef upstairs — clear 3 Imperial Bases → Tall’s Talisman + Magnetron & Magitek Suit!). Return in Ch. 15 for Talcott’s A Gift from Cid.',
     linkedBestiaryId: 'enemy-cerberus',
@@ -672,7 +674,8 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     chapterStart: 'Chapter 3 ONLY',
     questCount: 1,
     keyRewards: '500 EXP + unique Chapter 3 worldbuilding dialogue (Disc of Cauthess)',
-    cutoffNote: 'HARD CUTOFF — End of Chapter 3! Vanishes permanently the moment you agree to follow the Chancellor in The Way of Gods and Kings.',
+    cutoffNote: 'Finish by the end of Chapter 3, before agreeing to follow the Chancellor in The Way of Gods and Kings. Umbra will not restore this quest; replay Chapter 3 if you miss it.',
+    recoveryStatus: 'chapter-select',
     walkthroughSummary:
       'Speak with the NPC outside Wiz Chocobo Post (or near the Disc overlook) in Chapter 3 and inspect the meteor trail overlooking the Disc of Cauthess before triggering Chapter 4.',
     tags: ['base', 'missable'],
@@ -686,6 +689,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     questCount: 1,
     keyRewards: 'Cup Noodles (#103) quest completion + route-exclusive Bestiary foe',
     cutoffNote: '3 mutually exclusive choices (Meat → Rogue Behemoth Lv. 35, Egg → Glimmering Zu Egg, Shrimp → Rogue Karlabos Lv. 40). Pick Meat or Shrimp for Bestiary; 100% Bestiary needs Chapter Select for the other.',
+    recoveryStatus: 'chapter-select',
     walkthroughSummary:
       'Available in Lestallum during Chapter 8. Choose Meat (Rogue Behemoth) or Shrimp (Rogue Karlabos)—Egg skips a unique Bestiary entry—then camp once with your chosen ingredient (Behemoth Round / Zu Egg / Karlabos Carapace); the permanent dish remains Cup Noodles.',
     linkedBestiaryId: 'enemy-rogue-behemoth',
@@ -700,6 +704,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     questCount: 2,
     keyRewards: 'Chocobo Chick charm/EXP + exclusive Chapter 10 completion flags',
     cutoffNote: 'HARD CUTOFF — ONE-WAY CHAPTER! Accept BOTH quests on the platform BEFORE taking the elevator down, shoot all 4 daytime photos, and turn both in BEFORE boarding the train!',
+    recoveryStatus: 'chapter-select',
     walkthroughSummary:
       'Round up the hidden Chocobabies on the station deck (including #4 by the lift doors), snap all 4 Fodina Caestino mine photographs in daylight (upstairs by Megalixir, off rock below Plantagh Haven, NE generator fork, and SW Ice pool), and turn in before talking to the train conductor.',
     linkedBestiaryId: 'enemy-falxfang',
@@ -739,6 +744,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     questCount: 1,
     keyRewards: 'Magitek Suit, Death Penalty (100% drop), Faded Letter Datalog, Love Turned Tragic achievement',
     cutoffNote: 'Nighttime ONLY (20:00–05:00)—Melusine vanishes if dawn breaks before you defeat her!',
+    recoveryStatus: 'umbra',
     walkthroughSummary:
       'Accept the plea at Meldacio HQ, reach Vesperpool right after dusk with Ribbons and Golden Tail Soup, match her rotating elemental weakness via Ignis’s Enhancement, and burst with Armiger Unleashed.',
     linkedBestiaryId: 'enemy-melusine',
@@ -753,6 +759,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     questCount: 1,
     keyRewards: 'Black Hood (auto-dodge accessory!), Genji Gloves, Black Prince, 50+ Oracle Ascension Coins',
     cutoffNote: 'SAVE IMMEDIATELY UPON EXITING PITIOSS RUINS before touching the Regalia Type-F—a takeoff crash wipes the entire clear!',
+    recoveryStatus: 'umbra',
     walkthroughSummary:
       'Fly Regalia Type-F to the short Hulldagh Pike dirt runway north of Ravatogh, enter the ruins after 20:00, and master Noctis’s solo 9-chamber 3D platforming labyrinth to claim Genji Gloves and Black Hood.',
     tags: ['postgame'],
@@ -779,6 +786,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     questCount: 9,
     keyRewards: 'Sealbreaker’s Key → endgame weapons & accessories across 8 dungeons → Hunter’s Medal + 23 Monolith Datalogs',
     cutoffNote: 'Do NOT miss Rotten Splinterbone (break Mictlantecihuatl’s wings on Steyliff 100F) or The Grand Chamberlain (Fociaugh 6F NE-2)!',
+    recoveryStatus: 'chapter-select',
     walkthroughSummary:
       'Clear the 4 prerequisite optional dungeons, obtain Sealbreaker’s Key from Ezma, and conquer all 8 sealed depths from Keycatrich (20F) through Steyliff (100F) and No-Items Costlemark (60F).',
     linkedBestiaryId: 'enemy-bilrost',

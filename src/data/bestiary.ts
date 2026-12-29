@@ -1,7 +1,5 @@
 import type { BestiaryEntry } from '../types/guide';
 
-export const ENEMY_ALMANAC_TOTAL = 209;
-
 export const FFXV_BESTIARY: BestiaryEntry[] = [
   // =========================================================================
   // STORY BOSSES (22)

@@ -53,7 +53,7 @@ export const KEY_RECIPES: RecipeEntry[] = [
     category: 'Endgame Buff',
     effects: 'Attack +400, Defense +300, Complete Status Immunity (Resilient — blocks Toad/Confusion/Petrify!)',
     ingredients: 'Kujata Marrow, Killer Tomato, Vesproom',
-    unlockMethod: 'Eat at Meldacio Hunter HQ diner (3,200 Gil).',
+    unlockMethod: 'Eat Marrowshroom Chowder at Meldacio Hunter HQ (3,200 Gil) or buy Iron Shelf Recipes, Vol. 5 (1,200 Gil) from Old Gobunant’s Boat in Altissia.',
     tags: ['base', 'postgame'],
   },
   {
@@ -118,7 +118,7 @@ export const KEY_RECIPES: RecipeEntry[] = [
     category: 'Skill & Story',
     effects: 'EXP +40%, Attack +200, +25% Drop Rate',
     ingredients: 'Ulwaat Berries, Sweet Pepper, Birdbeast Egg',
-    unlockMethod: 'Inspect the recipe book inside the Verinas Mart - Ravatogh rest stop.',
+    unlockMethod: 'Purchase Iron Shelf Recipes, Vol. 8 (3,000 Gil) at Altissia JM Market (patch 1.24 / Royal / Windows Edition).',
     tags: ['base'],
   },
   {
@@ -474,7 +474,7 @@ export const KEY_FISH: FishEntry[] = [
     timeOrWeather: 'Morning / Evening',
     bestLure: 'Gemlight: Carbuncle / Sweet Jamming: Custard',
     difficulty: 'Standard',
-    notes: 'Target of Navyth’s 2nd quest (Navyth’s Challenge); unlocks the Butterfly Edge rod.',
+    notes: 'Target of Navyth’s 2nd quest (Navyth’s Challenge). Tabby’s Tackle Shack at Rachsia Bridge sells the Butterfly Edge rod (7,000 Gil) and Galatea reel (6,800 Gil) before fishing discounts.',
     tags: ['base'],
   },
   {
@@ -605,13 +605,13 @@ export const FISHING_GEAR_AND_SKILLS_GUIDE = {
     {
       slot: 'Best Line',
       name: 'Dragon’s Beard',
-      source: 'Vesperpool Tackle Shop (Bob’s Fly Fishing, 2,000 durability). Always keep 10+ spools stocked.',
+      source: 'Bert’s Bobbers ’n’ Stuff or The Fisherman’s Friend at the Vesperpool (500 Gil before fishing discounts, 2,000 durability). Bring spare spools.',
     },
     {
       slot: 'Top Boss Lures',
-      name: 'Big Master Typhon · Big Blaze Bahamut · Death Spin',
+      name: 'Big Master Typhon · Big Blaze Bahamut',
       source:
-        'Big Master Typhon (45,000 Totomostro medals — Pink Jade Gar), Big Blaze Bahamut (Liege of the Lake Tour at Vesperpool — Regal Arapaima & Styrial Bluefin Tuna), Death Spin (Vesperpool shop / alt boss lure).',
+        'Big Master Typhon (45,000 Totomostro medals — Pink Jade Gar), Big Blaze Bahamut (Liege of the Lake Tour at Vesperpool — Regal Arapaima & Styrial Bluefin Tuna).',
     },
   ],
   fastestLevel10Paths: [

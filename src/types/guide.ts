@@ -28,6 +28,39 @@ export type EosRegion =
   | 'Global';
 
 export type ChapterStepKind = 'story' | 'missable' | 'cutoff' | 'boss' | 'side' | 'postgame';
+export type RecoveryStatus = 'permanent' | 'chapter-select' | 'umbra' | 'ng-plus' | 'episode-replay';
+export type PlaystyleMode = 'story' | 'platinum' | '100%';
+
+export interface StepPickupCheck {
+  id: string;
+  label: string;
+  recoveryStatus: RecoveryStatus;
+  minPlaystyle?: PlaystyleMode;
+}
+
+export interface CutoffCheck {
+  id: string;
+  label?: string;
+  recoveryStatus: RecoveryStatus;
+  minPlaystyle?: PlaystyleMode;
+}
+
+export interface CutoffGate {
+  title: string;
+  recoveryStatus?: RecoveryStatus;
+  note?: string;
+  checks: readonly CutoffCheck[];
+}
+
+export interface BossQuickCard {
+  enemyId: string;
+  name?: string;
+  weakness: string;
+  resist: string;
+  keyDrop: string;
+  breakTrigger: string;
+  danger: string;
+}
 
 export interface ChapterRouteNote {
   heading: string;
@@ -44,7 +77,13 @@ export interface ChapterStep {
   tactics?: string[];
   routeNotes?: ChapterRouteNote[];
   checkIds?: string[];
+  pickupChecks?: StepPickupCheck[];
   missable?: boolean;
+  recoveryStatus?: RecoveryStatus;
+  beforeGate?: CutoffGate;
+  afterGate?: CutoffGate;
+  bossQuickCards?: BossQuickCard[];
+  linkedShopIds?: string[];
   linkedBestiaryId?: string;
   linkedArmId?: string;
   linkedQuestId?: string;
@@ -173,6 +212,7 @@ export interface SideQuestChainEntry {
   questCount: number;
   keyRewards: string;
   cutoffNote?: string;
+  recoveryStatus?: RecoveryStatus;
   walkthroughSummary: string;
   linkedBestiaryId?: string;
   tags: ScopeTag[];
@@ -268,12 +308,14 @@ export interface DatalogEntry {
   tags: ScopeTag[];
 }
 
+export type ShopStockNote = string | { text: string; stepIds: readonly string[] };
+
 export interface ShopEntry {
   id: string;
   name: string;
   region: EosRegion;
   chapterAccess: string;
-  notableStock: string[];
+  notableStock: readonly ShopStockNote[];
   tip: string;
 }
 
@@ -320,6 +362,7 @@ export interface AchievementEntry {
   conditionReal?: string;
   guideTip: string;
   missable?: boolean;
+  recoveryStatus?: RecoveryStatus;
   ps4Only?: boolean;
   consoleDiscontinued?: boolean;
   tags: ScopeTag[];

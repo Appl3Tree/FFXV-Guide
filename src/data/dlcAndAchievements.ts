@@ -260,6 +260,7 @@ export const FFXV_ACHIEVEMENTS: AchievementEntry[] = [
     conditionReal: 'Defeat Ifrit in Chapter 14 on Normal difficulty.',
     guideTip: 'MISSABLE ON EASY! Verify Options → Difficulty is set to Normal BEFORE stepping into the Insomnia Citadel courtyard.',
     missable: true,
+    recoveryStatus: 'chapter-select',
     tags: ['base', 'missable'],
   },
   {
@@ -429,6 +430,7 @@ export const FFXV_ACHIEVEMENTS: AchievementEntry[] = [
     conditionSafe: 'Fill 80% of the Datalog (76 of 94 total entries).',
     guideTip: 'MISSABLE RISK: 70 entries are non-missable, so you MUST grab at least 6 of the 24 missables across Chapters 10, 12, 13 (Noctis route!), and 14!',
     missable: true,
+    recoveryStatus: 'chapter-select',
     tags: ['base', 'missable', 'postgame'],
   },
   {
@@ -475,6 +477,7 @@ export const FFXV_ACHIEVEMENTS: AchievementEntry[] = [
     conditionSafe: 'Collect all 48 items in a single playthrough of Episode Gladiolus.',
     guideTip: 'Missable within a run—sweep every side path and alcoves around each haven before crossing boss thresholds.',
     missable: true,
+    recoveryStatus: 'episode-replay',
     tags: ['dlc', 'missable'],
   },
   {
@@ -484,6 +487,7 @@ export const FFXV_ACHIEVEMENTS: AchievementEntry[] = [
     conditionSafe: 'Uproot all 19 stone columns in a single playthrough of Episode Gladiolus.',
     guideTip: 'Track all 19 pillars room-by-room before finishing each encounter; uprooting a column even without throwing it counts.',
     missable: true,
+    recoveryStatus: 'episode-replay',
     tags: ['dlc', 'missable'],
   },
   {
@@ -629,6 +633,7 @@ export const FFXV_ACHIEVEMENTS: AchievementEntry[] = [
     conditionSafe: 'Collect all 15 Altissian documents in Episode Ignis.',
     guideTip: 'MISSABLE WITHIN A RUN: Sweep all docks, rooftops, and resistance camps before crossing the final Altar point of no return.',
     missable: true,
+    recoveryStatus: 'episode-replay',
     tags: ['dlc', 'missable'],
   },
   {

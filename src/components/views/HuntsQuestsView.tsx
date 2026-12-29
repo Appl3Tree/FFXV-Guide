@@ -12,6 +12,7 @@ import {
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
 import type { EosRegion } from '../../types/guide';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XvCheckbox } from '../ui/XvCheckbox';
 import type { CrossViewJump } from './tabListNav';
@@ -593,9 +594,12 @@ export function HuntsQuestsView({
                           className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
                           aria-hidden="true"
                         />
-                        <span className="font-medium text-[var(--text-primary)]">
-                          {cleanSpoilerText(sq.cutoffNote, spoilerSafe)}
-                        </span>
+                        <div className="space-y-1.5">
+                          {sq.recoveryStatus && <RecoveryBadge status={sq.recoveryStatus} />}
+                          <p className="font-medium text-[var(--text-primary)]">
+                            {cleanSpoilerText(sq.cutoffNote, spoilerSafe)}
+                          </p>
+                        </div>
                       </div>
                     )}
                   </div>

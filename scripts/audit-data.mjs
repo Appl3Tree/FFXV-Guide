@@ -228,8 +228,12 @@ check(enemies.length >= 150, `Expected 150+ Bestiary entries, got ${enemies.leng
 const enemyIds = checkUniqueIds('Bestiary', enemies);
 const enemyById = new Map(enemies.map((e) => [e.id, e]));
 check(
-  chapterMeta.BESTIARY_TOTAL_COUNT === enemies.length,
-  `BESTIARY_TOTAL_COUNT (${chapterMeta.BESTIARY_TOTAL_COUNT}) must equal FFXV_BESTIARY.length (${enemies.length})`,
+  chapterMeta.BESTIARY_PROFILE_COUNT === enemies.length,
+  `BESTIARY_PROFILE_COUNT (${chapterMeta.BESTIARY_PROFILE_COUNT}) must equal FFXV_BESTIARY.length (${enemies.length})`,
+);
+check(
+  chapterMeta.ENEMY_ALMANAC_TOTAL === 209,
+  `ENEMY_ALMANAC_TOTAL (${chapterMeta.ENEMY_ALMANAC_TOTAL}) must be 209 (Royal/Windows Edition Almanac total)`,
 );
 const expectedCategories = [
   'Story Boss',
@@ -290,8 +294,26 @@ check(
 );
 
 const shops = gearArchives.FFXV_SHOPS;
-check(shops.length === 8, `Expected 8 Shops, got ${shops.length}`);
+check(shops.length === 14, `Expected 14 Shops, got ${shops.length}`);
 const shopIds = checkUniqueIds('Shops', shops);
+for (const shop of shops) {
+  const linked = allSteps.filter((step) => step.linkedShopIds?.includes(shop.id));
+  check(linked.length > 0, `Shop ${shop.id}: no walkthrough stop`);
+  for (const note of shop.notableStock) {
+    if (typeof note === 'string') continue;
+    for (const stepId of note.stepIds) {
+      check(linked.some((step) => step.id === stepId), `Shop ${shop.id}: scoped stock at ${stepId} is unlinked`);
+    }
+  }
+}
+for (let vol = 1; vol <= 9; vol += 1) {
+  const found = shops.some((s) =>
+    s.notableStock.some((note) =>
+      (typeof note === 'string' ? note : note.text).includes(`Iron Shelf Recipes, Vol. ${vol}`),
+    ),
+  );
+  check(found, `FFXV_SHOPS missing Iron Shelf Recipes, Vol. ${vol}`);
+}
 
 const totomostro = gearArchives.TOTOMOSTRO_PRIZES;
 check(totomostro.length === 13, `Expected 13 Totomostro prizes, got ${totomostro.length}`);
@@ -335,9 +357,47 @@ checkIdParity(
   progress.CONSOLE_DISCONTINUED_ACH_IDS,
 );
 
-// 9. Cross-reference integrity & unique terminal checkIds
+// 9. Cross-reference integrity, route pickup checks & gate release invariant
 const validTrackableSet = new Set(progress.ALL_TRACKABLE_IDS);
 const seenTerminalCheckIds = new Map();
+const pickupIdPattern = /^pickup-[a-z0-9-]{1,80}$/;
+const allPickupIds = new Set();
+
+for (const step of allSteps) {
+  for (const p of step.pickupChecks ?? []) {
+    check(
+      pickupIdPattern.test(p.id),
+      `Step ${step.id}: invalid pickupCheck id "${p.id}" (must match ${pickupIdPattern})`,
+    );
+    check(Boolean(p.label && p.label.trim()), `Step ${step.id}: pickupCheck "${p.id}" missing label`);
+    if (allPickupIds.has(p.id)) {
+      errors.push(`Duplicate pickupCheck id "${p.id}" on step ${step.id}`);
+    }
+    allPickupIds.add(p.id);
+  }
+}
+
+for (const ch of chapters) {
+  for (let i = 0; i < ch.steps.length; i += 1) {
+    const step = ch.steps[i];
+    const laterGateIds = new Set();
+    for (let j = i; j < ch.steps.length; j += 1) {
+      const target = ch.steps[j];
+      for (const gate of [target.beforeGate, target.afterGate]) {
+        if (!gate) continue;
+        for (const item of gate.checks) {
+          laterGateIds.add(item.id);
+        }
+      }
+    }
+    for (const p of step.pickupChecks ?? []) {
+      check(
+        laterGateIds.has(p.id),
+        `Gate release invariant failed: Chapter ${ch.chapter} pickupCheck "${p.id}" (${step.id}) is not represented in a beforeGate/afterGate at or after ${step.id}`,
+      );
+    }
+  }
+}
 
 for (const step of allSteps) {
   if (step.linkedBestiaryId) {
@@ -354,6 +414,24 @@ for (const step of allSteps) {
   }
   if (step.linkedArchiveId) {
     check(logIds.has(step.linkedArchiveId), `Step ${step.id}: invalid linkedArchiveId "${step.linkedArchiveId}"`);
+  }
+  for (const sid of step.linkedShopIds ?? []) {
+    check(shopIds.has(sid), `Step ${step.id}: invalid linkedShopId "${sid}"`);
+  }
+  for (const card of step.bossQuickCards ?? []) {
+    check(
+      enemyIds.has(card.enemyId),
+      `Step ${step.id}: invalid bossQuickCard enemyId "${card.enemyId}"`,
+    );
+  }
+  for (const gate of [step.beforeGate, step.afterGate]) {
+    if (!gate) continue;
+    for (const item of gate.checks) {
+      check(
+        validTrackableSet.has(item.id) || allPickupIds.has(item.id),
+        `Step ${step.id}: gate check "${item.id}" not in ALL_TRACKABLE_IDS or step pickupChecks`,
+      );
+    }
   }
   for (const cid of step.checkIds ?? []) {
     check(validTrackableSet.has(cid), `Step ${step.id}: checkId "${cid}" not in ALL_TRACKABLE_IDS`);
@@ -527,5 +605,5 @@ if (errors.length) {
 }
 
 console.log(
-  `AUDIT:DATA PASSED — 15 chapters (${allSteps.length} steps, CHAPTER_META synced), 13 Royal Arms (7/6), 8 Menace dungeons, 102 Hunts / 293 stars (24 milestones), 22 Side Quest chains, 28 Recipes + 28 Fish (4 boat), ${enemies.length} Bestiary entries, ${weapons.length} Weapons, ${accessories.length} Accessories, 94 Datalogs (24 missable), 8 Shops, 13 Totomostro prizes, 4 DLCs, 65 Achievements (platform-aware 100% math), ${totalDropLinks} drop links, zero imports in progressIds.ts, zero forbidden jargon.`,
+  `AUDIT:DATA PASSED — 15 chapters (${allSteps.length} steps, CHAPTER_META synced), 13 Royal Arms (7/6), 8 Menace dungeons, 102 Hunts / 293 stars (24 milestones), 22 Side Quest chains, 28 Recipes + 28 Fish (4 boat), ${enemies.length} Bestiary profiles (${chapterMeta.ENEMY_ALMANAC_TOTAL} Almanac), ${weapons.length} Weapons, ${accessories.length} Accessories, 94 Datalogs (24 missable), ${shops.length} Shops (incl. Iron Shelf Vol. 1-9 & Ch. 10-14 vendors), 13 Totomostro prizes, 4 DLCs, 65 Achievements (platform-aware 100% math), ${totalDropLinks} drop links, zero imports in progressIds.ts, zero forbidden jargon.`,
 );

@@ -274,16 +274,17 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     });
   }
 
-  // 12. All 8 Shops & Outposts
+  // 12. Shops & Outposts
   for (const shop of FFXV_SHOPS) {
+    const stock = shop.notableStock.map((note) => typeof note === 'string' ? note : note.text);
     pushItem({
       id: `search-${shop.id}`,
       title: shop.name,
-      subtitle: `${shop.region} (${shop.chapterAccess}) · ${shop.notableStock[0] ?? ''}`,
+      subtitle: `${shop.region} (${shop.chapterAccess}) · ${stock[0] ?? ''}`,
       badge: 'Shop',
       targetView: 'gear-archives',
       targetAnchorId: shop.id,
-      keywords: `shop merchant vendor outpost store ${shop.region} ${shop.chapterAccess} ${shop.notableStock.join(' ')} ${shop.tip}`,
+      keywords: `shop merchant vendor outpost store ${shop.region} ${shop.chapterAccess} ${stock.join(' ')} ${shop.tip}`,
       tags: ['base'],
     });
   }

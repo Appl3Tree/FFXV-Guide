@@ -17,6 +17,7 @@ import {
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
 import type { FishEntry, RecipeEntry } from '../../types/guide';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XvCheckbox } from '../ui/XvCheckbox';
 
@@ -274,11 +275,7 @@ export function RecipesFishingView({
                     <span className="xv-milepost xv-milepost-gold-soft">
                       {rec.category}
                     </span>
-                    {rec.missable && (
-                      <span className="xv-milepost xv-milepost-crimson">
-                        Missable!
-                      </span>
-                    )}
+                    {rec.missable && <RecoveryBadge status="chapter-select" />}
                   </div>
 
                   <XvCheckbox

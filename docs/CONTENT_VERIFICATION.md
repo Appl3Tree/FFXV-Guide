@@ -87,3 +87,22 @@ All gameplay claims, permanent missables, chapter cutoffs, boss stats, weapon/ac
   - TrueTrophies / TrueAchievements DLC Guides: `/walkthrough/19` (Gladiolus), `/walkthrough/20` (Ignis — all 15 Altissian documents & Friendly Match), `/walkthrough/21` (Prompto — snowmobile trials & 15:00 Kaiser Behemoth), `/walkthrough/22` (Ardyn — 7 amplifiers & exact 9-category A+ thresholds)
   - Reddit Snowmobile 3-Star Times Cross-Check: `https://www.reddit.com/r/FFXV/comments/6js68r/spoiler_episode_prompto_time_trial_3star_times`
   - Episode Ardyn / Comrades Bahamut Verification: `https://gamefaqs.gamespot.com/xboxone/251743-final-fantasy-xv-episode-ardyn/faqs/77190/sidequests`
+
+---
+
+## Phase 5 — GameFAQs Companion, Inline Shops, Boss Quick-Cards & Factual Audit
+
+### Factual Corrections & Reconciliations Applied
+1. **`Kupoberry Cheesecake` (`recipesAndFishing.ts`, `rec-12`):** Corrected unlock method from inspecting a book at Verinas Mart - Ravatogh to purchasing **`Iron Shelf Recipes, Vol. 8` (`3,000 Gil`) at Altissia JM Market** (Patch 1.24 / Royal / Windows Edition; Verinas Mart sells *Iron Shelf Recipes, Vol. 6* for *Sweet Saltwater Crustacean Curry*). Linked `rec-12` to `ch09-01`.
+2. **`Marrowshroom Chowder` (`recipesAndFishing.ts`, `rec-05`):** Added alternate cookbook unlock **`Iron Shelf Recipes, Vol. 5` (`1,200 Gil`) at Old Gobunant's Boat** in Altissia alongside Meldacio HQ diner (`3,200 Gil`).
+3. **`Orichalcum` Price (`gearArchivesShops.ts`, `shop-04`):** Corrected Meldacio Hunter HQ Culless Munitions price from `10,000 Gil` to **`8,000 Gil`**.
+4. **Vesperpool Tackle Shop Naming & Rod Correction (`gearArchivesShops.ts`, `recipesAndFishing.ts`, `chaptersWalkthrough.ts`):** Corrected `"Bob's Fly Fishing"` to **`Bert's Bobbers 'n' Stuff`** (and **`The Fisherman's Friend`**; *Bob's Bait Emporium* is at Galdin Quay) and corrected **`Death Spin`** (`12,000 Gil`) as a fishing rod rather than a boss lure. Also corrected **Sondonda** in Altissia (`shop-06`) as selling Totomostro Horns (`Resolve 30k / Tenacity 24k / Madness 18k / Cleansing 8k`).
+5. **Bestiary Profile Count vs. Enemy Almanac Total (`chapterMeta.ts`, `bestiary.ts`, `RoadbookHubView.tsx`, `BestiaryView.tsx`):** Reconciled `BESTIARY_TOTAL_COUNT` into explicit, distinct constants **`BESTIARY_PROFILE_COUNT = 195`** (detailed guide profiles in `FFXV_BESTIARY`) and **`ENEMY_ALMANAC_TOTAL = 209`** (Royal / Windows Edition in-game Enemy Almanac total), audited together in `scripts/audit-data.mjs`.
+6. **Complete Shop & Cookbook Coverage (`gearArchivesShops.ts`, `chaptersWalkthrough.ts`):** Expanded `FFXV_SHOPS` from `8` to **`14`** entries covering all **9 `Iron Shelf Recipes` cookbooks (Vol. 1–9)**, regional tackle upgrades (*Dory of the Deep* `Hell Blaster`/`Acubens`, *Tabby's Tackle Shack* `Butterfly Edge`/`Galatea`, *Bert's Bobbers 'n' Stuff* `Death Spin`/`Nereid`), Talcott's Cactuar figures (*Statuette*, *Model*, *Sculpture*, *Effigy*), and the one-way **Ch. 10 Cartanica, Ch. 12 Tenebrae, Ch. 13 Zegnautus Keep, and Ch. 14 Hammerhead / Kingsglaive Base Camp** vendors, linked inline via `<details>` disclosures across matching walkthrough steps.
+
+### Phase 5 Companion & Gate Release Invariants
+- **Cloud Sync Isolation:** `playstyle` (`'story' | 'platinum' | '100%'`), `focusMode`, `currentLabel`, `nextCutoff`, and local route `checkedPickups` persist exclusively under `ff-guides:companion:ff15` outside `GuideSyncEngine`, keeping `toCloudPreferences`, `hashPersistedState`, `ALL_TRACKABLE_IDS`, and `firestore.rules` 100% unchanged and backwards-compatible.
+- **Gate Release Invariant & Recovery Classification:** Every pre-cutoff / departure gate distinguishes **Permanent — Gone Forever** (`Engine Blade` / yellow-`+` Cid weapons, overwriting sole Ch. 15 clear save) and **Recoverable via Chapter Select (Resets Hunts/Quests)** lockouts from **Recoverable via Umbra (Zero Reset)** open-world cleanup. In `True 100%` mode, gates include every checkable route pickup (`pickup-*` + linked `ALL_TRACKABLE_IDS`) before its cutoff and never show `Safe to Advance` while any active check remains unchecked.
+- **Primary Sources Cross-Checked:**
+  - GameFAQs `bover_87` FFXV Windows Edition Shops & Missable Walkthrough: `https://gamefaqs.gamespot.com/pc/217648-final-fantasy-xv-windows-edition/faqs/78363/shops`, `/missable-item-walkthrough`
+  - Final Fantasy XV Wiki — Iron Shelf Recipes Vol. 1–9: `https://finalfantasyxv.fandom.com/wiki/Iron_Shelf_Recipes`

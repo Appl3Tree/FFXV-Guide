@@ -12,6 +12,7 @@ import {
 import { ROYAL_ARMS } from '../../data/royalArmsAndMenace';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XvCheckbox } from '../ui/XvCheckbox';
 import { handleTabListKeyDown, type CrossViewJump, type GearTabId } from './tabListNav';
@@ -72,7 +73,7 @@ const DATALOG_ROWS = FFXV_DATALOG_ARCHIVES.map((log) => ({
 
 const SHOP_ROWS = FFXV_SHOPS.map((s) => ({
   item: s,
-  haystack: `${s.name} ${s.region} ${s.chapterAccess} ${s.notableStock.join(' ')} ${s.tip}`.toLowerCase(),
+  haystack: `${s.name} ${s.region} ${s.chapterAccess} ${s.notableStock.map((note) => typeof note === 'string' ? note : note.text).join(' ')} ${s.tip}`.toLowerCase(),
 }));
 
 const TOTO_ROWS = TOTOMOSTRO_PRIZES.map((t) => ({
@@ -469,7 +470,8 @@ export function GearArchivesShopsView({
                   </span>
                 </h3>
                 <span className="font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-crimson-strong)]">
-                  {DATALOG_CATEGORY_TOTALS.missableTotal} Permanently Missable (Ch. 10, 12, 13, 14)
+                  {DATALOG_CATEGORY_TOTALS.missableTotal} Missable (Ch. 10, 12, 13, 14 · Chapter
+                  Select Only)
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
@@ -532,9 +534,10 @@ export function GearArchivesShopsView({
                     }`}
                   >
                     <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="xv-milepost xv-milepost-astral">
-                        {log.category}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="xv-milepost xv-milepost-astral">{log.category}</span>
+                        {log.missable && <RecoveryBadge status="chapter-select" />}
+                      </div>
                       <span
                         className={`xv-milepost ${
                           log.missable ? 'xv-milepost-crimson' : 'xv-milepost-neutral'
@@ -590,9 +593,10 @@ export function GearArchivesShopsView({
                     {shop.name}
                   </h3>
                   <ul className="space-y-1 text-xs text-[var(--text-secondary)]">
-                    {shop.notableStock.map((line, i) => (
-                      <li key={i}>• {line}</li>
-                    ))}
+                    {shop.notableStock.map((note) => {
+                      const text = typeof note === 'string' ? note : note.text;
+                      return <li key={text}>• {cleanSpoilerText(text, spoilerSafe)}</li>;
+                    })}
                   </ul>
                   <div className="callout-astral p-2.5 text-xs text-[var(--text-primary)]">
                     <strong>Tip:</strong> {shop.tip}

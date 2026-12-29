@@ -1,6 +1,8 @@
-import type { ChapterMetaEntry } from '../types/guide';
+import type { ChapterMetaEntry, RecoveryStatus } from '../types/guide';
 
-export const BESTIARY_TOTAL_COUNT = 195;
+// The guide's detailed profiles and the game's Royal/Windows Enemy Almanac are different catalogs.
+export const BESTIARY_PROFILE_COUNT = 195;
+export const ENEMY_ALMANAC_TOTAL = 209;
 export const RECIPE_TOTAL_SUMMARY = '115 Numbered + 1 DLC (Crispy Cheese Pizza)';
 export const FISH_TOTAL_SUMMARY = '104 Fish (100 Base + 4 Royal Vessel)';
 export const DATALOG_TOTAL_COUNT = 94;
@@ -93,6 +95,7 @@ export interface CutoffWatchItem {
   title: string;
   cutoffPoint: string;
   summary: string;
+  recoveryStatus: RecoveryStatus;
 }
 
 export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
@@ -102,6 +105,7 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Magitek Bannerman Lv. 6 & Lv. 18',
     cutoffPoint: 'Before Norduscaen Blockade (End of Ch. 2)',
     summary: 'Leide dropships stop spawning Lv. 6 & Lv. 18 Bannermen in Ch. 3+ (only Lv. 44 spawns afterward).',
+    recoveryStatus: 'chapter-select',
   },
   {
     id: 'cutoff-ch3-pilgrimage',
@@ -109,6 +113,7 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Pilgrimage & Photo Op: Disc',
     cutoffPoint: 'Before agreeing to follow the Chancellor (End of Ch. 3)',
     summary: 'Both Pilgrimage (NW of Wiz Post) and Photo Op: Disc (Alstor Slough daytime drive) vanish once Chapter 4 starts.',
+    recoveryStatus: 'chapter-select',
   },
   {
     id: 'cutoff-ch8-cor-noodles',
@@ -116,6 +121,7 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Cor’s Dock Magic Flask & A Need for Noodles',
     cutoffPoint: 'Before boarding the boat at Cape Caem',
     summary: 'Speak to Cor a SECOND time on the dock for his Magic Flask, and pick Meat or Shrimp in A Need for Noodles.',
+    recoveryStatus: 'chapter-select',
   },
   {
     id: 'cutoff-ch9-summit',
@@ -123,6 +129,7 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'The Summit (26-Pt Diplomatic Table)',
     cutoffPoint: 'Negotiation with Camelia in Altissia',
     summary: 'Score >19 points (optimal path hits 26 pts) to claim all 4 Oracle Ascension Coins during The Summit.',
+    recoveryStatus: 'chapter-select',
   },
   {
     id: 'cutoff-ch10-13-corridor',
@@ -130,6 +137,7 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Ch. 10–12 One-Way Corridor (No Umbra Return)',
     cutoffPoint: 'Boarding trains out of Cartanica & Tenebrae',
     summary: 'Grab 2 Cartanica quests, Falxfang/Gurangatch, Chilled Food Tin (present camp!), and all 5 Ch. 10 & Ch. 12 Datalogs.',
+    recoveryStatus: 'chapter-select',
   },
   {
     id: 'cutoff-ch13-verse2-logs',
@@ -137,6 +145,7 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Ch. 13 Noctis Route vs. Verse 2 + 17 Datalogs',
     cutoffPoint: 'Hangar Fall & Touching the Crystal',
     summary: 'Stay on Noctis’s route (play Verse 2 from Main Menu → Special later!) to sweep Haywire Axeman, Hangar Coin, and all 17 Datalogs.',
+    recoveryStatus: 'chapter-select',
   },
   {
     id: 'cutoff-ch14-insomnia',
@@ -144,6 +153,7 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Hammerhead 2 Logs, Base Camp Quests, Normal Difficulty & Ulric’s Kukris',
     cutoffPoint: 'Leaving Hammerhead & Entering the Citadel',
     summary: 'Grab 2 diner Datalogs, clear 3 Base Camp quests, loot Trihead Heart, fight Courtyard Boss on Normal (Chosen King), and spawn Psychomancer.',
+    recoveryStatus: 'chapter-select',
   },
   {
     id: 'cutoff-ch15-chapter-select',
@@ -151,6 +161,7 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     title: 'Dual Save Backup, Type-F Flight & Steyliff Wing-Break',
     cutoffPoint: 'Before Chapter Select, Type-F Takeoff, or Steyliff 100F Kill',
     summary: 'Keep 2 save slots before Chapter Select, save immediately after Pitioss before flying, and break Mictlantecihuatl’s wings for Rotten Splinterbone.',
+    recoveryStatus: 'permanent',
   },
 ];
 
@@ -165,7 +176,7 @@ export const CHAPTER_META: ChapterMetaEntry[] = [
     umbraStatus: 'locked',
     stepCount: 4,
     stepIds: ['ch01-01', 'ch01-02', 'ch01-03', 'ch01-04'],
-    hasCutoff: false,
+    hasCutoff: true,
   },
   {
     chapter: 2,
@@ -203,7 +214,7 @@ export const CHAPTER_META: ChapterMetaEntry[] = [
     umbraStatus: 'open-lucis',
     stepCount: 3,
     stepIds: ['ch04-01', 'ch04-02', 'ch04-03'],
-    hasCutoff: false,
+    hasCutoff: true,
   },
   {
     chapter: 5,
@@ -228,7 +239,7 @@ export const CHAPTER_META: ChapterMetaEntry[] = [
     umbraStatus: 'open-lucis',
     stepCount: 4,
     stepIds: ['ch06-01', 'ch06-02', 'ch06-03', 'ch06-04'],
-    hasCutoff: false,
+    hasCutoff: true,
   },
   {
     chapter: 7,
@@ -241,7 +252,7 @@ export const CHAPTER_META: ChapterMetaEntry[] = [
     umbraStatus: 'open-lucis',
     stepCount: 3,
     stepIds: ['ch07-01', 'ch07-02', 'ch07-03'],
-    hasCutoff: false,
+    hasCutoff: true,
   },
   {
     chapter: 8,
@@ -344,6 +355,6 @@ export const CHAPTER_META: ChapterMetaEntry[] = [
     umbraStatus: 'full-postgame',
     stepCount: 7,
     stepIds: ['ch15-01', 'ch15-02', 'ch15-03', 'ch15-04', 'ch15-05', 'ch15-06', 'ch15-07'],
-    hasCutoff: false,
+    hasCutoff: true,
   },
 ];

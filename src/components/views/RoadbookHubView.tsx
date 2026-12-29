@@ -7,24 +7,32 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import {
-  BESTIARY_TOTAL_COUNT,
+  BESTIARY_PROFILE_COUNT,
   CHAPTER_META,
   CRITICAL_CUTOFF_WATCHLIST,
   DATALOG_TOTAL_COUNT,
+  ENEMY_ALMANAC_TOTAL,
   FISH_TOTAL_SUMMARY,
   HUNT_TOTAL_COUNT,
   HUNT_TOTAL_STARS,
   RECIPE_TOTAL_SUMMARY,
   UMBRA_AND_CHAPTER_SELECT_GUIDE,
 } from '../../data/chapterMeta';
-import { getProgressSummary } from '../../data/progressIds';
+import { useCompanionState } from '../../hooks/useCompanionState';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import {
+  getPlaystyleProgress,
+  isStepInPlaystyle,
+  PLAYSTYLE_OPTIONS,
+} from '../../lib/playstyle';
 import { cleanSpoilerText } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { GuidePlatform } from '../../types/guide';
 import { EosHighwayBanner } from '../svg/EosHighwayBanner';
 import { RegaliaOdometerGauge } from '../svg/RegaliaOdometerGauge';
 import { GameEmblem } from '../ui/GameEmblem';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
 import {
   AstralStarIcon,
   CampfireLadleIcon,
@@ -114,6 +122,7 @@ function getUmbraStatusLabel(
 
 export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
   const { state, setPlatform, toggleReviewedCutoff, setActiveChapter } = useGuideProgress();
+  const { companion } = useCompanionState();
   const [primerTab, setPrimerTab] = useState<PrimerKey>('umbra');
 
   const spoilerSafe = state.preferences.spoilerSafe;
@@ -123,10 +132,12 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
     [state.preferences.reviewedCutoffs],
   );
 
-  const summary = useMemo(
-    () => getProgressSummary(state.checked, activePlatform),
-    [state.checked, activePlatform],
+  const modeProgress = useMemo(
+    () => getPlaystyleProgress(state.checked, activePlatform, companion.playstyle),
+    [state.checked, activePlatform, companion.playstyle],
   );
+  const summary = modeProgress.base;
+  const activeModeMeta = PLAYSTYLE_OPTIONS[companion.playstyle];
 
   const activeChapterMeta = useMemo(
     () =>
@@ -149,7 +160,10 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
     ? cleanSpoilerText(activeChapterMeta.safeTitle, true)
     : activeChapterMeta.realTitle;
 
-  const activeChapterDone = activeChapterMeta.stepIds.filter((id) =>
+  const activeChapterModeSteps = activeChapterMeta.stepIds.filter((id) =>
+    isStepInPlaystyle(id, companion.playstyle),
+  );
+  const activeChapterDone = activeChapterModeSteps.filter((id) =>
     Object.prototype.hasOwnProperty.call(state.checked, id),
   ).length;
 
@@ -163,21 +177,32 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
   }[] = [
     {
       label: 'Walkthrough',
-      value: `${summary.chaptersDone}/${summary.chaptersTotal}`,
-      percent: summary.chaptersPercent,
-      detail: 'Ch. 1–15 Steps',
+      value: `${modeProgress.stepsDone}/${modeProgress.stepsTotal}`,
+      percent: modeProgress.stepsPercent,
+      detail: `${activeModeMeta.shortLabel} Steps`,
       icon: EngineBladeIcon,
       jump: { view: 'chapters', chapter: activeChapterMeta.chapter },
     },
     {
-      label: 'Royal Arms & Menace',
-      value: `${summary.royalArmsDone}/13 · ${summary.menaceDone}/8`,
-      percent: Math.round(
-        ((summary.royalArmsDone + summary.menaceDone) /
-          (summary.royalArmsTotal + summary.menaceTotal)) *
-          100,
-      ),
-      detail: 'Tombs & Sealed Doors',
+      label: companion.playstyle === '100%' ? 'Royal Arms & Menace' : 'Royal Arms',
+      value:
+        companion.playstyle === '100%'
+          ? `${summary.royalArmsDone}/13 · ${summary.menaceDone}/8`
+          : `${modeProgress.armsDone}/${modeProgress.armsTotal}`,
+      percent:
+        companion.playstyle === '100%'
+          ? Math.round(
+              ((summary.royalArmsDone + summary.menaceDone) /
+                (summary.royalArmsTotal + summary.menaceTotal)) *
+                100,
+            )
+          : Math.round((modeProgress.armsDone / modeProgress.armsTotal) * 100),
+      detail:
+        companion.playstyle === 'story'
+          ? '7 Story Tombs'
+          : companion.playstyle === 'platinum'
+            ? 'All 13 Tombs (Menace Optional)'
+            : 'Tombs & Sealed Doors',
       icon: RoyalArmIcon,
       jump: { view: 'arms-menace' },
     },
@@ -227,9 +252,9 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
       {/* OPEN, BORDERLESS CINEMATIC STARRY TWILIGHT TITLE-SCREEN LOCKUP */}
       <GameEmblem
         variant="hero"
-        overallPercent={summary.overallPercent}
-        overallDone={summary.overallDone}
-        overallTotal={summary.overallTotal}
+        overallPercent={modeProgress.overallPercent}
+        overallDone={modeProgress.overallDone}
+        overallTotal={modeProgress.overallTotal}
         activeChapter={activeChapterMeta.chapter}
         royalArmsDone={summary.royalArmsDone}
         menaceDone={summary.menaceDone}
@@ -279,7 +304,7 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
               </span>
             </div>
             <span className="font-mono text-xs font-medium tabular-nums text-[var(--accent-astral-strong)]">
-              {activeChapterDone}/{activeChapterMeta.stepCount} chapter steps
+              {activeChapterDone}/{activeChapterModeSteps.length} {activeModeMeta.shortLabel} steps
             </span>
           </div>
         </div>
@@ -337,7 +362,9 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
                 className="xv-touch-target mt-0.5 inline-flex items-center gap-1.5 font-medium text-[var(--accent-astral-strong)] hover:underline"
               >
                 <AstralStarIcon className="h-3.5 w-3.5 shrink-0" />
-                <span>{BESTIARY_TOTAL_COUNT} Profiles (209 Almanac)</span>
+                <span>
+                  {BESTIARY_PROFILE_COUNT} Profiles ({ENEMY_ALMANAC_TOTAL} Almanac)
+                </span>
               </button>
             </div>
             <div>
@@ -366,6 +393,11 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* PLAYSTYLE MODE SELECTOR (LOCAL-ONLY COMPANION SETTING) */}
+      <section className="xv-folio xv-crest-rule p-4 sm:p-5">
+        <PlaystyleSelector showSummary={true} />
       </section>
 
       {/* EDITION / PLATFORM SELECTOR */}
@@ -439,7 +471,8 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
             Royal Completion Ledger
           </h2>
           <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-muted)]">
-            {summary.overallDone} / {summary.overallTotal} Tracked Milestones
+            {activeModeMeta.shortLabel}: {modeProgress.overallDone} / {modeProgress.overallTotal}{' '}
+            Milestones ({modeProgress.overallPercent}%)
           </span>
         </div>
 
@@ -509,16 +542,17 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
             </p>
           </div>
           <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-muted)]">
-            {summary.chaptersDone} / {summary.chaptersTotal} Steps Done
+            {modeProgress.stepsDone} / {modeProgress.stepsTotal} {activeModeMeta.shortLabel} Steps
           </span>
         </div>
 
         <div className="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
           {CHAPTER_META.map((ch) => {
-            const done = ch.stepIds.filter((id) =>
+            const modeIds = ch.stepIds.filter((id) => isStepInPlaystyle(id, companion.playstyle));
+            const done = modeIds.filter((id) =>
               Object.prototype.hasOwnProperty.call(state.checked, id),
             ).length;
-            const isComplete = done === ch.stepCount;
+            const isComplete = modeIds.length > 0 && done === modeIds.length;
             const isActive = ch.chapter === activeChapterMeta.chapter;
             const title = spoilerSafe ? cleanSpoilerText(ch.safeTitle, true) : ch.realTitle;
             const trimClass =
@@ -578,7 +612,7 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
                         : 'text-[var(--text-muted)]'
                     }`}
                   >
-                    {done}/{ch.stepCount} steps
+                    {done}/{modeIds.length} steps
                   </span>
                   {isActive && (
                     <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent-astral-strong)]">
@@ -631,10 +665,13 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
                 }`}
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="xv-milepost xv-milepost-gold-soft">
-                      Chapter {item.chapter}
-                    </span>
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="xv-milepost xv-milepost-gold-soft">
+                        Chapter {item.chapter}
+                      </span>
+                      <RecoveryBadge status={item.recoveryStatus} />
+                    </div>
                     <span className="text-[11px] font-semibold text-[var(--accent-crimson-strong)]">
                       {cleanSpoilerText(item.cutoffPoint, spoilerSafe)}
                     </span>

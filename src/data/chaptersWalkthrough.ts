@@ -1,5 +1,174 @@
-import type { ChapterWalkthroughEntry } from '../types/guide';
+import type { ChapterWalkthroughEntry, CutoffCheck, RecoveryStatus, StepPickupCheck } from '../types/guide';
 export { UMBRA_AND_CHAPTER_SELECT_GUIDE } from './chapterMeta';
+
+function pickup(id: string, label: string, recoveryStatus: RecoveryStatus = 'chapter-select'): StepPickupCheck {
+  return {
+    id: `pickup-${id}`,
+    label,
+    recoveryStatus,
+    minPlaystyle: recoveryStatus === 'umbra' ? '100%' : undefined,
+  };
+}
+
+function logs(...ids: string[]): CutoffCheck[] {
+  return ids.map((id) => ({ id, recoveryStatus: 'chapter-select' }));
+}
+
+const leideArchives = [
+  pickup('ch01-leide-almanacs', 'Read the Hammerhead and Longwythe Peak Almanacs', 'umbra'),
+];
+const galdinArchives = [
+  pickup('ch01-galdin-archives', 'Read The Hexatheon, Galdin Quay and Angelgard Almanacs, and Chronicles #4', 'umbra'),
+];
+const prairieArchives = [
+  pickup('ch02-prairie-archives', 'Read the Prairie Outpost Almanac and Chronicles #3 by the vendors', 'umbra'),
+];
+const keycatrichLoot = [
+  pickup('ch02-keycatrich-machinery', 'Pick up Bioblaster outside Keycatrich and Auto Crossbow inside', 'umbra'),
+  pickup('ch02-keycatrich-coins', 'Pick up both Keycatrich Oracle Ascension Coins', 'umbra'),
+  pickup('ch02-keycatrich-chokers', 'Sweep Keycatrich’s forks for Green Choker, Carbon Bangle, materials and consumables', 'umbra'),
+];
+const duscaeBuys = [
+  pickup('ch03-wiz-cookbook', 'Buy Iron Shelf Recipes, Vol. 2 at the Wiz Post kiosk', 'umbra'),
+  pickup('ch03-wiz-cactuar', 'Buy Talcott’s Cactuar Statuette at Wiz Post (500 Gil)', 'umbra'),
+  pickup('ch03-duscae-archives', 'Read the Wiz Post, Nebulawood, Alstor, Taelpar and Saxham roadside Datalogs', 'umbra'),
+];
+const cleigneBuys = [
+  pickup('ch03-cookbook-old-lestallum', 'Buy Iron Shelf Recipes, Vol. 1 at Old Lestallum JM Market', 'umbra'),
+  pickup('ch03-cookbook-burbost', 'Buy Iron Shelf Recipes, Vol. 3 at Burbost Souvenir Emporium', 'umbra'),
+  pickup('ch03-cookbook-ravatogh', 'Buy Iron Shelf Recipes, Vol. 6 at Verinas Mart - Ravatogh', 'umbra'),
+  pickup('ch03-lestallum-cactuar', 'Buy Talcott’s Cactuar Model at Veenon’s Trading (1,000 Gil)', 'umbra'),
+  pickup('ch03-ravatogh-sweep', 'Read the Cleigne outpost Datalogs and pick up the Ravatogh Magic Flask, Oracle Coin and Glass Gemstone', 'umbra'),
+];
+const grottoLoot = [
+  pickup('ch03-grotto-entrance', 'Collect the Dynamo and read the Greyshire Glacial Grotto Almanac behind the waterfall', 'umbra'),
+  pickup('ch03-grotto-loot', 'Sweep the grotto branches for Chokers, Star Pendant, Carbon Bangle, Friendship Band and Oracle Ascension Coin', 'umbra'),
+];
+const craterLoot = [
+  pickup('ch04-dynoaevis', 'Defeat a Dynoaevis in the Disc of Cauthess crater'),
+  pickup('ch04-crater-pickups', 'Collect the crater ledge Hi-Elixir, Megalixir and Mega Phoenix'),
+];
+const fociaughLoot = [
+  pickup('ch05-fociaugh-archives', 'Read the Fociaugh Hollow Almanac on the slanted block', 'umbra'),
+  pickup('ch05-fociaugh-loot', 'Collect the Magic Flask (west fork), Oracle Ascension Coin and side-path accessories', 'umbra'),
+];
+const aracheoleLoot = [
+  pickup('ch05-gravity-well', 'Pick up the Cid-upgradable Gravity Well in the southwest hangar shack', 'umbra'),
+  pickup('ch05-aracheole-file', 'Read Ω-File M.E. 745-X-24th in the northwest hangar shack', 'umbra'),
+];
+const vaullereyLoot = [
+  pickup('ch06-noiseblaster', 'Pick up the Cid-upgradable Noiseblaster and the Hydraulic Cylinder north of the fort', 'umbra'),
+  pickup('ch06-vaullerey-file', 'Read Ω-File M.E. 745-XI-25th in the west shack', 'umbra'),
+];
+const malmalamLoot = [
+  pickup('ch06-malmalam-archives', 'Read the Malmalam Almanac at the witch’s shop and Chronicles #7 at Telghey Haven', 'umbra'),
+  pickup('ch06-malmalam-loot', 'Sweep Malmalam for the Oracle Ascension Coin, Delta Daggers and Moon Pendant', 'umbra'),
+];
+const caemLoot = [
+  pickup('ch06-caem-cookbook', 'Buy Iron Shelf Recipes, Vol. 4 at Cape Caem JM Market', 'umbra'),
+  pickup('ch06-caem-archives', 'Read the Cape Caem Almanac behind the lighthouse house', 'umbra'),
+];
+const meldacioLoot = [
+  pickup('ch07-meldacio-cookbook', 'Buy Iron Shelf Recipes, Vol. 7 at Parvinath General Store', 'umbra'),
+];
+const myrlwoodLoot = [
+  pickup('ch07-myrlwood-sweep', 'Pick up the Megaphone, Ruby Stone, Oracle Ascension Coin and Burrower lure in the Myrlwood', 'umbra'),
+];
+const steyliffLoot = [
+  pickup('ch07-steyliff-archives', 'Read Chronicles #6 outside Steyliff and the Almanac in the entrance hall', 'umbra'),
+  pickup('ch07-steyliff-loot', 'Sweep Steyliff for the Magic Flask, Oracle Ascension Coin, Sapphire Bracelet and Knight’s Anklet', 'umbra'),
+  pickup('ch07-splinterbone', 'Break Quetzalcoatl’s wings for Scarlet Splinterbone (also drops from the postgame hunt target)', 'umbra'),
+];
+const formouthLoot = [
+  pickup('ch08-stronghold-sweep', 'Collect Drillbreaker, Strange Engine and both Formouth and Perpetouss Ω-Files', 'umbra'),
+];
+const noodleCheck = pickup('ch08-noodle-boss', 'Choose Meat or Shrimp in A Need for Noodles and log its unique enemy');
+const altissiaDeparture = [
+  pickup('ch08-cor-flask', 'Speak to Cor a second time after the dock farewell for his Magic Flask'),
+  pickup('ch08-nadir', 'Read Cosmogony: Nadir at the foot of Cape Caem’s dock stairs', 'umbra'),
+];
+const altissiaMarket = [
+  pickup('ch09-cookbook-gobunant', 'Buy Iron Shelf Recipes, Vol. 5 from Old Gobunant’s Boat', 'umbra'),
+  pickup('ch09-cookbook-tart', 'Buy Iron Shelf Recipes, Vol. 9 at Altissia JM Market', 'umbra'),
+  pickup('ch09-altissia-cactuar', 'Buy Talcott’s Cactuar Sculpture at Altissia JM Market (3,000 Gil)', 'umbra'),
+];
+const altissiaArchives = [
+  pickup('ch09-accordo-archives', 'Read The Crystal at Maagho, Altissia at Touellia, and Altar of the Tidemother behind The Leville', 'umbra'),
+];
+const cartanicaTrain = [
+  pickup('ch10-train-hi-elixir', 'Collect the Hi-Elixir between the private-cabin cars'),
+  pickup('ch10-train-remedy', 'Collect the Remedy beside the dining-car radio'),
+  pickup('ch10-train-medal', 'Collect the Gralean Medal of Distinction'),
+];
+const cartanicaStation = [
+  pickup('ch10-platform-loot', 'Sweep the Cartanica platform for Mega Phoenix, Ether and Beautiful Bottle'),
+  pickup('ch10-stair-loot', 'Sweep stairs and lift for Rare Coin, Broken Harmonica, Mythril Shaft and Chrome Bit'),
+];
+const fodinaLoot = [
+  pickup('ch10-falxfang', 'Defeat Falxfang in daylight'),
+  pickup('ch10-gurangatch', 'Defeat Gurangatch in the flooded basin at night'),
+  pickup('ch10-rough-scales', 'Collect Rough Scales by the northwest bulldozer or from Gurangatch'),
+  pickup('ch10-earth-gemstone', 'Pick up Earth Gemstone behind the oil derrick for Valiant II'),
+  pickup('ch10-fodina-accessories', 'Pick up Titanium Bangle uphill, Star Pendant in the basin, and Ruby Bracelet at the northeast fork'),
+  pickup('ch10-fodina-loot', 'Sweep Fodina’s basin and generator paths for Megalixir, Mega Phoenix, Splendid Building Stone, Strong Bone and healing items'),
+];
+const tenebraeLogs = logs('log-03', 'log-04', 'log-05');
+const tenebraeLoot = [
+  pickup('ch12-sky-gemstone', 'Pick up Sky Gemstone north of Maria for Circular Saw Plus'),
+  pickup('ch12-earth-gemstone', 'Pick up Earth Gemstone northwest of the dropship ramp'),
+  pickup('ch12-platform-loot', 'Sweep the Tenebrae platform for Magitek Booster, Flesh Fortifier, Muscle Stimulant, Reflex Enhancer and Mega Phoenix'),
+];
+const riftLoot = [
+  pickup('ch12-rift-vestibules', 'Pick up Mega-Potion at the southwest entrance and Elixir in the second northeast vestibule'),
+  pickup('ch12-rift-cargo', 'Collect Chrome Bit past the sleeper plus Mega Phoenix, Debased Banknote, Hi-Elixir and Rusted Bit in the cargo car'),
+  pickup('ch12-rift-regalia-car', 'Collect Electrolytic Condenser and Gralean Medal in the final Regalia car'),
+];
+const hangarLog = logs('log-06');
+const hangarLoot = [
+  pickup('ch13-gralea-coin', 'Collect the Oracle Ascension Coin east behind the Regalia on the entry tracks'),
+  pickup('ch13-gralea-streets', 'Sweep the boxcar and streets for Mythril Shaft, Rare Coin, Laser Sensor, Debased Coins and restoratives'),
+  pickup('ch13-old-book-1', 'Pick up Old Book #1 — unique Chapter 13 junk pickup in the northeast Warehouse Part 1 storeroom'),
+  pickup('ch13-early-cid-parts', 'Collect Magitek Core (east warehouse room), Magnetron (northwest cell) and Dynamo (upper Hangar ramp)'),
+  pickup('ch13-early-warehouse-loot', 'Collect the early Warehouse Mythril Shafts, Megalixir, Shattered Timepiece and Debased Banknote'),
+  pickup('ch13-tempered-shield', 'Pick up Tempered Shield in the upper Hangar before dropping down'),
+  pickup('ch13-haywire-axeman', 'Defeat a Haywire Axeman in the upper Hangar'),
+];
+const lowerKeepLogs = logs('log-07', 'log-08', 'log-09', 'log-10', 'log-11', 'log-12', 'log-13', 'log-14', 'log-15', 'log-16', 'log-17');
+const lowerKeepLoot = [
+  pickup('ch13-warehouse-accessories', 'Collect Chobham Armor in the Lv. 4 rest-room side room and Safety Bit in the dark warehouse'),
+  pickup('ch13-warehouse-consumables', 'Collect Megalixir and Magitek Booster at the Warehouse Part 2 poison gas panels, plus Megalixir and Rare Coin in dark Warehouse Part 3'),
+  pickup('ch13-grid-cylinder', 'Pick up the Hydraulic Cylinder from room 7 of the nine-room grid'),
+  pickup('ch13-grid-loot', 'Sweep the grid for Broken Harmonica, Hi-Elixir, Muscle Stimulant, Mega-Potion and Gralean Medal before opening room 9'),
+];
+const commandCenterLogs = logs('log-18', 'log-19', 'log-20', 'log-21', 'log-22');
+const commandCenterLoot = [
+  pickup('ch13-old-book-2', 'Pick up Old Book #2 from the east jail cell north of the blue hologram'),
+  pickup('ch13-command-center-loot', 'Collect Mega Phoenix in the Level 5 side chamber and Bulletproof Suit in the war room'),
+];
+const hammerheadLogs = logs('log-23', 'log-24');
+const hammerheadLoot = [
+  pickup('ch14-old-book-3', 'Pick up Old Book #3 — unique Chapter 14 junk pickup on the Hammerhead garage patio table'),
+  pickup('ch14-hammerhead-coin', 'Pick up the Oracle Ascension Coin on the Hammerhead shed roof'),
+  pickup('ch14-hammerhead-loot', 'Pick up Red Choker on the diner stool and Shattered Timepiece in the east debris'),
+];
+const insomniaLoot = [
+  pickup('ch14-base-camp-loot', 'Collect Flamebreath Cannon and the Old Book upstairs at Kingsglaive Base Camp', 'umbra'),
+  pickup('ch14-insomnia-loot', 'Sweep Insomnia’s bases and avenues for Magnetron, Magitek Suit and the other listed gear and Cid parts', 'umbra'),
+];
+const cartanicaQuestStart = pickup('ch10-accept-quests', 'Accept Chocobaby Roundup and Caestino on Camera on the Cartanica platform');
+const summitCoins = pickup('ch09-summit-coins', 'Receive all four Oracle Ascension Coins from The Summit');
+const baseCampQuests = [
+  pickup('ch14-glaive-out-of-time', 'Turn in A Glaive Out of Time before the Citadel Gate fight'),
+  pickup('ch14-crown-city-photos', 'Turn in Crown City Without a King before the Citadel Gate fight'),
+  pickup('ch14-relics-empire', 'Turn in Relics of the Empire before the Citadel Gate fight'),
+];
+const triheadHeart = pickup('ch14-trihead-heart', 'Pick up Trihead Heart from the Citadel Gate courtyard after victory');
+const blackFlans = pickup('ch14-black-flans', 'Defeat the three Black Flans before starting the Citadel Courtyard fight (Ulric’s Kukris route)');
+const courtyardDifficulty = pickup('ch14-normal-difficulty', 'Set difficulty to Normal before entering the Citadel Courtyard (Chosen King)');
+const ulricsKukris = pickup('ch14-ulrics-kukris', 'Spawn the Lv. 85 Psychomancer and claim Ulric’s Kukris before entering the throne room');
+const cactuarEffigy = pickup('ch15-formouth-effigy', 'Take Talcott’s Cactuar Effigy behind the white northwest building at Formouth Garrison', 'umbra');
+const pitiossAlmanac = pickup('ch15-pitioss-almanac', 'Read the Pitioss Ruins Almanac outside the entrance', 'umbra');
+const rottenSplinterbone = pickup('ch15-rotten-splinterbone', 'Break Mictlantecihuatl’s wings and confirm Rotten Splinterbone before leaving Steyliff 100F');
 
 export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
   // =========================================================================
@@ -36,7 +205,10 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        recoveryStatus: 'permanent',
+        pickupChecks: leideArchives,
         checkIds: ['hunt-01', 'ach-xv-16'],
+        linkedShopIds: ['shop-01'],
         linkedQuestId: 'sq-01',
       },
       {
@@ -45,6 +217,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Leide',
         kind: 'missable',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'During Cindy’s quest to inspect the abandoned shack north of Hammerhead, defeat the pack leader Alphatusk (Lv. 5, 2,800 HP) directly rather than fleeing so its unique Chapter 1 Enemy Almanac entry is permanently locked in.',
         tactics: [
@@ -63,6 +236,16 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Weaknesses: Fire (5x!), Polearms (Drain Lance), Shields. Resists: Ice (Halved).',
           'Lead with Fire to shave off half its HP instantly, then hold Guard to parry its headbutt charges for Link-Strikes.',
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-bloodhorn',
+            weakness: 'Fire (5x!), Polearms, Shields',
+            resist: 'Ice (Halved)',
+            keyDrop: 'Break horn → Crooked Helixhorn',
+            breakTrigger: 'Parry headbutt charge or open with Fire Elemancy',
+            danger: 'Charging gore combo',
+          },
+        ],
         linkedBestiaryId: 'enemy-bloodhorn',
       },
       {
@@ -71,6 +254,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Leide',
         kind: 'missable',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'At Longwythe Rest Area, play one round of Justice Monsters Five (10 Gil) for High Five for Justice!, and during Prompto’s motel rooftop conversation choose: "Make Small Talk" → "Urge Him" → "Act Unsurprised" to unlock his Playful Pop camera filter. Continue to Galdin Quay, meet Dino, and rest to trigger the Chapter 1 finale.',
         tactics: [
@@ -87,7 +271,33 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: galdinArchives,
+        afterGate: {
+          title: 'Before Resting at Galdin Quay (End of Chapter 1)',
+          recoveryStatus: 'chapter-select',
+          note: 'Engine Blade & yellow-"+" weapons are permanent if sold; Alphatusk and Playful Pop require Chapter Select (which resets Hunts/Quests).',
+          checks: [
+            {
+              id: 'ch01-01',
+              label: 'Kept Engine Blade & all yellow-"+" Cid weapons',
+              recoveryStatus: 'permanent',
+            },
+            {
+              id: 'ch01-02',
+              label: 'Defeated Alphatusk (Ch. 1 Almanac entry)',
+              recoveryStatus: 'chapter-select',
+            },
+            {
+              id: 'ch01-04',
+              label: 'Unlocked Playful Pop camera filter at Longwythe',
+              recoveryStatus: 'chapter-select',
+            },
+            ...leideArchives,
+            ...galdinArchives,
+          ],
+        },
         checkIds: ['ach-xv-13', 'fish-19'],
+        linkedShopIds: ['shop-09'],
         linkedQuestId: 'sq-07',
       },
     ],
@@ -117,7 +327,9 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Keep Sword of the Wise in one of your four weapon slots as a free passive stat boost even when attacking with Engine Blade II.',
           'Hand Engine Blade + Rusted Bit and Drain Lance + Metal Scrap to Cid at Hammerhead.',
         ],
+        pickupChecks: prairieArchives,
         checkIds: ['arm-01'],
+        linkedShopIds: ['shop-09'],
         linkedArmId: 'arm-01',
       },
       {
@@ -150,6 +362,17 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-arachne',
+            weakness: 'Greatswords, Machinery, Fire, Light',
+            resist: 'Lightning (Halved)',
+            keyDrop: '100% Spider Silk (plus Bioblaster & Auto Crossbow in ruins)',
+            breakTrigger: 'Parry lunge or burst with Fire Elemancy',
+            danger: 'Electric web pulse — point-warp up to stone columns!',
+          },
+        ],
+        pickupChecks: keycatrichLoot,
         checkIds: ['arm-02'],
         linkedBestiaryId: 'enemy-arachne',
         linkedArmId: 'arm-02',
@@ -160,6 +383,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Leide',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'HARD BESTIARY CUTOFF BEFORE NORDUSCAEN BLOCKADE: Roam the open plains between Hammerhead and Prairie Outpost and intercept Imperial dropships until BOTH the Lv. 6 and Lv. 18 Magitek Bannerman variants are logged in your Bestiary. Starting in Chapter 3, dropships only spawn Lv. 44 Bannermen!',
         tactics: [
@@ -178,6 +402,30 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         tactics: [
           'Weaknesses: Shields, Machinery, Lightning. Nullifies: Light.',
           'Eliminate sniper platforms first, then warp-strike the missile pods with Lightning flasks or Auto Crossbow.',
+        ],
+        beforeGate: {
+          title: 'Before Assaulting Norduscaen Blockade (End of Chapter 2)',
+          recoveryStatus: 'chapter-select',
+          note: 'Dropships stop spawning Lv. 6 and Lv. 18 Magitek Bannermen the moment Chapter 3 begins.',
+          checks: [
+            {
+              id: 'ch02-03',
+              label: 'Logged BOTH Magitek Bannerman Lv. 6 & Lv. 18 in Leide',
+              recoveryStatus: 'chapter-select',
+            },
+            ...prairieArchives,
+            ...keycatrichLoot,
+          ],
+        },
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-max-cuirass',
+            weakness: 'Shields, Machinery, Lightning',
+            resist: 'Light (Null)',
+            keyDrop: '100% Circular Saw (KEEP for Cid!) · Break pods → Dynamo / Core',
+            breakTrigger: 'Destroy missile pods with Lightning or Auto Crossbow',
+            danger: 'Lock-on missile barrage + sniper platforms',
+          },
         ],
         linkedBestiaryId: 'enemy-max-cuirass',
       },
@@ -207,6 +455,17 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         tactics: [
           'Weaknesses: Greatswords, Shields, Fire. Resists: Ice (Halved).',
           'Bait Deadeye beside the red fuel drums and ignite them with Fire to knock it Vulnerable, then finish with Greatsword combos.',
+          'At Wiz Chocobo Post Kiosk grab Iron Shelf Recipes, Vol. 2 (800 Gil) and the Cactuar Statuette (500 Gil — Talcott’s quest!), and check Daurell Spring’s Dory of the Deep for Hell Blaster (3,000) & Acubens (4,500).',
+        ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-deadeye',
+            weakness: 'Greatswords, Shields, Fire',
+            resist: 'Ice (Halved)',
+            keyDrop: 'Break head → Behemoth Horn',
+            breakTrigger: 'Ignite red oil drums with Fire for instant Vulnerable!',
+            danger: 'Blindside leap & roar',
+          },
         ],
         routeNotes: [
           {
@@ -219,7 +478,9 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: duscaeBuys,
         checkIds: ['hunt-04', 'ach-xv-17'],
+        linkedShopIds: ['shop-01', 'shop-10'],
         linkedBestiaryId: 'enemy-deadeye',
         linkedQuestId: 'sq-09',
       },
@@ -229,6 +490,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Duscae',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'COMPLETE BEFORE ENDING CHAPTER 3 (before agreeing to follow the Chancellor in The Way of Gods and Kings): (1) Talk to the man west/northwest of Wiz Chocobo Post to accept and finish Pilgrimage at the Disc overlook. (2) Drive past Rydielle Ley / Alstor Slough in DAYTIME to trigger and complete Photo Op: Disc. (3) Camp at Lambath Haven to clear Gladio’s Tour A Flower for Iris cleanly before Chapter 6.',
         tactics: [
@@ -244,11 +506,13 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'Lestallum Arrival, Rock of Ravatogh & Early Ultima Blade!',
         region: 'Cleigne',
         kind: 'side',
+        recoveryStatus: 'umbra',
         details:
           'Arrive in Lestallum with Iris, unlock Mother & Child Rice Bowl (+50% Drop Rate) by watching the diner outside the market plaza, climb Rock of Ravatogh for Glass Gemstone (Engine Blade III) + Mace of the Fierce, and take Old Lestallum’s The Last Spiracorns hunt to break a Duplicorn’s horn for Sturdy Helixhorn → Ultima Blade (364 ATK)!',
         tactics: [
           'Save directly in front of the Spiracorn/Duplicorn pack after eating Mother & Child Rice Bowl.',
           'Warp-strike the Duplicorns’ horns with Hardedge or Mace of the Fierce and reload if Sturdy Helixhorn does not drop.',
+          'Shop sweep: grab Iron Shelf Recipes Vol. 1 (Old Lestallum, 600), Vol. 3 (Burbost, 1,000 + earliest Dragon’s Beard!), Vol. 6 (Verinas Mart - Ravatogh, 1,000), Cactuar Model (Veenon’s in Lestallum, 1,000), Moon Pendant (Sypert Sundries, 3,000), and Butterfly Edge / Galatea at Rachsia Bridge.',
         ],
         routeNotes: [
           {
@@ -261,7 +525,9 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: cleigneBuys,
         checkIds: ['rec-10', 'hunt-06', 'arm-07'],
+        linkedShopIds: ['shop-02', 'shop-03', 'shop-11'],
         linkedBestiaryId: 'enemy-spiracorn',
         linkedArmId: 'arm-07',
       },
@@ -287,6 +553,18 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-mindflayer',
+            name: 'Mindflayer ×3',
+            weakness: 'Polearms, Daggers, Lightning, Light',
+            resist: 'Ice (Halved)',
+            keyDrop: 'Curved Fang / Starlight Shard + Swords of the Wanderer (Armiger!)',
+            breakTrigger: 'Focus 1 Mindflayer down at a time with Lightning / Polearms',
+            danger: 'Tentacle Brain Drain (Confusion + heavy HP drain)',
+          },
+        ],
+        pickupChecks: grottoLoot,
         checkIds: ['arm-04', 'ach-xv-11'],
         linkedBestiaryId: 'enemy-mindflayer',
         linkedArmId: 'arm-04',
@@ -297,10 +575,30 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Cleigne',
         kind: 'story',
         details:
-          'Verify Pilgrimage and Photo Op: Disc are marked complete, then meet the Chancellor outside Lestallum’s hotel to begin the expedition toward the Disc of Cauthess.',
+          'Confirm Pilgrimage and Photo Op: Disc are marked complete, then meet the Chancellor outside Lestallum’s hotel to begin the expedition toward the Disc of Cauthess.',
         tactics: [
           'Stock up on Hi-Potions and Elixirs at Lestallum Market before driving into Chapter 4.',
         ],
+        beforeGate: {
+          title: 'Before Following the Chancellor (End of Chapter 3)',
+          recoveryStatus: 'chapter-select',
+          note: 'Both Pilgrimage and Photo Op: Disc permanently vanish once Chapter 4 starts (recovery requires Chapter Select).',
+          checks: [
+            {
+              id: 'sq-14',
+              label: 'Completed Pilgrimage side quest (NW of Wiz Post)',
+              recoveryStatus: 'chapter-select',
+            },
+            {
+              id: 'ch03-02',
+              label: 'Cleared Photo Op: Disc (daytime Alstor drive) & A Flower for Iris',
+              recoveryStatus: 'chapter-select',
+            },
+            ...duscaeBuys,
+            ...cleigneBuys,
+            ...grottoLoot,
+          ],
+        },
       },
     ],
   },
@@ -323,12 +621,22 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Duscae',
         kind: 'missable',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Follow the Chancellor’s sedan to Coernix Station - Cauthess and stay overnight. The next morning, listen to the missable radio broadcast on the station desk before leaving the outpost, and inspect the recipe book for Hearty Cutlet on Rice.',
         tactics: [
+          'Open the Regalia Mobile Shop to buy the newly unlocked Portable MP3 Player (100 Gil) so you can play classic FF soundtracks on foot!',
           'Read the Cosmogony / Almanac plaques around Cauthess Rest Area while parked here.',
         ],
+        afterGate: {
+          title: 'Before Leaving Coernix Station - Cauthess',
+          checks: [
+            { id: 'ch04-01', label: 'Listen to the morning radio at Cauthess', recoveryStatus: 'chapter-select' },
+            { id: 'rec-22', recoveryStatus: 'umbra', minPlaystyle: '100%' },
+          ],
+        },
         checkIds: ['rec-22'],
+        linkedShopIds: ['shop-01', 'shop-10'],
       },
       {
         id: 'ch04-02',
@@ -336,11 +644,13 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Duscae',
         kind: 'missable',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Descend into the fiery Disc of Cauthess crater. Defeat at least one missable Dynoaevis (Lv. 18 bird, weak to Daggers/Firearms/Fire) on the descent ledges, and sweep the side outcrops for one-time crater pickups (Hi-Elixir, Megalixir, Mega Phoenix) before entering the Tomb of the Mystic to claim Blade of the Mystic (396 ATK, +150 HP, +30 VIT, +20% Dark Resist).',
         tactics: [
           'You also receive the Beast Whistle in Chapter 4—pair it with Shield of the Just warp-strikes in Leide later for rapid AP farming.',
         ],
+        pickupChecks: craterLoot,
         checkIds: ['arm-05'],
         linkedArmId: 'arm-05',
         linkedBestiaryId: 'enemy-dynoaevis',
@@ -355,6 +665,25 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         tactics: [
           'Hold Guard cleanly when Titan winds up his massive fist slams to trigger the Parry prompt, then mash Attack to freeze and shatter his arm.',
           'Use Quick Warp-Strikes to peel Imperial troopers off Gladiolus between Titan’s slams.',
+        ],
+        beforeGate: {
+          title: 'Before Completing the Disc of Cauthess (End of Chapter 4)',
+          recoveryStatus: 'chapter-select',
+          note: 'The crater closes after Chapter 4 — confirm Dynoaevis and the one-time crater pickups before finishing Titan.',
+          checks: [
+            { id: 'ch04-01', label: 'Listen to the morning radio at Cauthess', recoveryStatus: 'chapter-select' },
+            ...craterLoot,
+          ],
+        },
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-titan',
+            weakness: 'Scripted Parry & Counter',
+            resist: 'High standard weapon resistance',
+            keyDrop: 'Mark of the Archaean',
+            breakTrigger: 'Hold Guard on colossal fist slams → mash Attack to shatter arm',
+            danger: 'Sweeping arm slam on missed parry',
+          },
         ],
         linkedBestiaryId: 'enemy-titan',
       },
@@ -378,6 +707,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'Meet Umbra & Unlock Crossover Quests (FFXIV Garuda & Terra Wars)',
         region: 'Duscae',
         kind: 'side',
+        recoveryStatus: 'umbra',
         details:
           'With the Regalia confiscated, rent Chocobos at Wiz Post and visit the first two Ramuh Runestones. Meeting Umbra unlocks BOTH permanent crossover quests: Adventurer from Another World (Cauthess Rest Area → Garuda + 4 auto-crit Vortex weapons!) and Close Encounter of the Terra Kind (near Coernix Alstor → Sarah’s Shortsword, 326 ATK!).',
         tactics: [
@@ -396,7 +726,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Grab the Fociaugh Hollow Almanac on the slanted block along the northern outer forest edge, enter Fociaugh Hollow for the final Runestone, and defeat Naga (Lv. 30, 30,700 HP) to claim the Mark of the Fulgarian (Ramuh summon).',
         tactics: [
           'Weaknesses: Greatswords, Daggers, Ice, Light. Resists: Fire (Halved).',
-          'MANDATORY PREP: Equip Moon Pendant / Toadproof accessories (or Ribbon) before Naga so her Toad & Petrify breath cannot wipe the squad.',
+          'Use Moon Pendant for Toad, Earth Pendant for Petrify, or Ribbon for both. Keep Maiden’s Kiss and Gold Needle handy if you lack the accessories.',
         ],
         routeNotes: [
           {
@@ -409,6 +739,17 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-naga',
+            weakness: 'Greatswords, Daggers, Ice, Light',
+            resist: 'Fire (Halved)',
+            keyDrop: 'Venom Fang / Remedy + Mark of the Fulgarian',
+            breakTrigger: 'Flank Blindside Link-Strikes + Ice Enhancement',
+            danger: 'Toad and Petrify breath — Moon Pendant blocks Toad, Earth Pendant blocks Petrify, and Ribbon blocks both.',
+          },
+        ],
+        pickupChecks: fociaughLoot,
         linkedBestiaryId: 'enemy-naga',
       },
       {
@@ -423,6 +764,17 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Trigger Ramuh when the Summon prompt appears to wipe the courtyard and earn Divine Intervention!',
           'Gravity Well → Gravity Well Plus needs a Hydraulic Cylinder (ground pickup north of Fort Vaullerey in Ch. 6, Ch. 13 3x3 grid Room 7, or MA-X Patria drop).',
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-max-maniple',
+            weakness: 'Greatswords, Machinery, Lightning',
+            resist: 'Light (Null)',
+            keyDrop: 'Warped Wings (Regalia Type-F #1) + Gravity Well in SW shack',
+            breakTrigger: 'Break legs → triggers scripted Ramuh Astral Summon',
+            danger: 'Courtyard missile & trooper swarm',
+          },
+        ],
+        pickupChecks: aracheoleLoot,
         checkIds: ['ach-xv-12'],
         linkedBestiaryId: 'enemy-max-maniple',
       },
@@ -436,6 +788,10 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         tactics: [
           'Drop off Gravity Well at Hammerhead once you pick up the Hydraulic Cylinder north of Fort Vaullerey.',
         ],
+        beforeGate: {
+          title: 'Before Returning to Lestallum (Chapter 5 → 6)',
+          checks: [...fociaughLoot, ...aracheoleLoot],
+        },
       },
     ],
   },
@@ -459,6 +815,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Cleigne',
         kind: 'missable',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Iris joins as a 5th party member (with healing Moogle throws and unique Link-Strikes!) on the road to Cape Caem. Rest at a camp and visit any local Photo Ops you want with Iris before completing the lighthouse scenes—she leaves permanently as a guest once you depart Cape Caem.',
         tactics: [
@@ -476,6 +833,17 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Aranea is Neutral to all weapons and Nullifies Light. Wait for her skyward Highwind leap, then Warp-Strike her midair for an Aerial Parry clash that slams her down Vulnerable!',
           'Noiseblaster → Noiseblaster Plus needs a Magnetron (guaranteed pickup in Ch. 13 Zegnautus Keep NW cell after Lv. 3 keycard, Ch. 14 Insomnia Imperial Base #1, or 5% MA Hoplomachus drop).',
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-aranea',
+            weakness: 'Neutral (Aerial Parry counter)',
+            resist: 'Light (Null)',
+            keyDrop: 'Unstable Stabilizer (Regalia Type-F #2) + Noiseblaster on base',
+            breakTrigger: 'Warp-Strike her midair Highwind for an Aerial Parry clash!',
+            danger: 'Highwind plunging dive',
+          },
+        ],
+        pickupChecks: vaullereyLoot,
         linkedBestiaryId: 'enemy-aranea',
       },
       {
@@ -483,6 +851,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'Optional Detour: Malmalam Thicket (Scepter of the Pious — Royal Arm #8)',
         region: 'Cleigne',
         kind: 'side',
+        recoveryStatus: 'umbra',
         details:
           'Since you are right beside Old Lestallum and Cape Caem, clear Malmalam Thicket (grab the Almanac at the witch’s shop S of entrance & Chronicles #7 at Telghey Haven!), defeat Bandersnatch (Lv. 38, 75,800 HP — 100% Monster Claw drop for Force Stealer II!), and open the Tomb of the Pious for Scepter of the Pious (+150 Magic!).',
         tactics: [
@@ -498,7 +867,9 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: malmalamLoot,
         checkIds: ['arm-08'],
+        linkedShopIds: ['shop-11', 'shop-01'],
         linkedBestiaryId: 'enemy-bandersnatch',
         linkedArmId: 'arm-08',
       },
@@ -510,6 +881,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         details:
           'Meet Talcott, Iris, and Cid at the Cape Caem Lighthouse. Grab the Cape Caem Almanac (barrel behind lighthouse house) and Cosmogony 15:2 "Nadir" (bottom of dock stairs, Ch. 8), complete A Feline Feast for Sky Gemstone (Circular Saw Plus!), and plant Caem Carrots in the garden plot to trade with Tony!',
         tactics: [
+          'Buy Iron Shelf Recipes, Vol. 4 (1,000 Gil) at Cape Caem JM Market right away (and Fine Cleigne Wheat / Cleigne Darkshell for future Lasagna al Forno).',
           'Every time you complete a couple of quests and rest, harvest Caem Carrots and trade 4 Carrots to Tony for his 4 Cid-upgradable base weapons.',
         ],
         routeNotes: [
@@ -523,6 +895,23 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: caemLoot,
+        afterGate: {
+          title: 'Before Completing the Cape Caem Lighthouse Scenes (End of Ch. 6)',
+          recoveryStatus: 'chapter-select',
+          note: 'Iris departs as a playable guest once you finish Cape Caem; Cape Caem’s carrot farm and shops stay accessible via Umbra.',
+          checks: [
+            {
+              id: 'ch06-01',
+              label: 'Finished any desired Iris camp scenes & Photo Ops',
+              recoveryStatus: 'chapter-select',
+            },
+            ...vaullereyLoot,
+            ...malmalamLoot,
+            ...caemLoot,
+          ],
+        },
+        linkedShopIds: ['shop-12'],
       },
     ],
   },
@@ -546,17 +935,21 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Cleigne',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'With Gladiolus temporarily gone, Aranea joins at Vesperpool. IMMEDIATELY trigger and shoot Photo Op: Lakefront at the Vesperpool parking area (and camp once with Aranea if desired) BEFORE completing Steyliff Grove—Photo Op: Lakefront vanishes the moment Aranea departs!',
         tactics: [
-          'Stock up on Dragon’s Beard line and lures at Bob’s Fly Fishing tackle shop right on the Vesperpool shore, and buy Durandal & Orichalcum at nearby Meldacio Hunter HQ!',
+          'Stock up on Death Spin (12,000), Nereid (9,600), and Dragon’s Beard line (500) at Bert’s Bobbers ’n’ Stuff on the Vesperpool shore, and buy Durandal (10,000), Orichalcum (8,000), and Iron Shelf Recipes, Vol. 7 (2,000) at Meldacio Hunter HQ!',
         ],
+        pickupChecks: meldacioLoot,
+        linkedShopIds: ['shop-04', 'shop-08'],
       },
       {
         id: 'ch07-02',
         title: 'Optional Detour: The Myrlwood (Star of the Rogue — Royal Arm #9)',
         region: 'Cleigne',
         kind: 'side',
+        recoveryStatus: 'umbra',
         details:
           'Take advantage of Aranea’s massive Highwind damage to sweep The Myrlwood southwest of Vesperpool, fish Platinum Myrltrout (Golden Tail Soup!) at Pectriche Haven, defeat Treant (Lv. 38, 71,000 HP), and claim Star of the Rogue (177 ATK, +20% Fire/Ice/Lightning Resist).',
         tactics: [
@@ -572,6 +965,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: myrlwoodLoot,
         checkIds: ['arm-09', 'fish-13'],
         linkedArmId: 'arm-09',
         linkedBestiaryId: 'enemy-treant',
@@ -598,6 +992,39 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        beforeGate: {
+          title: 'Before Completing Steyliff Grove (End of Aranea Guest Window)',
+          recoveryStatus: 'chapter-select',
+          note: 'Photo Op: Lakefront disappears as soon as Aranea leaves after Steyliff Grove.',
+          checks: [
+            {
+              id: 'ch07-01',
+              label: 'Completed Photo Op: Lakefront at Vesperpool with Aranea',
+              recoveryStatus: 'chapter-select',
+            },
+          ],
+        },
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-quetzalcoatl',
+            weakness: 'Daggers, Polearms, Ice',
+            resist: 'Lightning (Null), Light (Halved)',
+            keyDrop: 'Break wings → Scarlet Splinterbone + Mythril Ore',
+            breakTrigger: 'Ice Enhancement + Polearm airsteps targeting wings',
+            danger: 'Diving thunder shockwave',
+          },
+        ],
+        pickupChecks: steyliffLoot,
+        afterGate: {
+          title: 'Before Leaving Steyliff Grove (Chapter 7 → 8)',
+          checks: [
+            { id: 'ch07-01', label: 'Complete Photo Op: Lakefront with Aranea', recoveryStatus: 'chapter-select' },
+            ...meldacioLoot,
+            ...myrlwoodLoot,
+            ...steyliffLoot,
+          ],
+        },
+        linkedShopIds: ['shop-08'],
         linkedBestiaryId: 'enemy-quetzalcoatl',
       },
     ],
@@ -632,12 +1059,14 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'Unlock Regalia Type-D & Optional Stronghold Sweep (Formouth / Perpetouss)',
         region: 'Leide',
         kind: 'side',
+        recoveryStatus: 'umbra',
         details:
-          'Visit Cindy at Hammerhead to accept Into Uncharted Territory and collect 4 off-road tires across Lucis to unlock the monster-truck Regalia Type-D (Chapter 8 unlock in Royal / Windows Edition; pre-Royal Patch 1.12 unlocked it in Ch. 3). Formouth Garrison (NE Leide) also opens from Ch. 8 onward if you want Drillbreaker, Ω-File M.E. 746-II-3rd, and Strange Engine early!',
+          'Visit Cindy at Hammerhead to accept Into Uncharted Territory and collect 4 off-road tires across Lucis to unlock the monster-truck Regalia Type-D (Chapter 8 unlock in Royal / Windows Edition; pre-Royal Patch 1.12 unlocked it in Ch. 3). Formouth Garrison (NE Leide) also opens from Chapter 8 if you want Drillbreaker, Ω-File M.E. 746-II-3rd and Strange Engine early. Return in Chapter 15 for Talcott’s Cactuar Effigy behind the white building in the northwest corner.',
         tactics: [
           'Clear the 3 cross-country Type-D time trials in Leide, Duscae, and Cleigne anytime from now onward for Speed Daemon!',
           'Also note Ω-File M.E. 755-VI-23rd sits in the NE watchtower outside Perpetouss Keep.',
         ],
+        pickupChecks: formouthLoot,
         checkIds: ['ach-xv-24'],
         linkedQuestId: 'sq-08',
       },
@@ -647,11 +1076,13 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Cleigne',
         kind: 'missable',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Talk to Gladiolus beside the Cup Noodles truck in Lestallum to start A Need for Noodles. Three mutually exclusive routes exist: Meat (Lv. 35 Rogue Behemoth), Shrimp (Lv. 40 Rogue Karlabos), or Egg (Glimmering Zu Egg). Pick Meat OR Shrimp to lock a unique Bestiary record (both require Chapter Select for 209/209 Bestiary), then camp once to cook the special quest feast (the permanent recipe slot remains Cup Noodles)!',
         tactics: [
           'Meat → Rogue Behemoth (Weak: Fire, Greatswords, Shields). Shrimp → Rogue Karlabos (Weak: Ice, Polearms, Daggers).',
         ],
+        pickupChecks: [noodleCheck],
         checkIds: ['sq-15', 'rec-09'],
         linkedBestiaryId: 'enemy-rogue-behemoth',
         linkedQuestId: 'sq-15',
@@ -662,13 +1093,30 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Cleigne',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
-          'Descend the Cape Caem Lighthouse elevator to the secret harbor (grab Cosmogony 15:2 "Nadir" at the bottom of the dock stairs!). After the emotional farewell cutscene with Cor, DO NOT board the boat yet—walk back over and speak to Cor a SECOND time on the dock to receive his permanently missable Magic Flask!',
+          'Descend the Cape Caem Lighthouse elevator to the secret harbor and grab Cosmogony 15:2 "Nadir" at the bottom of the dock stairs. After the farewell cutscene, speak to Cor a SECOND time to collect his Magic Flask before boarding. Umbra cannot replay the farewell; a missed flask requires Chapter Select.',
         tactics: [
           'Before departing Cape Caem, trade a Caem Carrot to Tony for Ulwaat Berries to complete Coctura’s Berried Memories at Galdin Quay’s Mother of Pearl and order Tenebraen Berry Opera (12,000 Gil) for Memory Lane Pastry (+500 Magic)!',
           'Check that the Magic Flask popup appears in your inventory, then speak with Cid to sail to Altissia.',
         ],
+        pickupChecks: altissiaDeparture,
+        afterGate: {
+          title: 'Before Sailing to Altissia (Chapter 8 → 9)',
+          recoveryStatus: 'chapter-select',
+          note: 'Do the Noodles branch and collect Cor’s flask now. The other listed items can still be collected in past Lucis via Umbra after reaching The Leville.',
+          checks: [
+            { id: 'sq-15', recoveryStatus: 'chapter-select' },
+            { id: 'rec-09', recoveryStatus: 'chapter-select' },
+            noodleCheck,
+            ...altissiaDeparture,
+            ...formouthLoot,
+            { id: 'rec-15', recoveryStatus: 'umbra', minPlaystyle: '100%' },
+            { id: 'ach-xv-24', recoveryStatus: 'umbra', minPlaystyle: 'platinum' },
+          ],
+        },
         checkIds: ['rec-15'],
+        linkedShopIds: ['shop-09'],
       },
     ],
   },
@@ -691,13 +1139,17 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'Altissia Arrival, The Leville (Umbra Unlock) & Royal Vessel Captaincy',
         region: 'Accordo',
         kind: 'story',
+        recoveryStatus: 'umbra',
         details:
           'Explore Altissia by gondola, eat at Maagho (Fine Caviar Canapé for Royal Banquet Canapé + A Lost Painting / Chadarnook hunt!), meet Gentiana at The Leville to permanently unlock Umbra time travel back to Past Lucis, and collect the Royal Vessel keys from Cid to captain the yacht (Maiden Voyage)!',
         tactics: [
+          'Shop sweep: grab Iron Shelf Recipes Vol. 8 (3,000 → Kupoberry Cheesecake) & Vol. 9 (3,000 → Golden Chocobo Tart) + Cactuar Sculpture (3,000 — Talcott!) at Altissia JM Market, and Vol. 5 (1,200) at Old Gobunant’s Boat!',
           'Sail out from Altissia docks right away for A Second Sea God (swirling seabirds → Bismarck → Narwhal Watching achievement!) and catch the 4 Royal Vessel ocean fish (Styrial Bluefin Tuna → Scientia-Style Sushi!).',
           'Cash in huge banked EXP at The Leville’s Royal Suite (30,000 Gil = 3.0x EXP multiplier!).',
         ],
-        checkIds: ['sq-12', 'ach-xv-21', 'ach-xv-22'],
+        pickupChecks: altissiaMarket,
+        checkIds: ['sq-12', 'ach-xv-21', 'ach-xv-22', 'rec-12'],
+        linkedShopIds: ['shop-05', 'shop-06', 'shop-07'],
         linkedQuestId: 'sq-12',
       },
       {
@@ -705,11 +1157,15 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'Totomostro Arena, Alessio Coin Exchange & Accordo Datalogs',
         region: 'Accordo',
         kind: 'side',
+        recoveryStatus: 'umbra',
         details:
-          'Visit Totomostro Arena (save before betting!) to win 85,000 medals for Llymlaen (best fishing reel) and 45,000 medals for Big Master Typhon (Pink Jade Gar lure). Trade 40 Oracle Ascension Coins at Alessio for an early Ribbon, and sweep all 3 Accordo Datalogs!',
+          'Visit Totomostro Arena (save before betting!) to win 85,000 medals for Llymlaen (best fishing reel) and 45,000 medals for Big Master Typhon (Pink Jade Gar lure). Trade 40 Oracle Ascension Coins at Alessio for an early Ribbon, buy the Cactuar Sculpture (3,000 Gil at Altissia JM Market for Talcott), and sweep all 3 Accordo Datalogs!',
         tactics: [
           'Accordo Datalogs: Cosmogony (The Crystal) on Maagho’s bar counter · Almanac (Altissia) on a table at Touellia · Almanac (Altar of the Tidemother) on the bench behind The Leville’s west edge.',
+          'Talcott’s four figures: Wiz Post Statuette (500 Gil), Veenon’s Trading Model (1,000), Altissia JM Market Sculpture (3,000), and the free Effigy behind the northwest building in Formouth Garrison in Chapter 15.',
         ],
+        pickupChecks: altissiaArchives,
+        linkedShopIds: ['shop-05', 'shop-06'],
       },
       {
         id: 'ch09-03',
@@ -717,6 +1173,8 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Accordo',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
+        pickupChecks: [summitCoins],
         details:
           'Negotiate with First Secretary Camelia Claustra. Scoring >19 points awards the maximum 4 Oracle Ascension Coins! Exact 26-point optimal route (or 27-point max via Remain silent ×2): (1) Express gratitude (+3) → (2) Show concern for Accordo (+2) → (3) Be truthful (+2) → (4) Be truthful (+1) → (5) Express concern for the city (+0) → (6) Cut to the chase (+5) → (7) Help evacuate (+4) → (8) Act confident (+3) → (9) Agree amicably (+3) → (10) Return the threat (+0) → (11) Put up a strong front (+3).',
         tactics: [
@@ -735,6 +1193,22 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Phase 1 (90% resistance): Warp rapidly between floating stone pillars to dodge Tidal Wave and hold Guard for parry prompts.',
           'Phase 2 (Awakened Armiger): Hold Attack and spam aerial Warp-Strikes nonstop—Noctis cannot die during the aerial assault!',
         ],
+        beforeGate: {
+          title: 'Before Launching the Leviathan Boss Battle',
+          recoveryStatus: 'chapter-select',
+          note: 'Confirm you earned all 4 Oracle Ascension Coins during The Summit before starting the fight.',
+          checks: [summitCoins],
+        },
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-leviathan',
+            weakness: 'Awakened Aerial Armiger (Phase 2)',
+            resist: '90% Resistance (Phase 1)',
+            keyDrop: 'Mark of the Hydraean + Ring of the Lucii',
+            breakTrigger: 'P1: Point-warp spires & Parry · P2: Hold Attack for infinite aerial Armiger',
+            danger: 'Tidal Wave (Phase 1 — warp high onto stone pillars!)',
+          },
+        ],
         linkedBestiaryId: 'enemy-leviathan',
       },
       {
@@ -742,11 +1216,24 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'PRE-CORRIDOR CHECK: Entering the Ch. 10–13 One-Way Corridor',
         region: 'Accordo',
         kind: 'cutoff',
+        recoveryStatus: 'chapter-select',
         details:
           'Finishing Chapter 9 launches you onto the Niflheim rail line across Chapters 10, 11, 12, and 13—Umbra CANNOT return to any of these four chapters once you leave them! Keep a manual save before ending Chapter 9 and follow every Ch. 10–13 cutoff checklist closely.',
         tactics: [
           'Make sure you hold plenty of Elixirs, Phoenix Downs, Remedies, and at least one Ribbon or status-proof gear for Chapter 10’s Malboro.',
         ],
+        afterGate: {
+          title: 'Before Boarding the Niflheim Rail Line (Ch. 9 → Ch. 10–13 One-Way Corridor)',
+          recoveryStatus: 'chapter-select',
+          note: 'Umbra CANNOT return to Chapters 10, 11, 12, or 13 once cleared. Keep a clean manual save before departing Altissia.',
+          checks: [
+            summitCoins,
+            ...altissiaMarket,
+            ...altissiaArchives,
+            { id: 'rec-12', recoveryStatus: 'umbra', minPlaystyle: '100%' },
+            { id: 'sq-12', recoveryStatus: 'umbra', minPlaystyle: '100%' },
+          ],
+        },
       },
     ],
   },
@@ -770,11 +1257,17 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Niflheim',
         kind: 'missable',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Walk north through every passenger car reading the newspapers and looting the missable train pickups—Hi-Elixir (between cars past private cabins), Remedy (dining car by radio), and Gralean Medal of Distinction—BEFORE sitting down in Noctis’s seat to arrive at Cartanica.',
         tactics: [
           'Check every side compartment slowly; once you sit down, the train pulls straight into Cartanica Station.',
         ],
+        pickupChecks: cartanicaTrain,
+        afterGate: {
+          title: 'Before Taking Noctis’s Seat on the Train',
+          checks: cartanicaTrain,
+        },
       },
       {
         id: 'ch10-02',
@@ -782,6 +1275,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Niflheim',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'BEFORE riding the elevator down into Fodina Caestino: (1) Pick up the Cartanica Datalog on the green bench between the two trains. (2) Walk to the southernmost car of the parked western train for the Fodina Caestino Datalog. (3) Accept BOTH missable station quests: Chocobaby Roundup and Caestino on Camera!',
         tactics: [
@@ -797,7 +1291,13 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: [...cartanicaStation, cartanicaQuestStart],
+        afterGate: {
+          title: 'Before Taking Cartanica’s Elevator to Fodina Caestino',
+          checks: [...logs('log-01', 'log-02'), ...cartanicaStation, cartanicaQuestStart],
+        },
         checkIds: ['log-01', 'log-02'],
+        linkedShopIds: ['shop-13'],
         linkedArchiveId: 'log-01',
         linkedQuestId: 'sq-16',
       },
@@ -807,6 +1307,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Niflheim',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Inside Fodina Caestino: (1) Camp IN THE PRESENT at Plantagh Haven to unlock the missable Chilled Food Tin recipe (Umbra camping in Past Lucis does NOT teach it!). (2) Hunt Falxfang (Lv. 28) in DAYTIME + snap all 4 Caestino on Camera daytime photos + loot Rough Scales. (3) Wait/camp for NIGHTTIME to slay Gurangatch (Lv. 29) in the flooded basin!',
         tactics: [
@@ -822,6 +1323,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: fodinaLoot,
         checkIds: ['rec-08'],
         linkedBestiaryId: 'enemy-falxfang',
       },
@@ -836,6 +1338,30 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Weaknesses: Greatswords, Machinery, Fire. Resists: Ice (Halved).',
           'Sprint clear of Bad Breath’s green fog; when Malboro revives at 25% HP, follow Ignis’s Fire prompt to finish it.',
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-malboro',
+            weakness: 'Greatswords, Machinery, Fire',
+            resist: 'Ice (Halved)',
+            keyDrop: 'Malboro Tentacle / Eye + Katana of the Warrior',
+            breakTrigger: 'Clear Malborooms → follow Ignis’s Fire prompt on 25% HP revive',
+            danger: 'Bad Breath multi-status fog — sprint clear or wear Ribbon!',
+          },
+        ],
+        afterGate: {
+          title: 'Before Boarding the Train Out of Cartanica (Chapter 10 → 11)',
+          recoveryStatus: 'chapter-select',
+          note: 'Umbra cannot return to Cartanica or Fodina Caestino. If you skip the present camp, Lachyrte Haven in Chapter 14 is your last chance at Chilled Food Tin.',
+          checks: [
+            ...cartanicaTrain,
+            ...logs('log-01', 'log-02'),
+            ...cartanicaStation,
+            cartanicaQuestStart,
+            { id: 'rec-08', recoveryStatus: 'chapter-select' },
+            ...fodinaLoot,
+            { id: 'sq-16', label: 'Turn in both Cartanica quests: Chocobaby Roundup and Caestino on Camera', recoveryStatus: 'chapter-select' },
+          ],
+        },
         checkIds: ['arm-11', 'sq-16'],
         linkedBestiaryId: 'enemy-malboro',
         linkedArmId: 'arm-11',
@@ -887,6 +1413,11 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         tactics: [
           'Zero missable pickups or Datalogs inside Chapter 11—get ready for 3 missable Datalogs + Sky Gemstone right at the start of Chapter 12!',
         ],
+        beforeGate: {
+          title: 'Before Pursuing the Intruder (Chapter 11 → 12)',
+          note: 'There are no chapter-exclusive pickups in this train defense. The Tenebrae station sweep starts in Chapter 12.',
+          checks: [],
+        },
       },
     ],
   },
@@ -910,6 +1441,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Niflheim',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Before talking to Biggs/Wedge to depart Tenebrae: (1) Grab Cosmogony: The Ring on the bench SE up the stairs (beside Aranea). (2) Grab Tenebrae on a wooden crate SE along the platform near the end of the parked train. (3) Walk ALL the way through the parked train past the dining car and sleeping car to the rear end for Ghorovas Rift! Note: That sleeping car is your LAST easy story Umbra stop before Chapter 13.',
         tactics: [
@@ -925,7 +1457,13 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: tenebraeLoot,
+        afterGate: {
+          title: 'Before Talking to Biggs and Wedge to Leave Tenebrae',
+          checks: [...tenebraeLogs, ...tenebraeLoot],
+        },
         checkIds: ['log-03', 'log-04', 'log-05'],
+        linkedShopIds: ['shop-13'],
         linkedArchiveId: 'log-03',
       },
       {
@@ -934,11 +1472,13 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Niflheim',
         kind: 'missable',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Once the train stalls in the freezing canyon, sweep both ends of the train BEFORE resting/sitting on the stool: SW front vestibule holds Mega-Potion; NE past dining car holds Elixir (2nd vestibule), Chrome Bit (hatch past sleeper), cargo car (Mega Phoenix, Debased Banknote, Hi-Elixir, Rusted Bit), and final Regalia car (Electrolytic Condenser, Gralean Medal of Distinction).',
         tactics: [
           'Sweep every aisle up to the Regalia car before returning to the story marker.',
         ],
+        pickupChecks: riftLoot,
       },
       {
         id: 'ch12-03',
@@ -951,6 +1491,22 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Weaknesses: Shields, Machinery, Fire, Light. Nullifies: Ice.',
           'Roll perpendicular to its sweeping red laser pass, guard its double claw slash for Parry Link-Strikes, and punish with Fire/Light weapons.',
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-deathclaw',
+            weakness: 'Shields, Machinery, Fire, Light',
+            resist: 'Ice (Null)',
+            keyDrop: 'Laser Sensor + Trident of the Oracle',
+            breakTrigger: 'Guard double claw slash for Parry Link-Strike',
+            danger: 'Sweeping red Laser Beam — roll perpendicular!',
+          },
+        ],
+        beforeGate: {
+          title: 'Before Sitting on the Stool in Ghorovas Rift (Chapter 12 → 13)',
+          recoveryStatus: 'chapter-select',
+          note: 'Finish the stalled-train sweep before sitting down. If you already left Tenebrae without its pickups, only Chapter Select can recover them.',
+          checks: [...tenebraeLogs, ...tenebraeLoot, ...riftLoot],
+        },
         checkIds: ['arm-12'],
         linkedBestiaryId: 'enemy-deathclaw',
         linkedArmId: 'arm-12',
@@ -977,6 +1533,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Niflheim',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'When Zegnautus Keep offers the choice to switch to Gladiolus & Ignis (Chapter 13, Verse 2), ALWAYS STAY ON NOCTIS’S ROUTE! Verse 2 adds zero exclusive items and permanently skips Noctis’s 17 missable Datalogs, Haywire Axeman, and rare Cid materials. Play Verse 2 cleanly anytime later from Main Menu → Special!',
         tactics: [
@@ -989,9 +1546,11 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Niflheim',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
-          'On the Gralea entry tracks, IMMEDIATELY turn around EAST behind the Regalia for a missable Oracle Ascension Coin (west boxcar holds Mythril Shaft)! Through Warehouse Part 1 (Keycards Lv. 1→3) and upper Hangar Part 1 BEFORE falling below: grab Old Book #1, Magitek Core, Magnetron, Dynamo, Tempered Shield, read Ω-File M.E. 746-VII-29th (NE upper Hangar crates), and kill the missable Haywire Axeman (Lv. 30)!',
+          'On the Gralea entry tracks, IMMEDIATELY turn around EAST behind the Regalia for a missable Oracle Ascension Coin (west boxcar holds Mythril Shaft)! Through Warehouse Part 1 (Keycards Lv. 1→3) and upper Hangar Part 1 BEFORE falling below: grab Old Book #1 (missable unique junk item in NE storeroom!), Magitek Core, Magnetron, Dynamo, Tempered Shield, read Ω-File M.E. 746-VII-29th (NE upper Hangar crates), and kill the missable Haywire Axeman (Lv. 30)!',
         tactics: [
+          'Do not skip Old Book #1 in the northeast storeroom. That copy is gone for the rest of this run after the upper Hangar drop; Umbra cannot recover it. Replay Chapter 13 if you miss it.',
           'Check Bestiary → Imperials for Haywire Axeman and Archives → Ω-Files for M.E. 746-VII-29th BEFORE advancing past the upper Hangar drop.',
         ],
         routeNotes: [
@@ -1004,6 +1563,11 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: hangarLoot,
+        afterGate: {
+          title: 'Before Dropping from the Upper Hangar',
+          checks: [...hangarLog, ...hangarLoot],
+        },
         checkIds: ['log-06'],
         linkedBestiaryId: 'enemy-haywire-axeman',
         linkedArchiveId: 'log-06',
@@ -1014,6 +1578,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Niflheim',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'After claiming Sword of the Father (+100 STR / +100 MAG!), immediately pick up ALL 3 Letters beside it (Letter from Ravus 1, 2, 3), plus Ω-File M.E. 746-X-30th in the room west of the rest room after Lv. 4 clearance, and Safety Bit in the dark warehouse. Then solve the 3×3 nine-room puzzle to sweep ALL 5 Grid Reports + Hydraulic Cylinder + 2 Vending Room Reports!',
         tactics: [
@@ -1032,6 +1597,11 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: lowerKeepLoot,
+        afterGate: {
+          title: 'Before Advancing from the Grid to the Level 5 Command Center',
+          checks: [...lowerKeepLogs, ...lowerKeepLoot],
+        },
         checkIds: [
           'arm-13',
           'log-07',
@@ -1046,6 +1616,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'log-16',
           'log-17',
         ],
+        linkedShopIds: ['shop-13'],
         linkedArmId: 'arm-13',
         linkedArchiveId: 'log-11',
       },
@@ -1055,11 +1626,23 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Niflheim',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Before touching the Crystal: (1) In the chamber connected to the Level 5 Keycard room, read Researcher’s Writing: 16th-V & 28th-VI (+ Mega Phoenix). (2) Defeat Foras (Lv. 35, 45,000 HP — Weak: Shields, Polearms, Lightning, Light). (3) Past the Level 6 Command Center elevator, read BOTH Wallbreaker Wave Test Report 1 & 2 in the console room (read BOTH documents despite identical titles!). (4) After reuniting with Gladiolus & Ignis, enter the war room north of the blue hologram for Ω-File M.E. 747-I-14th + Bulletproof Suit, and grab Old Book #2 in the east jail cell!',
         tactics: [
           'Confirm you now hold all 17 Chapter 13 missable Datalogs (3 Ω-Files, 3 Letters, 11 Reports) before riding up to the Hangar Boss!',
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-foras',
+            weakness: 'Shields, Polearms, Lightning, Light',
+            resist: 'Fire / Ice (Halved)',
+            keyDrop: 'Daemon Claw',
+            breakTrigger: 'Ring of the Lucii Holy guard-counters melt it safely',
+            danger: 'Grab + dark miasma burst',
+          },
+        ],
+        pickupChecks: commandCenterLoot,
         checkIds: ['log-18', 'log-19', 'log-20', 'log-21', 'log-22'],
         linkedBestiaryId: 'enemy-foras',
         linkedArchiveId: 'log-22',
@@ -1075,6 +1658,34 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         tactics: [
           'Weakness: Light (Durandal, Orichalcum, Ring Holy counters). Immune to Death, Alterna, Stop, and Poison.',
           'Hold Guard during his dark-energy overhead strikes for safe Parry Link-Strikes, and disengage whenever his arm charges purple AoE.',
+        ],
+        beforeGate: {
+          title: 'Before Touching the Crystal (Ch. 13 One-Way Exit — 17 Missable Datalogs!)',
+          recoveryStatus: 'chapter-select',
+          note: 'Umbra CANNOT return to Zegnautus Keep. Confirm all 17 Datalogs, Haywire Axeman, and Old Book #1 before finishing Chapter 13.',
+          checks: [
+            {
+              id: 'ch13-01',
+              label: 'Stayed on Noctis’s Route (skipped mid-story Verse 2 switch)',
+              recoveryStatus: 'chapter-select',
+            },
+            ...hangarLog,
+            ...hangarLoot,
+            ...lowerKeepLogs,
+            ...lowerKeepLoot,
+            ...commandCenterLogs,
+            ...commandCenterLoot,
+          ],
+        },
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-ravus',
+            weakness: 'Light (Durandal, Orichalcum, Ring Holy)',
+            resist: 'Immune: Death, Alterna, Stop, Poison',
+            keyDrop: 'Elixir + Mark of the Draconian',
+            breakTrigger: 'Hold Guard on dark overhead strikes for Parry Link-Strikes',
+            danger: 'Purple-arm Dark AoE Blast — disengage immediately!',
+          },
         ],
         linkedBestiaryId: 'enemy-ravus',
       },
@@ -1100,13 +1711,16 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Leide',
         kind: 'cutoff',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
-          'If you skipped camping in Chapter 10, camp IN THE PRESENT at Lachyrte Haven along Vannath Coast for your LAST chance at Chilled Food Tin! At Hammerhead, BEFORE leaving for Insomnia, enter Takka’s Pit Stop diner and collect BOTH permanently missable Datalogs: Geophysical Survey of Atmospheric Conditions (diner counter) and Study on the Nature of Photophilic Particles (SE back den)!',
+          'If you skipped camping in Chapter 10, camp IN THE PRESENT at Lachyrte Haven along Vannath Coast for your LAST chance at Chilled Food Tin! At Hammerhead, BEFORE leaving for Insomnia, enter Takka’s Pit Stop diner and collect BOTH missable Datalogs: Geophysical Survey of Atmospheric Conditions (diner counter) and Study on the Nature of Photophilic Particles (SE back den)!',
         tactics: [
-          'Also grab Red Choker (stool behind diner counter), Old Book #3 (garage patio table), Shattered Timepiece (E debris), and Oracle Ascension Coin (jump west tanks to shed roof).',
-          'You now hold all 24/24 permanently missable Datalogs! Double-check Archives → Reports (13/13!) before riding out.',
+          'Also grab Red Choker (stool behind diner counter), Old Book #3 (missable unique junk item on the garage patio table!), Shattered Timepiece (E debris), and Oracle Ascension Coin (jump west tanks to shed roof).',
+          'You now hold all 24/24 missable Datalogs! Double-check Archives → Reports (13/13!) before riding out.',
         ],
+        pickupChecks: hammerheadLoot,
         checkIds: ['log-23', 'log-24'],
+        linkedShopIds: ['shop-14'],
         linkedArchiveId: 'log-23',
       },
       {
@@ -1115,6 +1729,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Insomnia',
         kind: 'missable',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'In Royal/Windows Edition’s expanded Insomnia subway and ruins, reach the Kingsglaive Base Camp (West Underpass Key, Flamebreath Cannon SE crates, Old Book upstairs table) and complete ALL 3 Chapter 14 quests — Relics of the Empire, A Glaive Out of Time, and Crown City Without a King — BEFORE challenging the Citadel Gate Boss so Cor joins Phase 2! (A Gift from Cid unlocks later in Chapter 15 Postgame for the infinite-fuel replica Regalia Type-D inside Insomnia.)',
         tactics: [
@@ -1131,7 +1746,23 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        beforeGate: {
+          title: 'Before Leaving Hammerhead for Insomnia',
+          recoveryStatus: 'chapter-select',
+          note: 'Scripted Chapter 14 Hammerhead cannot be revisited via Umbra (Umbra returns to Past Hammerhead without these 2 Datalogs or Old Book #3).',
+          checks: [
+            {
+              id: 'rec-08',
+              label: 'Unlock Chilled Food Tin (Lachyrte Haven present camp — final chance!)',
+              recoveryStatus: 'chapter-select',
+            },
+            ...hammerheadLogs,
+            ...hammerheadLoot,
+          ],
+        },
+        pickupChecks: [...insomniaLoot, ...baseCampQuests],
         checkIds: ['sq-13'],
+        linkedShopIds: ['shop-14'],
         linkedQuestId: 'sq-13',
       },
       {
@@ -1141,12 +1772,29 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Insomnia',
         kind: 'boss',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Defeat Behemoth King (if patrolling the boulevard) and confront Cerberus (Lv. 45, 103,400 HP ×2 phases) at the Citadel gate alongside Cor (Tri-Headed Triumph!). IMMEDIATELY pick up the glowing Trihead Heart accessory on the ground after victory before advancing!',
         tactics: [
           'Weaknesses: Greatswords, Shields, Ice, Light. Nullifies: Fire.',
           'Equip Thermal Suit or Ice Enhancement, warp to streetlamps during its Fire pillar barrage, and claim Trihead Heart right off the courtyard floor.',
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-cerberus',
+            weakness: 'Greatswords, Shields, Ice, Light',
+            resist: 'Fire (Null)',
+            keyDrop: 'MISSABLE Ground Pickup: Trihead Heart right after victory!',
+            breakTrigger: 'Focus Ice / Light combos on heads (Cor assists Phase 2)',
+            danger: 'Fire Pillar Barrage — warp to streetlamps!',
+          },
+        ],
+        beforeGate: {
+          title: 'Before Starting the Citadel Gate Fight',
+          note: 'Finish the three base-camp jobs if you want Cor to join phase two. Finishing them in present Insomnia later cannot change this fight.',
+          checks: baseCampQuests,
+        },
+        pickupChecks: [triheadHeart],
         checkIds: ['ach-xv-26'],
         linkedBestiaryId: 'enemy-cerberus',
       },
@@ -1157,12 +1805,29 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Insomnia',
         kind: 'boss',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'CHECK OPTIONS → DIFFICULTY = NORMAL BEFORE ENTERING! Clear the 3 Black Flans beforehand (step 1 of Ulric’s Kukris spawn!), then defeat Ifrit (Lv. 46, 99,500 HP) on Normal difficulty to unlock the missable Chosen King achievement/trophy.',
         tactics: [
           'Weakness: Ice. Nullifies: Fire.',
           'Wear Thermal Suit or cook Lasagna al Forno to ignore Hellfire, spam Blizzaga / Ice-enhanced fast blades, and point-warp to the upper balconies whenever the courtyard ignites.',
         ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-ifrit',
+            weakness: 'Ice (Blizzaga / Ice-enhanced blades)',
+            resist: 'Fire (Null)',
+            keyDrop: 'Normal Difficulty required → Chosen King trophy',
+            breakTrigger: 'Parry lunging sword swings + punish with Blizzaga',
+            danger: 'Hellfire — equip Thermal Suit or cook Lasagna al Forno!',
+          },
+        ],
+        beforeGate: {
+          title: 'Before Entering the Citadel Courtyard',
+          note: 'Set the game difficulty to Normal before this fight for Chosen King. Defeat the three Black Flans before the fight if you want Ulric’s Kukris.',
+          checks: [triheadHeart, blackFlans, courtyardDifficulty],
+        },
+        pickupChecks: [blackFlans, courtyardDifficulty],
         checkIds: ['ach-xv-03'],
         linkedBestiaryId: 'enemy-ifrit',
       },
@@ -1172,6 +1837,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         region: 'Insomnia',
         kind: 'missable',
         missable: true,
+        recoveryStatus: 'chapter-select',
         details:
           'Inside the Citadel, defeat the 3 Rulers of Yore — The Fierce (Lv. 48, 154,350 HP — forced Gladio Parry), The Rogue (Lv. 50, 126,700 HP — forced Prompto), and The Mystic (Lv. 53, 147,500 HP — forced Ignis + Noctis phase 2). EXCLUSIVE GEAR WINDOW: Right after defeating The Fierce, trigger the exact Royal/Windows spawn sequence below for the Lv. 85 Psychomancer to claim Ulric’s Kukris (234 ATK, 13 Crit, +282 HP, +24 MP, +48 MAG)!',
         tactics: [
@@ -1190,6 +1856,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
             ],
           },
         ],
+        pickupChecks: [ulricsKukris],
         linkedBestiaryId: 'enemy-psychomancer',
       },
       {
@@ -1203,6 +1870,31 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         tactics: [
           'Phase 1: Hold Guard to parry his Phantom Sword warps and counter with fast Swords.',
           'Phase 2: Hold Attack and dodge red flashes during the aerial Armiger clash. Save your Clear Data when prompted!',
+        ],
+        beforeGate: {
+          title: 'Before Entering the Throne Room Finale (Chapter 14 Final Gate)',
+          recoveryStatus: 'chapter-select',
+          note: 'Confirm all Insomnia Base Camp quests, Trihead Heart, Normal-difficulty Chosen King, and Ulric’s Kukris before finishing Chapter 14.',
+          checks: [
+            ...baseCampQuests,
+            triheadHeart,
+            { id: 'ach-xv-03', recoveryStatus: 'chapter-select' },
+            ulricsKukris,
+            { id: 'rec-08', recoveryStatus: 'chapter-select' },
+            ...hammerheadLogs,
+            ...hammerheadLoot,
+            ...insomniaLoot,
+          ],
+        },
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-ardyn',
+            weakness: 'Parry Counters & Aerial Armiger',
+            resist: 'Immune: Death, Alterna, Stop',
+            keyDrop: 'Clear Save Data → unlocks Chapter 15 Postgame',
+            breakTrigger: 'P1: Hold Guard on Phantom Sword warps · P2: Dodge red flashes',
+            danger: 'Phantom Sword multi-warp burst',
+          },
         ],
         checkIds: ['ach-xv-02'],
         linkedBestiaryId: 'enemy-ardyn',
@@ -1228,18 +1920,28 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'CRITICAL: Make TWO Backup Saves BEFORE Ever Using Chapter Select!',
         region: 'Global',
         kind: 'postgame',
+        recoveryStatus: 'permanent',
         details:
           'Load your Clear Save into Chapter 15 and immediately copy it to TWO separate manual save slots! Chapter Select resets ALL side quests, ALL 102 hunts, Hunter Rank, dungeon clears, map fog/parking, Regalia Type-D/F, and Ezma’s Sealbreaker’s Key (while keeping Levels, Gear, Royal Arms, Ascension, Recipes, Fish, Datalogs, and Bestiary). Use Umbra—NOT Chapter Select—for all postgame travel!',
         tactics: [
+          'Open the Regalia Mobile Shop—Chapter 15 unlocks Ether, Remedy, all 4 stat boosters, Dragon’s Beard, all 5 status pendants, rare spices, and high-tier lures anywhere on the road!',
           'Grab Chronicles #8 (The Hero of Saxham — also unlocks Longwythe’s Peak recipe!) inside the wooden shack west of Three Valleys parking, and visit Talcott in Present Insomnia for A Gift from Cid (replica Regalia Type-D)!',
           'Only branch into Chapter Select on a spare slot AFTER clearing Hunts and Menace, if you need the alternate Chapter 8 Noodles boss or a missed Ch. 2/10–14 entry.',
         ],
+        afterGate: {
+          title: 'Before Launching Chapter Select',
+          recoveryStatus: 'permanent',
+          note: 'Branch into a spare manual slot. Overwriting the only clear save permanently loses its world progress.',
+          checks: [{ id: 'ch15-01', label: 'Copy the clear save to two separate manual slots', recoveryStatus: 'permanent' }],
+        },
+        linkedShopIds: ['shop-01'],
       },
       {
         id: 'ch15-02',
         title: 'All 4 Ezma Prerequisite Dungeons, All 13 Royal Arms & Armiger Unleashed!',
         region: 'Global',
         kind: 'postgame',
+        recoveryStatus: 'umbra',
         details:
           'Clear all 4 optional dungeons required for Ezma’s Sealbreaker’s Key — Balouve Mines (Bow of the Clever), Daurell Caverns, Crestholm Channels (4 switches!), and night-only Costlemark Tower (Cube Maze + Sword of the Tall + The Good Chamberlain!) — to earn Faithful Heir. Then inspect the Founder King statue outside Keycatrich Trench for Founder King’s Sigil and activate Armiger Unleashed (The Power Within)!',
         tactics: [
@@ -1290,12 +1992,19 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'Formouth Garrison → Regalia Type-F → Pitioss Ruins (Black Hood + Exit Save!)',
         region: 'Cleigne',
         kind: 'postgame',
+        recoveryStatus: 'umbra',
         details:
-          'Clear Formouth Garrison (loot Drillbreaker, Ω-File M.E. 746-II-3rd in the shack N of entrance/SE wall, & defeat MA-X Dux for Strange Engine + Magitek Core) and finish Cindy’s 5 quests → Into Unknown Frontiers for Regalia Type-F (Regalia Pilot). SAVE BEFORE FLYING (crashing = instant Game Over!). Listen to the Lestallum night window (21:00–05:00) for Stealing the Past, land at Hulldagh Pike north of Ravatogh (grab the Pitioss Ruins Almanac right outside the door!), clear all 9 chambers of night-only Pitioss Ruins for Genji Gloves + Black Hood, and SAVE IMMEDIATELY ON EXIT BEFORE TOUCHING THE CAR!',
+          'Clear Formouth Garrison (loot Drillbreaker, Ω-File M.E. 746-II-3rd in the shack N of entrance/SE wall, & defeat MA-X Dux for Strange Engine + Magitek Core). Collect Talcott’s Cactuar Effigy behind the white building in the northwest corner in Chapter 15. Finish Cindy’s 5 quests → Into Unknown Frontiers for Regalia Type-F (Regalia Pilot). SAVE BEFORE FLYING (crashing = instant Game Over!). Listen to the Lestallum night window (21:00–05:00) for Stealing the Past, land at Hulldagh Pike north of Ravatogh (grab the Pitioss Ruins Almanac right outside the door!), clear all 9 chambers of night-only Pitioss Ruins for Genji Gloves + Black Hood, and SAVE IMMEDIATELY ON EXIT BEFORE TOUCHING THE CAR!',
         tactics: [
           'Expand the inline Pitioss Ruins 9-Chamber Walkthrough right below so you never leave this page during your platforming run!',
           'After saving outside Pitioss Ruins, use "Return to Rest Point" or tow the Regalia via Hammerhead instead of risking a narrow runway takeoff!',
         ],
+        pickupChecks: [cactuarEffigy, pitiossAlmanac],
+        afterGate: {
+          title: 'Before Leaving the Pitioss Ruins Landing Strip',
+          note: 'Save on foot immediately when you come out. A failed Type-F takeoff can wipe your unsaved clear.',
+          checks: [cactuarEffigy, pitiossAlmanac, { id: 'sq-20', recoveryStatus: 'umbra', minPlaystyle: '100%' }],
+        },
         checkIds: ['sq-08', 'sq-20', 'ach-xv-04'],
         linkedBestiaryId: 'enemy-ma-x-dux',
         linkedQuestId: 'sq-20',
@@ -1306,6 +2015,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'Randolph’s 5 Legendary Weapons (Zwill Crossblades!) & FFXIV Vortex Farm',
         region: 'Cleigne',
         kind: 'postgame',
+        recoveryStatus: 'umbra',
         details:
           'Talk to Randolph in Lestallum’s side alley and clear his 5 escalating hunts—Bennu (Iron Duke) → Malbodoom (Dragoon Lance) → Sir Tonberry ×2 (Ziedrich) → Phalaris (Soul Saber) → Lv. 120 Naglfar (Zwill Crossblades!)—and farm Lv. 45 Garuda at Perpetouss Keep for all 4 auto-crit Vortex weapons (Gaze, Pain, Plumes, Abandon of the Vortex).',
         tactics: [
@@ -1320,12 +2030,37 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'Menace Beneath Lucis — All 8 Sealed Dungeons (Steyliff Wing-Break & Costlemark No-Items!)',
         region: 'Global',
         kind: 'postgame',
+        recoveryStatus: 'chapter-select',
         details:
           'Speak to Ezma at Meldacio Hunter HQ for Sealbreaker’s Key and conquer all 8 sealed dungeons in order: Keycatrich (20F) → Greyshire (30F) → Fociaugh (20F — GRAB THE GRAND CHAMBERLAIN on 6F NE-2!) → Daurell (30F) → Balouve (20F — Apocalypse + Death Penalty) → Steyliff (100F — SAVE AT 90F HEPPLECAMP HAVEN & BREAK MICTLANTECIHUATL’S WINGS FOR MISSABLE ROTTEN SPLINTERBONE!) → Crestholm (30F) → Costlemark (60F NO ITEMS — pack Healcast, Grand Chamberlain, Ribbons, & Lasagna al Forno / Scientia-Style Sushi!). Return to Ezma for Hunter’s Medal.',
         tactics: [
           'Expand any Menace pill below to view its exact Haven camp floors, branch turns, and floor-by-floor loot (including Hypno Crown on Costlemark 26F North, Soul of Thamasa on 28F, Aegis Shield on Steyliff 59F, and Diamond Bracelet on Keycatrich 16F West)!',
           'Read all 23 glowing Monoliths across the 8 Menace havens to breeze past 76/94 Datalogs (Pursuit of Knowledge)!',
           'Costlemark Floor 34 (4x Iron Giants): open immediately with Quintcast/Limit-Break Blizzaga (Hypno Crown!) + Armiger Unleashed; on 36F (4x Braindrainer) play defensively with Parries; on 48F (2x Elder Coeurl) never melee while crouching; at 50F Encefain Haven cook Fire immunity (Lasagna al Forno) before 60F Bilröst!',
+        ],
+        pickupChecks: [rottenSplinterbone],
+        afterGate: {
+          title: 'Before Leaving Steyliff 100F',
+          note: 'Save at Hepplecamp Haven (90F) before the fight. Reload that save if you defeat the boss without breaking its wings; otherwise Chapter Select resets the dungeon.',
+          checks: [rottenSplinterbone],
+        },
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-mictlantecihuatl',
+            weakness: 'Polearms, Daggers, Ice',
+            resist: 'Lightning (Null), Light (Halved)',
+            keyDrop: 'MISSABLE Wing-Break: Rotten Splinterbone (100% — Steyliff 100F!)',
+            breakTrigger: 'Save at 90F & break wings BEFORE killing blow',
+            danger: 'Diving thunder slam',
+          },
+          {
+            enemyId: 'enemy-bilrost',
+            weakness: 'Swords, Daggers, Ice, Light',
+            resist: 'Fire (Null) · Immune: Death, Alterna',
+            keyDrop: 'Dark Matter Bracelet (60F floor — Costlemark Menace)',
+            breakTrigger: 'Armiger Unleashed + Ice/Light bursts (Grand Chamberlain + Healcast)',
+            danger: 'NO ITEMS ALLOWED — cook Lasagna al Forno at 50F Haven!',
+          },
         ],
         checkIds: [
           'menace-01',
@@ -1346,11 +2081,22 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: 'Endgame Superbosses — Adamantoise, Omega, Melusine & MA-X Angelus-0',
         region: 'Global',
         kind: 'postgame',
+        recoveryStatus: 'umbra',
         details:
           'Topple the four defining endgame titans: (1) Adamantoise (5,624,400 HP → Adamantite Bangle + Longwythe’s Peak + Tortoise Toppler) via Armiger Unleashed or Ring Death. (2) Omega (Expanded Insomnia Lv. 119, 555,300 HP → Rare Metal + Through the Dimensional Rift) via Armiger Unleashed + Lightning on its antenna (2x damage!). (3) Melusine (night-only O Partner, My Partner → Magitek Suit + Death Penalty + Faded Letter + Love Turned Tragic). (4) MA-X Angelus-0 dropships north of Hammerhead (5% Magitek Suit V2).',
         tactics: [
           'Never cross Omega’s plaza boundary or its HP fully resets! Stay inside and build Armiger with Sword of the Father + Electron.',
           'Finish Sania’s 7th Frog quest and Ch. 15 Ayakashi hunt for easy Ribbons before farming Angelus-0.',
+        ],
+        bossQuickCards: [
+          {
+            enemyId: 'enemy-omega',
+            weakness: 'Antenna (2x!), Royal Arms, Armiger Unleashed, Lightning',
+            resist: '99% Resist standard weapons / Fire / Ice · Absorbs Light · Death/Alterna Immune',
+            keyDrop: '100% Rare Metal (+500 STR, -90% HP)',
+            breakTrigger: 'Focus Antenna + Electron to trigger Vulnerable → Armiger Unleashed',
+            danger: 'Leaving the plaza resets HP to 100% · Berserk beam sweeps!',
+          },
         ],
         checkIds: [
           'sq-19',
@@ -1370,6 +2116,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         title: '100% Cleanup — 102 Hunts (293★), Skills Lv. 10, 76+/94 Datalogs & All 4 DLC Episodes',
         region: 'Global',
         kind: 'postgame',
+        recoveryStatus: 'umbra',
         details:
           'Finish all 102 Hunts / 293 Stars (Rank 10 Alleyway Jack → Dark Matter Bracelet), 80 side quests (Weaving a Tapestry), 76+/94 Datalogs (Pursuit of Knowledge), all 4 Lv. 10 Skills + 50 Ascension nodes, and play all 4 Story DLC Episodes (Gladiolus, Prompto, Ignis + Verse 2, and standalone Episode Ardyn for A+ rank!) plus platform-specific Comrades goals.',
         tactics: [

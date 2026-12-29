@@ -26,9 +26,11 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { CHAPTER_META } from './data/chapterMeta';
-import { ALL_ROYAL_ARM_IDS, getProgressSummary } from './data/progressIds';
+import { CHAPTER_META, ENEMY_ALMANAC_TOTAL } from './data/chapterMeta';
+import { ALL_ROYAL_ARM_IDS } from './data/progressIds';
+import { useCompanionState } from './hooks/useCompanionState';
 import { useGuideProgress } from './hooks/useGuideProgress';
+import { getPlaystyleProgress, isStepInPlaystyle, PLAYSTYLE_OPTIONS } from './lib/playstyle';
 import { lockBodyScroll, prefersReducedMotion } from './lib/spoiler';
 import type { ActiveView, SearchResultItem } from './types/guide';
 import { GameEmblem } from './components/ui/GameEmblem';
@@ -319,27 +321,30 @@ export default function App() {
     );
   }, []);
 
+  const { companion } = useCompanionState();
   const spoilerSafe = state.preferences.spoilerSafe;
   const theme = state.preferences.theme;
   const activeChapter = state.preferences.activeChapter;
 
-  const summary = useMemo(
-    () => getProgressSummary(state.checked, state.preferences.platform),
-    [state.checked, state.preferences.platform],
+  const modeProgress = useMemo(
+    () => getPlaystyleProgress(state.checked, state.preferences.platform, companion.playstyle),
+    [state.checked, state.preferences.platform, companion.playstyle],
   );
+  const summary = modeProgress.base;
+  const activeModeMeta = PLAYSTYLE_OPTIONS[companion.playstyle];
 
   const sectionMetrics = useMemo<Record<ActiveView, string>>(
     () => ({
-      hub: `${summary.overallPercent}%`,
-      chapters: `${summary.chaptersDone}/${summary.chaptersTotal}`,
-      'arms-menace': `${summary.royalArmsDone}/13`,
+      hub: `${modeProgress.overallPercent}%`,
+      chapters: `${modeProgress.stepsDone}/${modeProgress.stepsTotal}`,
+      'arms-menace': `${modeProgress.armsDone}/${modeProgress.armsTotal}`,
       'hunts-quests': `${summary.huntsDone + summary.questsDone}/${summary.huntsTotal + summary.questsTotal}`,
       'recipes-fishing': `${summary.recipesFishPercent}%`,
-      bestiary: '209',
+      bestiary: String(ENEMY_ALMANAC_TOTAL),
       'gear-archives': `${summary.missableLogsDone}/${summary.missableLogsTotal}`,
       'dlc-trophies': `${summary.achievementsPercent}%`,
     }),
-    [summary],
+    [modeProgress, summary],
   );
 
   // Sync theme to document root
@@ -615,7 +620,7 @@ export default function App() {
                 const isCurrent = ch.chapter === activeChapter;
                 const isSelected = isCurrent && activeView === 'chapters';
                 const isComplete = ch.stepIds.every((id) =>
-                  Object.prototype.hasOwnProperty.call(state.checked, id),
+                  !isStepInPlaystyle(id, companion.playstyle) || state.checked[id] === true,
                 );
                 return (
                   <button
@@ -898,14 +903,22 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Clean FFXV Status Telemetry Boxes (ODO / Menace / Hunts) */}
+              {/* Clean FFXV Status Telemetry Boxes (Mode / ODO / Menace / Hunts) */}
               <div className="space-y-1.5 border-t border-[var(--border-hairline)] px-4 py-3">
+                <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
+                  <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-astral-strong)]">
+                    MODE
+                  </span>
+                  <span className="px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-primary)]">
+                    {activeModeMeta.shortLabel}
+                  </span>
+                </div>
                 <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
                   <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold-strong)]">
                     ODO
                   </span>
                   <span className="px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[var(--text-primary)]">
-                    {summary.overallPercent}%
+                    {modeProgress.overallPercent}% ({modeProgress.overallDone}/{modeProgress.overallTotal})
                   </span>
                 </div>
                 <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
@@ -1023,7 +1036,7 @@ export default function App() {
           <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-3 py-3.5 text-xs text-[var(--text-muted)] sm:px-5">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-mono text-xs font-medium tabular-nums text-[var(--accent-gold-strong)]">
-                ODO {summary.overallPercent}%
+                {activeModeMeta.shortLabel} · ODO {modeProgress.overallPercent}% ({modeProgress.overallDone}/{modeProgress.overallTotal})
               </span>
               <span aria-hidden="true" className="hidden h-3 w-px bg-[var(--border-hairline)] sm:inline-block" />
               <p className="text-[var(--text-secondary)]">{currentSection.hint}</p>
@@ -1047,7 +1060,7 @@ export default function App() {
           </div>
         </footer>
 
-        <ScrollToTopButton />
+        {!(activeView === 'chapters' && companion.focusMode) && <ScrollToTopButton />}
       </div>
 
       {/* <lg SLIDE-OVER LUCIAN COMMAND DRAWER */}
@@ -1077,7 +1090,7 @@ export default function App() {
                   Main Menu
                 </h2>
                 <p id={drawerDescId} className="mt-0.5 font-mono text-xs text-[var(--text-muted)]">
-                  ODO {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
+                  {activeModeMeta.shortLabel} · ODO {modeProgress.overallPercent}% ({modeProgress.overallDone}/{modeProgress.overallTotal})
                 </p>
               </div>
               <button

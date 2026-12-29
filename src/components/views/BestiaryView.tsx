@@ -8,8 +8,10 @@ import {
   Swords,
   X,
 } from 'lucide-react';
-import { ENEMY_ALMANAC_TOTAL, FFXV_BESTIARY } from '../../data/bestiary';
+import { FFXV_BESTIARY } from '../../data/bestiary';
+import { ENEMY_ALMANAC_TOTAL } from '../../data/chapterMeta';
 import { AstralStarIcon } from '../ui/GameIcons';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
 import type { EosRegion, FfxvBestiaryCategory } from '../../types/guide';
@@ -298,9 +300,12 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
                         aria-hidden="true"
                       />
-                      <span className="font-semibold text-[var(--text-primary)]">
-                        Missable Cutoff: {cleanSpoilerText(enemy.missableCutoff, spoilerSafe)}
-                      </span>
+                      <div className="space-y-1.5">
+                        <RecoveryBadge status="chapter-select" />
+                        <p className="font-semibold text-[var(--text-primary)]">
+                          Missable Cutoff: {cleanSpoilerText(enemy.missableCutoff, spoilerSafe)}
+                        </p>
+                      </div>
                     </div>
                   )}
 

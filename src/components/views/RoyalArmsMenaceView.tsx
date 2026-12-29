@@ -24,6 +24,7 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
 import { RegaliaOdometerGauge } from '../svg/RegaliaOdometerGauge';
 import { RoyalArmsMenaceMapSvg } from '../svg/RoyalArmsMenaceMapSvg';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XvCheckbox } from '../ui/XvCheckbox';
 import type { CrossViewJump } from './tabListNav';
@@ -374,9 +375,10 @@ export function RoyalArmsMenaceView({
                     className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
                     aria-hidden="true"
                   />
-                  <p className="font-semibold text-[var(--text-primary)]">
-                    {menace.missableWarning}
-                  </p>
+                  <div className="space-y-1.5">
+                    <RecoveryBadge status="chapter-select" />
+                    <p className="font-semibold text-[var(--text-primary)]">{menace.missableWarning}</p>
+                  </div>
                 </div>
               )}
 

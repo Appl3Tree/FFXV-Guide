@@ -8,6 +8,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { companionStore } from '../../lib/companionStorage';
 import { MAX_IMPORT_BYTES } from '../../lib/storage';
 import { ModalShell } from './ModalShell';
 
@@ -158,6 +159,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
     setStatusMessage(null);
     try {
       resetProgress(openedAuthGenRef.current);
+      companionStore.resetRouteChecks();
       setConfirmReset(false);
       setStatusMessage('All checklist progress, bookmarks, and notes have been cleared.');
     } catch (err) {
@@ -171,7 +173,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       open={open}
       onClose={onClose}
       title="Backup & Restore Progress"
-      subtitle="Export a portable copy of your journal progress or restore from a previous backup."
+      subtitle="Export or restore journal progress. Companion settings and route pickup checks stay on this device."
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-5">

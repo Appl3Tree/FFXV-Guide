@@ -407,6 +407,12 @@ select option {
   color: var(--text-secondary);
 }
 
+.xv-milepost-emerald {
+  background-color: var(--accent-emerald-soft);
+  border-color: var(--accent-emerald-strong);
+  color: var(--accent-emerald-strong);
+}
+
 /* Scrim & Scroll Lock */
 .xv-scrim {
   background-color: var(--scrim);
@@ -524,6 +530,33 @@ select option {
   border: 1px solid var(--accent-astral);
   border-left: 2px solid var(--accent-astral);
   border-radius: 2px;
+}
+
+.callout-emerald {
+  background-color: var(--accent-emerald-soft);
+  border: 1px solid var(--accent-emerald-strong);
+  border-left: 2px solid var(--accent-emerald-strong);
+  border-radius: 2px;
+}
+
+.xv-shop-disclosure {
+  border: 1px solid var(--border-control);
+  border-left: 2px solid var(--accent-gold);
+  border-radius: 2px;
+  background-color: var(--bg-elevated);
+}
+
+.xv-shop-disclosure > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.xv-shop-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.xv-shop-disclosure[open] .xv-shop-chevron {
+  transform: rotate(180deg);
 }
 }
 
