@@ -5,9 +5,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Cinzel', 'Georgia', 'serif'],
-        hud: ['Barlow Condensed', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)'],
+        hud: ['var(--font-display)'],
+        sans: ['var(--font-sans)'],
+        mono: ['var(--font-mono)'],
       },
     },
   },

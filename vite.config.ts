@@ -42,6 +42,7 @@ export default defineConfig(({ mode }) => {
     base: '/FFXV-Guide/',
     build: {
       outDir: 'dist',
+      assetsInlineLimit: 0,
       rollupOptions: {
         output: {
           manualChunks(id) {

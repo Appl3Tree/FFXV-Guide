@@ -132,10 +132,10 @@ export function HuntsQuestsView({
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-2.5 py-1 font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
+            <span className="xv-milepost xv-milepost-gold-soft font-mono">
               Hunts {huntsDone}/{HUNT_MILESTONES.length}
             </span>
-            <span className="rounded-[2px] border border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] px-2.5 py-1 font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-astral-strong)]">
+            <span className="xv-milepost xv-milepost-astral font-mono">
               Quests {questsDone}/{SIDE_QUEST_CHAINS.length}
             </span>
           </div>
@@ -177,10 +177,10 @@ export function HuntsQuestsView({
                     <td className="px-3 py-2 font-semibold text-[var(--text-primary)]">
                       {tier.title}
                     </td>
-                    <td className="px-3 py-2 font-hud font-bold tabular-nums text-[var(--text-secondary)]">
+                    <td className="px-3 py-2 font-mono font-semibold tabular-nums text-[var(--text-secondary)]">
                       {tier.starsToReach === 0 ? '—' : `+${tier.starsToReach}★`}
                     </td>
-                    <td className="px-3 py-2 font-hud font-bold tabular-nums text-[var(--accent-gold-strong)]">
+                    <td className="px-3 py-2 font-mono font-semibold tabular-nums text-[var(--accent-gold-strong)]">
                       {tier.cumulativeStars}★
                     </td>
                     <td className="px-3 py-2 text-[var(--text-secondary)]">{tier.reward}</td>
@@ -296,13 +296,13 @@ export function HuntsQuestsView({
                   <div>
                     <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold)] px-1.5 py-0.5 font-hud text-xs font-bold uppercase tabular-nums text-[var(--accent-gold-ink)]">
+                        <span className="xv-milepost xv-milepost-gold font-mono">
                           Rank {hunt.rankRequired}
                         </span>
-                        <span className="rounded-[2px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-xs font-bold tabular-nums text-[var(--accent-gold-strong)]">
+                        <span className="xv-milepost xv-milepost-gold-soft font-mono">
                           {hunt.stars}★
                         </span>
-                        <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-hud text-xs font-bold tabular-nums text-[var(--text-secondary)]">
+                        <span className="xv-milepost xv-milepost-neutral font-mono">
                           Lv. {hunt.level}
                         </span>
                       </div>
@@ -368,16 +368,16 @@ export function HuntsQuestsView({
                   key={sq.id}
                   id={sq.id}
                   className={`xv-folio flex flex-col justify-between p-4 ${
-                    sq.cutoffNote ? 'border-l-4 border-l-[var(--accent-crimson)]' : ''
+                    sq.cutoffNote ? 'xv-folio-crimson' : 'xv-folio-astral'
                   }`}
                 >
                   <div>
                     <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-[2px] border border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-astral-strong)]">
+                        <span className="xv-milepost xv-milepost-astral">
                           {sq.chapterStart}
                         </span>
-                        <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tabular-nums text-[var(--text-secondary)]">
+                        <span className="xv-milepost xv-milepost-neutral font-mono">
                           {sq.questCount} {sq.questCount === 1 ? 'Quest' : 'Quests'}
                         </span>
                       </div>

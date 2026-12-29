@@ -9,6 +9,7 @@ import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
 import type { AchievementEntry, GuidePlatform } from '../../types/guide';
+import { RegaliaOdometerGauge } from '../svg/RegaliaOdometerGauge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XvCheckbox } from '../ui/XvCheckbox';
 
@@ -119,20 +120,28 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
 
         {/* Platform Split Summary Strip */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-2.5 py-1 font-hud font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
+          <span className="xv-milepost xv-milepost-gold-soft font-mono">
             DLC Episodes: {summary.dlcDone}/{summary.dlcTotal}
           </span>
-          <span className="rounded-[2px] border border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] px-2.5 py-1 font-hud font-bold uppercase tracking-wider tabular-nums text-[var(--accent-astral-strong)]">
+          <span className="xv-milepost xv-milepost-astral font-mono">
             {activePlatform === 'ps4'
-              ? `PS4 Obtainable Tracked: ${summary.ps4AchievementsDone}/${summary.ps4AchievementsTotal} (Incl. Platinum)`
-              : `Obtainable Tracked: ${summary.achievementsDone}/${summary.achievementsTotal}`}
+              ? `PS4 Obtainable: ${summary.ps4AchievementsDone}/${summary.ps4AchievementsTotal} (Incl. Platinum)`
+              : `Obtainable: ${summary.achievementsDone}/${summary.achievementsTotal}`}
           </span>
           {(activePlatform === 'xbox' || activePlatform === 'ps4') && (
-            <span className="rounded-[2px] border border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] px-2.5 py-1 font-hud font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
-              10 Integrated Comrades Entries Discontinued on Console
+            <span className="xv-milepost xv-milepost-crimson-soft">
+              10 Integrated Comrades Discontinued on Console
             </span>
           )}
         </div>
+
+        <RegaliaOdometerGauge
+          variant="tachometer"
+          tone="astral"
+          percent={summary.achievementsPercent}
+          label={`Achievements and trophies completion ${summary.achievementsPercent}%`}
+          readout={`${summary.achievementsPercent}%`}
+        />
       </section>
 
       {/* ALL 4 STORY DLC EPISODES */}
@@ -176,7 +185,7 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
                       Spoiler Risk: {dlc.spoilerRisk}
                     </span>
                   </div>
-                  <span className="font-hud text-xs font-bold tabular-nums text-[var(--accent-gold-strong)]">
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
                     {dlc.trophyCount} Trophies
                   </span>
                 </div>
@@ -268,14 +277,14 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-2.5 font-hud font-bold tabular-nums text-[var(--text-secondary)]">
+                    <td className="px-3 py-2.5 font-mono font-semibold tabular-nums text-[var(--text-secondary)]">
                       {row.totalDisplayed} ({row.baseCount}+{row.dlcCount})
                     </td>
-                    <td className="px-3 py-2.5 font-hud font-bold tabular-nums text-[var(--accent-emerald-strong)]">
+                    <td className="px-3 py-2.5 font-mono font-semibold tabular-nums text-[var(--accent-emerald-strong)]">
                       {row.obtainableNow} / {row.totalDisplayed}
                     </td>
                     <td
-                      className={`px-3 py-2.5 font-hud font-bold tabular-nums ${
+                      className={`px-3 py-2.5 font-mono font-semibold tabular-nums ${
                         row.discontinuedCount > 0
                           ? 'text-[var(--accent-crimson-strong)]'
                           : 'text-[var(--accent-emerald-strong)]'
@@ -383,31 +392,31 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
                   key={ach.id}
                   id={ach.id}
                   className={`xv-folio p-4 ${
-                    ach.consoleDiscontinued
-                      ? 'border-l-4 border-l-[var(--accent-crimson)]'
+                    ach.consoleDiscontinued || ach.missable
+                      ? 'xv-folio-crimson'
                       : ach.ps4Only
-                        ? 'border-l-4 border-l-[var(--accent-astral)]'
+                        ? 'xv-folio-astral'
                         : ''
                   }`}
                 >
                   <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-[2px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                    <span className="xv-milepost xv-milepost-gold-soft">
                       {ach.pack}
                     </span>
                     {ach.ps4Only && (
-                      <span className="rounded-[2px] border border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-astral-strong)]">
+                      <span className="xv-milepost xv-milepost-astral">
                         PS4 / PS5 Platinum Only
                       </span>
                     )}
                     {ach.consoleDiscontinued && (
-                      <span className="rounded-[2px] border border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+                      <span className="xv-milepost xv-milepost-crimson-soft">
                         {activePlatform === 'steam' || activePlatform === 'win-store'
                           ? 'PC Offline AI Obtainable'
                           : 'Console Discontinued'}
                       </span>
                     )}
                     {ach.missable && (
-                      <span className="rounded-[2px] bg-[var(--accent-crimson)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-ink)]">
+                      <span className="xv-milepost xv-milepost-crimson">
                         Missable
                       </span>
                     )}

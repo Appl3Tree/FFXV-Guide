@@ -71,3 +71,29 @@ export function scrollAndFocusElement(id: string): void {
   if (typeof document === 'undefined' || !id) return;
   scrollElementIntoView(document.getElementById(id));
 }
+
+let activeBodyScrollLocks = 0;
+let hadExternalScrollLock = false;
+
+export function lockBodyScroll(): () => void {
+  if (typeof document === 'undefined') return () => {};
+  const body = document.body;
+  if (activeBodyScrollLocks === 0) {
+    hadExternalScrollLock = body.classList.contains('xv-scroll-lock');
+  }
+  activeBodyScrollLocks += 1;
+  body.classList.add('xv-scroll-lock');
+
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    activeBodyScrollLocks = Math.max(0, activeBodyScrollLocks - 1);
+    if (activeBodyScrollLocks === 0) {
+      if (!hadExternalScrollLock) {
+        body.classList.remove('xv-scroll-lock');
+      }
+      hadExternalScrollLock = false;
+    }
+  };
+}

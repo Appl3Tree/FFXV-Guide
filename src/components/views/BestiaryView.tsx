@@ -91,14 +91,9 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
               — all open by default with full weapon &amp; elemental affinities.
             </p>
           </div>
-          <div className="flex items-center gap-2 rounded-[3px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-3 py-1.5">
-            <BookOpen
-              className="h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
-              aria-hidden="true"
-            />
-            <span className="font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
-              In-Game Enemy Almanac: {ENEMY_ALMANAC_TOTAL} Records
-            </span>
+          <div className="xv-milepost xv-milepost-gold-soft font-mono">
+            <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Enemy Almanac: {ENEMY_ALMANAC_TOTAL} Records</span>
           </div>
         </div>
       </section>
@@ -163,7 +158,7 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
               </button>
             ))}
           </div>
-          <span className="font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--text-muted)]">
+          <span className="font-mono text-xs font-semibold tabular-nums text-[var(--text-muted)]">
             Showing {filteredEnemies.length} / {FFXV_BESTIARY.length}
           </span>
         </div>
@@ -186,7 +181,11 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
                 key={enemy.id}
                 id={enemy.id}
                 className={`xv-folio flex flex-col justify-between gap-3 p-4 sm:p-5 ${
-                  enemy.missableCutoff ? 'border-l-4 border-l-[var(--accent-crimson)]' : ''
+                  enemy.missableCutoff || enemy.category === 'Superboss'
+                    ? 'xv-folio-crimson'
+                    : enemy.category === 'Story Boss'
+                      ? ''
+                      : 'xv-folio-astral'
                 }`}
               >
                 <div className="space-y-3">
@@ -195,32 +194,32 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
                     <div>
                       <div className="mb-1 flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`rounded-[2px] border px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider ${
+                          className={`xv-milepost ${
                             enemy.category === 'Superboss'
-                              ? 'border-[var(--accent-crimson)] bg-[var(--accent-crimson)] text-[var(--accent-crimson-ink)]'
+                              ? 'xv-milepost-crimson'
                               : enemy.category === 'Missable Foe'
-                                ? 'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson-strong)]'
+                                ? 'xv-milepost-crimson-soft'
                                 : enemy.category === 'Story Boss'
-                                  ? 'border-[var(--border-regal)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]'
-                                  : 'border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] text-[var(--accent-astral-strong)]'
+                                  ? 'xv-milepost-gold-soft'
+                                  : 'xv-milepost-astral'
                           }`}
                         >
                           {enemy.category}
                         </span>
-                        <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--text-secondary)]">
+                        <span className="xv-milepost xv-milepost-neutral">
                           {enemy.region}
                         </span>
                       </div>
-                      <h3 className="font-display text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                      <h3 className="font-display text-base font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-lg">
                         {displayName}
                       </h3>
                     </div>
 
-                    <div className="text-right font-hud tabular-nums">
-                      <span className="block text-sm font-bold text-[var(--accent-gold-strong)]">
+                    <div className="text-right font-mono tabular-nums">
+                      <span className="block text-sm font-semibold text-[var(--accent-gold-strong)]">
                         Lv. {enemy.level}
                       </span>
-                      <span className="block text-xs font-semibold text-[var(--text-secondary)]">
+                      <span className="block text-xs font-medium text-[var(--text-secondary)]">
                         {enemy.hp} HP
                       </span>
                     </div>

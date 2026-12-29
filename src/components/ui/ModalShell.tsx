@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { lockBodyScroll } from '../../lib/spoiler';
 
 interface ModalShellProps {
   open: boolean;
@@ -57,8 +58,7 @@ export function ModalShell({
 
     const previouslyFocused =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlockScroll = lockBodyScroll();
 
     const dialogEl = dialogRef.current;
     if (dialogEl) {
@@ -116,7 +116,7 @@ export function ModalShell({
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
       if (previouslyFocused && previouslyFocused.isConnected) {
         previouslyFocused.focus();
       }
@@ -127,8 +127,7 @@ export function ModalShell({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
-      style={{ backgroundColor: 'var(--scrim)' }}
+      className="xv-scrim fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget && !closeDisabled) {
           onClose();

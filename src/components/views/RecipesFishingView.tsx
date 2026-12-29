@@ -134,10 +134,10 @@ export function RecipesFishingView({
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-2.5 py-1 font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
+            <span className="xv-milepost xv-milepost-gold-soft font-mono">
               Key Recipes {recipesDone}/{KEY_RECIPES.length}
             </span>
-            <span className="rounded-[2px] border border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] px-2.5 py-1 font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-astral-strong)]">
+            <span className="xv-milepost xv-milepost-astral font-mono">
               Key Fish {fishDone}/{KEY_FISH.length}
             </span>
           </div>
@@ -272,16 +272,14 @@ export function RecipesFishingView({
                 <article
                   key={rec.id}
                   id={rec.id}
-                  className={`xv-folio p-4 ${
-                    rec.missable ? 'border-l-4 border-l-[var(--accent-crimson)]' : ''
-                  }`}
+                  className={`xv-folio p-4 ${rec.missable ? 'xv-folio-crimson' : ''}`}
                 >
                   <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                    <span className="xv-milepost xv-milepost-gold-soft">
                       {rec.category}
                     </span>
                     {rec.missable && (
-                      <span className="rounded-[2px] bg-[var(--accent-crimson)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-ink)]">
+                      <span className="xv-milepost xv-milepost-crimson">
                         Missable!
                       </span>
                     )}
@@ -350,15 +348,21 @@ export function RecipesFishingView({
           ) : (
             <div className="grid gap-3 md:grid-cols-2">
               {filteredFish.map((fish) => (
-                <article key={fish.id} id={fish.id} className="xv-folio p-4">
+                <article
+                  key={fish.id}
+                  id={fish.id}
+                  className={`xv-folio p-4 ${
+                    fish.difficulty === 'Boss Fish' ? 'xv-folio-crimson' : 'xv-folio-astral'
+                  }`}
+                >
                   <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
                     <span
-                      className={`rounded-[2px] border px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider ${
+                      className={`xv-milepost ${
                         fish.difficulty === 'Boss Fish'
-                          ? 'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson-strong)]'
+                          ? 'xv-milepost-crimson-soft'
                           : fish.difficulty === 'Royal Vessel'
-                            ? 'border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] text-[var(--accent-astral-strong)]'
-                            : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
+                            ? 'xv-milepost-astral'
+                            : 'xv-milepost-neutral'
                       }`}
                     >
                       {fish.difficulty}

@@ -1,113 +1,150 @@
-@import '@fontsource/cinzel/latin-700.css';
-@import '@fontsource/barlow-condensed/latin-600.css';
-@import '@fontsource/barlow-condensed/latin-700.css';
-@import '@fontsource/inter/latin-400.css';
-@import '@fontsource/inter/latin-500.css';
-@import '@fontsource/inter/latin-600.css';
-@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/oswald/latin-500.css';
+@import '@fontsource/oswald/latin-600.css';
+@import '@fontsource/oswald/latin-700.css';
+@import '@fontsource/source-sans-3/latin-400.css';
+@import '@fontsource/source-sans-3/latin-600.css';
+@import '@fontsource/source-sans-3/latin-700.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* =========================================================================
-   HIGHWAY TOURING VELLUM (Light Theme)
-   WCAG 2.1 AA >= 4.5:1 text & >= 3.0:1 interactive control borders
+   HAMMERHEAD SUNLIT ROAD ATLAS (Light Theme)
+   Warm road-map paper ground, crisp atlas plates, asphalt ink,
+   highway-amber & cobalt route shields — WCAG 2.1 AA >= 4.5:1 text & >= 3:1 UI
    ========================================================================= */
 :root {
-  --bg-ground: #f5f1e6;
-  --bg-header: #ebe4d5;
+  --font-display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --bg-ground: #f5f2eb;
+  --bg-header: #ebe6da;
   --bg-surface: #ffffff;
-  --bg-elevated: #f0eadc;
-  --bg-inset: #e5decb;
+  --bg-elevated: #f2ede2;
+  --bg-inset: #e6dfd1;
 
-  --text-primary: #111827;     /* 17.7:1 on #fff */
-  --text-secondary: #2d3748;   /* 11.8:1 on #fff */
-  --text-muted: #4b5563;       /* 7.56:1 on #fff; 5.88:1 on #e5decb */
+  --text-primary: #141923;     /* 17.5:1 on #ffffff; 15.6:1 on #f5f2eb */
+  --text-secondary: #2b3445;   /* 12.4:1 on #ffffff */
+  --text-muted: #4b5565;       /* 7.5:1 on #ffffff; 5.9:1 on #e6dfd1 */
 
-  --border-subtle: #cbc1ac;
-  --border-control: #685f50;   /* >= 4.3:1 on #fff / #f0eadc (WCAG 1.4.11) */
-  --border-regal: #7a5814;     /* >= 4.4:1 on #e5decb */
+  --border-subtle: #c8bfae;
+  --border-control: #655e50;   /* >= 4.5:1 on #ffffff / #f2ede2 (WCAG 1.4.11) */
+  --border-regal: #8a5600;     /* >= 4.8:1 on #e6dfd1 */
 
   --accent-astral: #1d4ed8;
-  --accent-astral-strong: #1e40af;  /* 8.7:1 on #fff */
+  --accent-astral-strong: #1e40af;  /* 8.7:1 on #ffffff */
   --accent-astral-soft: #dbeafe;
-  --accent-astral-ink: #ffffff;     /* 6.70:1 on #1d4ed8 */
+  --accent-astral-ink: #ffffff;     /* 6.7:1 on #1d4ed8 */
 
-  --accent-gold: #8a5b0c;
-  --accent-gold-strong: #714806;    /* 6.9:1 on #f7ecd5 */
-  --accent-gold-soft: #f7ecd5;
-  --accent-gold-ink: #ffffff;       /* 5.58:1 on #8a5b0c */
+  --accent-gold: #9a5800;           /* Highway Amber — 5.05:1 with #ffffff */
+  --accent-gold-strong: #7c4500;    /* 7.3:1 on #fef3c7 / #ffffff */
+  --accent-gold-soft: #f9edd2;
+  --accent-gold-ink: #ffffff;
+  --trim-gold: #c27803;             /* Crisp highway-amber left trim bar */
 
   --accent-crimson: #be123c;
   --accent-crimson-strong: #9f1239; /* 6.84:1 on #fce8ee */
   --accent-crimson-soft: #fce8ee;
   --accent-crimson-ink: #ffffff;    /* 6.29:1 on #be123c */
+  --trim-crimson: #e11d48;
 
   --accent-emerald-strong: #065f46;
   --accent-emerald-soft: #d1fae5;
 
-  --scrim: rgba(12, 17, 29, 0.72);
-  --xv-header-height: 58px;
+  --bevel-top: rgba(20, 25, 35, 0.14);
+  --stitch-line: rgba(154, 88, 0, 0.28);
+  --scrim: rgba(14, 18, 28, 0.74);
+  --xv-header-height: 60px;
+
+  color-scheme: light;
 }
 
 /* =========================================================================
-   LUCIAN NIGHT DRIVE (Dark Theme — Default)
+   ASTRAL NOCTURNE / LUCIAN OBSIDIAN (Dark Theme — Default)
+   Brushed slate-obsidian Regalia dashboard, silver-platinum ink,
+   royal Lucian gold #d4af37, Astral cyan #38bdf8, Daemon crimson #e11d48
    ========================================================================= */
 .dark {
-  --bg-ground: #090d16;
-  --bg-header: #0c1220;
-  --bg-surface: #101726;
-  --bg-elevated: #162035;
-  --bg-inset: #0b101b;
+  --bg-ground: #090b10;
+  --bg-header: #0d1018;
+  --bg-surface: #11151f;
+  --bg-elevated: #171d2b;
+  --bg-inset: #0b0e15;
 
-  --text-primary: #f1f5fb;     /* 16.4:1 on #101726 */
-  --text-secondary: #cbd5e1;   /* 11.7:1 on #101726 */
-  --text-muted: #94a3b8;       /* 6.67:1 on #101726; 5.95:1 on #162035 */
+  --text-primary: #eef2f8;     /* 16.0:1 on #11151f */
+  --text-secondary: #c9d3e3;   /* 11.6:1 on #11151f */
+  --text-muted: #93a1b7;       /* 6.6:1 on #11151f; 5.8:1 on #171d2b */
 
-  --border-subtle: #24324d;
-  --border-control: #5c7194;   /* >= 3.65:1 on #101726 / #162035 (WCAG 1.4.11) */
-  --border-regal: #9a7838;     /* >= 4.2:1 on #0b101b */
+  --border-subtle: #242e42;
+  --border-control: #5d6f8e;   /* >= 3.65:1 on #11151f / #171d2b (WCAG 1.4.11) */
+  --border-regal: #b38f29;     /* >= 5.2:1 on #0b0e15 */
 
-  --accent-astral: #2563eb;
-  --accent-astral-strong: #60a5fa;  /* 7.05:1 on #101726 */
-  --accent-astral-soft: rgba(37, 99, 235, 0.18);
-  --accent-astral-ink: #ffffff;     /* 5.17:1 on #2563eb */
+  --accent-astral: #38bdf8;         /* Astral Cyan */
+  --accent-astral-strong: #38bdf8;  /* 9.0:1 on #11151f */
+  --accent-astral-soft: rgba(56, 189, 248, 0.15);
+  --accent-astral-ink: #071019;     /* 9.9:1 on #38bdf8 */
 
-  --accent-gold: #d4a44c;
-  --accent-gold-strong: #ecc373;    /* 10.1:1 on #101726 */
-  --accent-gold-soft: rgba(212, 164, 76, 0.16);
-  --accent-gold-ink: #0a0e17;       /* 8.85:1 on #d4a44c */
+  --accent-gold: #d4af37;           /* Royal Lucian Gold */
+  --accent-gold-strong: #ebd070;    /* 11.8:1 on #11151f */
+  --accent-gold-soft: rgba(212, 175, 55, 0.15);
+  --accent-gold-ink: #090b10;       /* 9.8:1 on #d4af37 */
+  --trim-gold: #d4af37;
 
-  --accent-crimson: #be123c;
-  --accent-crimson-strong: #fb7185; /* 6.45:1 on #101726 */
-  --accent-crimson-soft: rgba(190, 18, 60, 0.2);
-  --accent-crimson-ink: #fff5f7;    /* 5.88:1 on #be123c */
+  --accent-crimson: #e11d48;        /* Daemon Crimson */
+  --accent-crimson-strong: #fb7185; /* 6.8:1 on #11151f */
+  --accent-crimson-soft: rgba(225, 29, 72, 0.18);
+  --accent-crimson-ink: #ffffff;    /* 4.65:1 on #e11d48 */
+  --trim-crimson: #e11d48;
 
   --accent-emerald-strong: #34d399;
   --accent-emerald-soft: rgba(16, 185, 129, 0.16);
 
-  --scrim: rgba(4, 7, 13, 0.82);
+  --bevel-top: rgba(238, 242, 248, 0.16);
+  --stitch-line: rgba(212, 175, 55, 0.24);
+  --scrim: rgba(5, 7, 12, 0.84);
+
+  color-scheme: dark;
 }
 
 html {
   background-color: var(--bg-ground);
   color: var(--text-primary);
-  scroll-padding-top: calc(var(--xv-header-height, 58px) + 18px);
+  scroll-padding-top: calc(var(--xv-header-height, 60px) + 18px);
 }
 
 body {
   background-color: var(--bg-ground);
   color: var(--text-primary);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   min-height: 100vh;
+  background-image:
+    linear-gradient(180deg, rgba(154, 88, 0, 0.04) 0%, transparent 220px),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 95px,
+      rgba(20, 25, 35, 0.025) 95px,
+      rgba(20, 25, 35, 0.025) 96px
+    );
 }
 
-/* Subtle nocturnal starlight & Regalia dashboard pinstripe in Dark Mode (no GPU backing bloat) */
+/* Astral Nocturne starlight & Regalia brushed leather/chrome grain in Dark Mode */
 .dark body {
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.11) 0%, transparent 44%),
-    radial-gradient(circle at 84% 8%, rgba(212, 164, 76, 0.08) 0%, transparent 38%);
+    radial-gradient(circle at 16% 10%, rgba(56, 189, 248, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 85% 6%, rgba(212, 175, 55, 0.08) 0%, transparent 36%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 95px,
+      rgba(238, 242, 248, 0.018) 95px,
+      rgba(238, 242, 248, 0.018) 96px
+    );
 }
 
 select option {
@@ -115,20 +152,40 @@ select option {
   color: var(--text-primary);
 }
 
-/* Sharp Lucian Regal Folio Plates — zero backdrop-filter so <select> never occludes */
+/* =========================================================================
+   ASYMMETRIC REGALIA TRIM CARDS & STITCHED DASHBOARD PANELS
+   Crisp 3px corners + bold 4px left vertical accent bar + metallic top bevel
+   Zero backdrop-filter so native <select> popups never suffer occlusion
+   ========================================================================= */
 .xv-folio {
+  position: relative;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--trim-gold);
   border-radius: 3px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 var(--bevel-top),
+    0 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+.xv-folio-astral {
+  border-left-color: var(--accent-astral);
+}
+
+.xv-folio-crimson {
+  border-left-color: var(--trim-crimson);
 }
 
 .xv-folio-elevated {
+  position: relative;
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--trim-gold);
   border-radius: 3px;
+  box-shadow: inset 0 1px 0 0 var(--bevel-top);
 }
 
+/* Signature Regalia chrome & stitched trim rule along top edge */
 .xv-crest-rule {
   position: relative;
 }
@@ -140,22 +197,115 @@ select option {
   left: 0;
   right: 0;
   height: 3px;
-  border-top-left-radius: 3px;
-  border-top-right-radius: 3px;
-  background: linear-gradient(90deg, var(--accent-astral), var(--accent-gold), var(--accent-crimson));
+  background: linear-gradient(
+    90deg,
+    var(--trim-gold) 0%,
+    var(--accent-astral) 55%,
+    var(--trim-crimson) 100%
+  );
   pointer-events: none;
+  z-index: 1;
+}
+
+/* Interactive Regalia Trim Tile (e.g. Royal Completion Ledger cards) */
+.xv-trim-tile {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-control);
+  border-left: 4px solid var(--trim-gold);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 0 var(--bevel-top),
+    0 1px 6px rgba(0, 0, 0, 0.1);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.xv-trim-tile:hover {
+  border-color: var(--trim-gold);
+  background-color: var(--bg-elevated);
+}
+
+/* =========================================================================
+   EOS HIGHWAY MILEPOST SHIELDS & STAMPED ROUTE PLATES
+   ========================================================================= */
+.xv-milepost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 0 var(--bevel-top);
+}
+
+.xv-milepost-gold {
+  background-color: var(--accent-gold);
+  border-color: var(--border-regal);
+  color: var(--accent-gold-ink);
+}
+
+.xv-milepost-gold-soft {
+  background-color: var(--accent-gold-soft);
+  border-color: var(--border-regal);
+  color: var(--accent-gold-strong);
+}
+
+.xv-milepost-astral {
+  background-color: var(--accent-astral-soft);
+  border-color: var(--accent-astral);
+  color: var(--accent-astral-strong);
+}
+
+.xv-milepost-crimson {
+  background-color: var(--accent-crimson);
+  border-color: var(--accent-crimson);
+  color: var(--accent-crimson-ink);
+}
+
+.xv-milepost-crimson-soft {
+  background-color: var(--accent-crimson-soft);
+  border-color: var(--accent-crimson);
+  color: var(--accent-crimson-strong);
+}
+
+.xv-milepost-neutral {
+  background-color: var(--bg-inset);
+  border-color: var(--border-control);
+  color: var(--text-secondary);
+}
+
+/* Regalia Dashboard Scrim */
+.xv-scrim {
+  background-color: var(--scrim);
+}
+
+.xv-scroll-lock {
+  overflow: hidden;
+}
+
+/* Stitched leather dashboard divider */
+.xv-stitch-divider {
+  border-top: 1px dashed var(--stitch-line);
 }
 
 /* Beveled Lucian Royal CTA */
 .xv-regal-cta {
   background-color: var(--accent-gold);
   color: var(--accent-gold-ink);
-  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  border: 1px solid var(--border-regal);
+  border: 2px solid var(--border-regal);
   border-radius: 3px;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
   clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
   transition: filter 140ms ease, transform 140ms ease;
 }
@@ -181,45 +331,73 @@ select option {
   color: var(--text-primary);
   border: 1px solid var(--border-control);
   border-radius: 3px;
+  box-shadow: inset 0 1px 0 0 var(--bevel-top);
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .xv-btn-ghost:hover {
-  border-color: var(--accent-gold);
+  border-color: var(--trim-gold);
 }
 
 .xv-btn-active {
   background-color: var(--accent-astral);
   color: var(--accent-astral-ink);
   border: 1px solid var(--accent-astral);
+  border-left: 3px solid var(--trim-gold);
   border-radius: 3px;
+}
+
+/* Hub Back-Link Highway Route Plate ("← All Guides") */
+.xv-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem; /* 44px = min-h-11 */
+  padding: 0.25rem 0.65rem;
+  background-color: var(--bg-elevated);
+  color: var(--accent-gold-strong);
+  border: 2px solid var(--border-regal);
+  border-radius: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: inset 0 1px 0 0 var(--bevel-top);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.xv-hub-link:hover {
+  background-color: var(--accent-gold-soft);
+  border-color: var(--trim-gold);
+  color: var(--text-primary);
 }
 
 /* Semantic Callouts */
 .callout-crimson {
   background-color: var(--accent-crimson-soft);
   border: 1px solid var(--accent-crimson);
-  border-left-width: 4px;
+  border-left: 4px solid var(--trim-crimson);
   border-radius: 3px;
 }
 
 .callout-gold {
   background-color: var(--accent-gold-soft);
   border: 1px solid var(--border-regal);
-  border-left-width: 4px;
+  border-left: 4px solid var(--trim-gold);
   border-radius: 3px;
 }
 
 .callout-astral {
   background-color: var(--accent-astral-soft);
   border: 1px solid var(--accent-astral);
-  border-left-width: 4px;
+  border-left: 4px solid var(--accent-astral);
   border-radius: 3px;
 }
 
-/* Focus visibility */
+/* High-contrast >= 3:1 Focus Visibility Ring */
 :focus-visible {
-  outline: 2px solid var(--accent-gold);
+  outline: 2px solid var(--trim-gold);
   outline-offset: 2px;
 }
 

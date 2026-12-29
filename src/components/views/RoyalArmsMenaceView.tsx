@@ -21,6 +21,7 @@ import {
 } from '../../data/royalArmsAndMenace';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
+import { RegaliaOdometerGauge } from '../svg/RegaliaOdometerGauge';
 import { RoyalArmsMenaceMapSvg } from '../svg/RoyalArmsMenaceMapSvg';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XvCheckbox } from '../ui/XvCheckbox';
@@ -96,10 +97,10 @@ export function RoyalArmsMenaceView({
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-2.5 py-1 font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
+            <span className="xv-milepost xv-milepost-gold-soft font-mono">
               Arms {royalArmsDone}/13
             </span>
-            <span className="rounded-[2px] border border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] px-2.5 py-1 font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-astral-strong)]">
+            <span className="xv-milepost xv-milepost-astral font-mono">
               Menace {menaceDone}/8
             </span>
             <button
@@ -117,6 +118,15 @@ export function RoyalArmsMenaceView({
               )}
             </button>
           </div>
+        </div>
+
+        <div className="mt-3">
+          <RegaliaOdometerGauge
+            variant="tachometer"
+            percent={Math.round(((royalArmsDone + menaceDone) / (ROYAL_ARMS.length + MENACE_DUNGEONS.length)) * 100)}
+            label={`Royal Arms and Menace completion ${royalArmsDone + menaceDone} of ${ROYAL_ARMS.length + MENACE_DUNGEONS.length}`}
+            readout={`${royalArmsDone + menaceDone}/${ROYAL_ARMS.length + MENACE_DUNGEONS.length}`}
+          />
         </div>
 
         {showSchematic && (
@@ -200,23 +210,21 @@ export function RoyalArmsMenaceView({
               <div>
                 <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold)] px-1.5 py-0.5 font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-ink)]">
+                    <span className="xv-milepost xv-milepost-gold font-mono">
                       Arm #{arm.number}
                     </span>
                     <span
-                      className={`rounded-[2px] border px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider ${
-                        arm.mandatory
-                          ? 'border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] text-[var(--accent-astral-strong)]'
-                          : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-secondary)]'
+                      className={`xv-milepost ${
+                        arm.mandatory ? 'xv-milepost-astral' : 'xv-milepost-neutral'
                       }`}
                     >
                       {arm.mandatory ? 'Story Mandatory' : 'Optional Tomb'}
                     </span>
-                    <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--text-secondary)]">
+                    <span className="xv-milepost xv-milepost-neutral">
                       {arm.weaponType}
                     </span>
                   </div>
-                  <span className="font-hud text-xs font-bold tabular-nums text-[var(--accent-gold-strong)]">
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
                     {arm.attack} ATK · {arm.crit} Crit
                   </span>
                 </div>
@@ -293,23 +301,23 @@ export function RoyalArmsMenaceView({
               id={menace.id}
               className={`xv-folio p-4 sm:p-5 ${
                 menace.missableWarning || menace.order === 8
-                  ? 'border-l-4 border-l-[var(--accent-crimson)]'
-                  : ''
+                  ? 'xv-folio-crimson'
+                  : 'xv-folio-astral'
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold)] px-1.5 py-0.5 font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-ink)]">
+                    <span className="xv-milepost xv-milepost-gold font-mono">
                       Menace #{menace.order}
                     </span>
-                    <span className="rounded-[2px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-2 py-0.5 font-hud text-xs font-bold uppercase tabular-nums text-[var(--text-primary)]">
-                      Rec. Lv. {menace.recommendedLevel}
+                    <span className="xv-milepost xv-milepost-neutral font-mono">
+                      Lv. {menace.recommendedLevel}
                     </span>
-                    <span className="rounded-[2px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-2 py-0.5 font-hud text-xs font-bold uppercase tabular-nums text-[var(--accent-astral-strong)]">
-                      {menace.floors} Floors · {menace.camps} {menace.camps === 1 ? 'Camp' : 'Camps'}
+                    <span className="xv-milepost xv-milepost-astral font-mono">
+                      {menace.floors}F · {menace.camps} {menace.camps === 1 ? 'Camp' : 'Camps'}
                     </span>
-                    <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-hud text-xs font-bold uppercase text-[var(--text-secondary)]">
+                    <span className="xv-milepost xv-milepost-neutral">
                       {menace.region}
                     </span>
                   </div>
@@ -405,7 +413,7 @@ export function RoyalArmsMenaceView({
           </article>
 
           {/* Pitioss Ruins */}
-          <article className="xv-folio space-y-3 p-4 sm:p-5">
+          <article className="xv-folio xv-folio-crimson space-y-3 p-4 sm:p-5">
             <h4 className="flex items-center gap-2 font-display text-base font-bold text-[var(--text-primary)]">
               <ShieldAlert
                 className="h-4 w-4 text-[var(--accent-crimson-strong)]"

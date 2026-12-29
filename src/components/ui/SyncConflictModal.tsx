@@ -62,12 +62,12 @@ export function SyncConflictModal() {
         )}
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-[3px] border border-[var(--border-control)] bg-[var(--bg-elevated)] p-3.5">
-            <div className="flex items-center gap-2 font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+          <div className="xv-folio-elevated p-3.5">
+            <div className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
               <Laptop className="h-4 w-4" aria-hidden="true" />
               <span>This Device</span>
             </div>
-            <p className="mt-1 font-hud text-lg font-bold tabular-nums text-[var(--text-primary)]">
+            <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[var(--text-primary)]">
               {localTotal} completed items
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
@@ -90,12 +90,12 @@ export function SyncConflictModal() {
             )}
           </div>
 
-          <div className="rounded-[3px] border border-[var(--border-control)] bg-[var(--bg-elevated)] p-3.5">
-            <div className="flex items-center gap-2 font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-astral-strong)]">
+          <div className="xv-folio-elevated xv-folio-astral p-3.5">
+            <div className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[var(--accent-astral-strong)]">
               <Cloud className="h-4 w-4" aria-hidden="true" />
               <span>Cloud Save</span>
             </div>
-            <p className="mt-1 font-hud text-lg font-bold tabular-nums text-[var(--text-primary)]">
+            <p className="mt-1 font-mono text-base font-semibold tabular-nums text-[var(--text-primary)]">
               {cloudTotal} completed items
             </p>
             <p className="text-xs text-[var(--text-secondary)]">

@@ -27,6 +27,7 @@ import { cleanSpoilerText } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { GuidePlatform } from '../../types/guide';
 import { EosHighwayBanner } from '../svg/EosHighwayBanner';
+import { RegaliaOdometerGauge } from '../svg/RegaliaOdometerGauge';
 import { handleTabListKeyDown, type CrossViewJump } from './tabListNav';
 
 interface RoadbookHubViewProps {
@@ -82,25 +83,22 @@ function getUmbraStatusLabel(
     case 'locked':
       return {
         label: 'Early Lucis · Umbra Locked',
-        toneClass: 'border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-secondary)]',
+        toneClass: 'xv-milepost-neutral',
       };
     case 'open-lucis':
       return {
         label: 'Open Eos · Umbra Safe',
-        toneClass:
-          'border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] text-[var(--accent-astral-strong)]',
+        toneClass: 'xv-milepost-astral',
       };
     case 'one-way-corridor':
       return {
         label: 'ONE-WAY CORRIDOR · NO UMBRA RETURN',
-        toneClass:
-          'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson-strong)]',
+        toneClass: 'xv-milepost-crimson-soft',
       };
     case 'full-postgame':
       return {
         label: 'Postgame Open Eos · Full Umbra Access',
-        toneClass:
-          'border-[var(--border-regal)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]',
+        toneClass: 'xv-milepost-gold-soft',
       };
   }
 }
@@ -208,20 +206,17 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
       <section className="xv-folio xv-crest-rule overflow-hidden">
         <div className="border-b border-[var(--border-subtle)]">
           <EosHighwayBanner chapter={activeChapterMeta.chapter} className="h-24 w-full sm:h-28" />
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 sm:px-6">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold)] px-2 py-0.5 font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-ink)]">
-                Active Milepost · {activeChapterMeta.chapterCode}
+              <span className="xv-milepost xv-milepost-gold">
+                Route Milepost · {activeChapterMeta.chapterCode}
               </span>
-              <span
-                className={`rounded-[2px] border px-2 py-0.5 font-hud text-xs font-bold uppercase tracking-wider ${umbraBadge.toneClass}`}
-              >
+              <span className={`xv-milepost ${umbraBadge.toneClass}`}>
                 {umbraBadge.label}
               </span>
             </div>
-            <span className="font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
-              Overall Completion: {summary.overallPercent}% ({summary.overallDone}/
-              {summary.overallTotal})
+            <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
+              ODO {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
             </span>
           </div>
         </div>
@@ -229,11 +224,14 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
         <div className="space-y-4 p-4 sm:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0 flex-1 space-y-2">
-              <h2 className="font-display text-xl font-bold tracking-wide text-[var(--text-primary)] sm:text-2xl">
+              <h2 className="font-display text-xl font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-2xl">
                 {activeChapterTitle}
               </h2>
-              <p className="text-xs font-medium uppercase tracking-wider text-[var(--accent-astral-strong)]">
-                {activeChapterMeta.regions} · {activeChapterDone}/{activeChapterMeta.stepCount}{' '}
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-astral-strong)]">
+                {activeChapterMeta.regions} ·{' '}
+                <span className="font-mono">
+                  {activeChapterDone}/{activeChapterMeta.stepCount}
+                </span>{' '}
                 chapter steps complete
               </p>
               <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -272,6 +270,14 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
             </div>
           </div>
 
+          {/* Full Regalia Dashboard Odometer / Tachometer Cluster */}
+          <RegaliaOdometerGauge
+            variant="tachometer"
+            percent={summary.overallPercent}
+            label={`Overall Final Fantasy XV journal completion ${summary.overallPercent}%`}
+            readout={`${summary.overallPercent}%`}
+          />
+
           {activeChapterMeta.cutoffWarning && (
             <div className="callout-crimson flex items-start gap-2.5 p-3.5 text-sm">
               <ShieldAlert
@@ -285,7 +291,7 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
           )}
 
           {/* Quick Reference Telemetry */}
-          <div className="grid grid-cols-2 gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-secondary)] sm:grid-cols-4">
+          <div className="xv-stitch-divider grid grid-cols-2 gap-2 pt-3 text-xs text-[var(--text-secondary)] sm:grid-cols-4">
             <div>
               <span className="block font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Bestiary Coverage
@@ -316,7 +322,7 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
               <span className="block font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Cutoffs Reviewed
               </span>
-              <span className="font-hud text-sm font-bold tabular-nums text-[var(--accent-gold-strong)]">
+              <span className="font-mono text-sm font-semibold tabular-nums text-[var(--accent-gold-strong)]">
                 {reviewedSet.size} / {CRITICAL_CUTOFF_WATCHLIST.length} Guarded
               </span>
             </div>
@@ -325,7 +331,7 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
       </section>
 
       {/* EDITION / PLATFORM SELECTOR */}
-      <section className="xv-folio p-4 sm:p-5">
+      <section className="xv-folio xv-folio-astral p-4 sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="flex items-center gap-2 font-display text-base font-bold uppercase tracking-wide text-[var(--text-primary)]">
@@ -394,43 +400,45 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
           >
             Royal Completion Ledger
           </h2>
-          <span className="font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--text-muted)]">
-            {summary.overallDone} of {summary.overallTotal} Tracked Milestones
+          <span className="font-mono text-xs font-semibold tabular-nums text-[var(--text-muted)]">
+            {summary.overallDone} / {summary.overallTotal} Tracked Milestones
           </span>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {completionCells.map((cell) => (
+          {completionCells.map((cell, idx) => (
             <button
               key={cell.label}
               type="button"
               onClick={() => onNavigate(cell.jump)}
-              className="xv-touch-target group flex flex-col justify-between rounded-[3px] border border-[var(--border-control)] bg-[var(--bg-surface)] p-4 text-left transition-colors hover:border-[var(--accent-gold)]"
+              className={`xv-trim-tile xv-touch-target group flex flex-col justify-between p-4 text-left ${
+                idx % 2 === 1 ? 'xv-folio-astral' : ''
+              }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="block font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                  <span className="block font-display text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                     {cell.label}
                   </span>
-                  <span className="mt-0.5 block font-hud text-lg font-bold tabular-nums text-[var(--text-primary)]">
+                  <span className="mt-0.5 block font-mono text-base font-semibold tabular-nums text-[var(--text-primary)]">
                     {cell.value}
                   </span>
                 </div>
-                <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-hud text-xs font-bold tabular-nums text-[var(--text-primary)]">
+                <span className="xv-milepost xv-milepost-neutral font-mono">
                   {cell.percent}%
                 </span>
               </div>
 
               <div className="mt-3 space-y-1.5">
-                <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-inset)]">
-                  <div
-                    className="h-full bg-[var(--accent-gold)] transition-all"
-                    style={{ width: `${cell.percent}%` }}
-                  />
-                </div>
+                <RegaliaOdometerGauge
+                  variant="standard"
+                  tone={idx % 2 === 1 ? 'astral' : 'gold'}
+                  percent={cell.percent}
+                  label={`${cell.label} progress ${cell.percent}%`}
+                />
                 <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                   <span>{cell.detail}</span>
-                  <span className="font-semibold text-[var(--accent-astral-strong)] group-hover:underline">
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-[var(--accent-astral-strong)] group-hover:underline">
                     Open →
                   </span>
                 </div>
@@ -455,7 +463,7 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
               Crimson badges mark hard missable cutoffs or one-way chapters with no Umbra return.
             </p>
           </div>
-          <span className="font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--text-muted)]">
+          <span className="font-mono text-xs font-semibold tabular-nums text-[var(--text-muted)]">
             {summary.chaptersDone} / {summary.chaptersTotal} Steps Done
           </span>
         </div>
@@ -468,6 +476,14 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
             const isComplete = done === ch.stepCount;
             const isActive = ch.chapter === activeChapterMeta.chapter;
             const title = spoilerSafe ? cleanSpoilerText(ch.safeTitle, true) : ch.realTitle;
+            const trimClass =
+              ch.hasCutoff || ch.umbraStatus === 'one-way-corridor'
+                ? 'border-l-[var(--trim-crimson)]'
+                : isComplete
+                  ? 'border-l-[var(--accent-emerald-strong)]'
+                  : isActive
+                    ? 'border-l-[var(--trim-gold)]'
+                    : 'border-l-[var(--accent-astral)]';
 
             return (
               <button
@@ -477,28 +493,28 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
                   setActiveChapter(ch.chapter);
                   onNavigate({ view: 'chapters', chapter: ch.chapter });
                 }}
-                className={`xv-touch-target flex flex-col justify-between rounded-[3px] border p-3 text-left transition-colors ${
+                className={`xv-touch-target flex flex-col justify-between rounded-[3px] border border-l-4 p-3 text-left transition-colors ${trimClass} ${
                   isActive
-                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-soft)]'
-                    : 'border-[var(--border-control)] bg-[var(--bg-elevated)] hover:border-[var(--accent-gold)]'
+                    ? 'border-[var(--trim-gold)] bg-[var(--accent-gold-soft)]'
+                    : 'border-[var(--border-control)] bg-[var(--bg-elevated)] hover:border-[var(--trim-gold)]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                    <span className="font-display text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
                       {ch.chapterCode}
                     </span>
                     <div className="flex items-center gap-1">
                       {ch.hasCutoff && (
                         <span
                           title="Contains a critical missable cutoff"
-                          className="rounded-[2px] bg-[var(--accent-crimson)] px-1.5 py-0.5 font-hud text-[10px] font-bold uppercase tracking-wider text-[var(--accent-crimson-ink)]"
+                          className="rounded-[2px] border border-[var(--accent-crimson)] bg-[var(--accent-crimson)] px-1.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-[var(--accent-crimson-ink)]"
                         >
                           Cutoff
                         </span>
                       )}
                       {ch.umbraStatus === 'one-way-corridor' && (
-                        <span className="rounded-[2px] border border-[var(--accent-crimson)] bg-[var(--bg-inset)] px-1 py-0.5 font-hud text-[10px] font-bold uppercase text-[var(--accent-crimson-strong)]">
+                        <span className="rounded-[2px] border border-[var(--accent-crimson)] bg-[var(--bg-inset)] px-1 py-0.5 font-display text-[10px] font-bold uppercase text-[var(--accent-crimson-strong)]">
                           1-Way
                         </span>
                       )}
@@ -509,9 +525,9 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
                   </p>
                 </div>
 
-                <div className="mt-2.5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-1.5 text-[11px] font-medium">
+                <div className="xv-stitch-divider mt-2.5 flex items-center justify-between pt-1.5 text-[11px] font-medium">
                   <span
-                    className={`font-hud font-bold tabular-nums ${
+                    className={`font-mono font-semibold tabular-nums ${
                       isComplete
                         ? 'text-[var(--accent-emerald-strong)]'
                         : 'text-[var(--text-muted)]'
@@ -520,8 +536,8 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
                     {done}/{ch.stepCount} steps
                   </span>
                   {isActive && (
-                    <span className="font-hud uppercase tracking-wider text-[var(--accent-gold-strong)]">
-                      Current
+                    <span className="font-display font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                      Active
                     </span>
                   )}
                 </div>
@@ -532,7 +548,10 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
       </section>
 
       {/* CRITICAL CUTOFFS & CHAPTER SELECT WATCHLIST */}
-      <section aria-labelledby="hub-cutoffs-heading" className="xv-folio p-4 sm:p-5">
+      <section
+        aria-labelledby="hub-cutoffs-heading"
+        className="xv-folio xv-folio-crimson p-4 sm:p-5"
+      >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2
@@ -549,7 +568,7 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
               Review and mark each irreversible gate as you clear it so nothing slips through.
             </p>
           </div>
-          <span className="font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
+          <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
             {reviewedSet.size}/{CRITICAL_CUTOFF_WATCHLIST.length} Reviewed
           </span>
         </div>
@@ -560,15 +579,15 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
             return (
               <div
                 key={item.id}
-                className={`flex flex-col justify-between gap-2.5 rounded-[3px] border p-3.5 ${
+                className={`flex flex-col justify-between gap-2.5 rounded-[3px] border border-l-4 p-3.5 ${
                   reviewed
-                    ? 'border-[var(--border-subtle)] bg-[var(--bg-inset)]'
-                    : 'border-[var(--accent-crimson)] bg-[var(--bg-elevated)]'
+                    ? 'border-[var(--border-subtle)] border-l-[var(--accent-emerald-strong)] bg-[var(--bg-inset)]'
+                    : 'border-[var(--accent-crimson)] border-l-[var(--trim-crimson)] bg-[var(--bg-elevated)]'
                 }`}
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--bg-surface)] px-2 py-0.5 font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                    <span className="xv-milepost xv-milepost-gold-soft">
                       Chapter {item.chapter}
                     </span>
                     <span className="text-[11px] font-semibold text-[var(--accent-crimson-strong)]">

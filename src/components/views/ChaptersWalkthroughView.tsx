@@ -47,6 +47,7 @@ import type {
 } from '../../types/guide';
 import { ChapterPonrFlowSvg } from '../svg/ChapterPonrFlowSvg';
 import { EosHighwayBanner } from '../svg/EosHighwayBanner';
+import { RegaliaOdometerGauge } from '../svg/RegaliaOdometerGauge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { XvCheckbox } from '../ui/XvCheckbox';
 import { handleTabListKeyDown } from './tabListNav';
@@ -235,41 +236,17 @@ function getIntelButtonMeta(
 function getStepKindBadge(kind: ChapterStepKind): { label: string; classes: string } {
   switch (kind) {
     case 'cutoff':
-      return {
-        label: 'Hard Cutoff',
-        classes:
-          'border-[var(--accent-crimson)] bg-[var(--accent-crimson)] text-[var(--accent-crimson-ink)]',
-      };
+      return { label: 'Hard Cutoff', classes: 'xv-milepost-crimson' };
     case 'missable':
-      return {
-        label: 'Missable',
-        classes:
-          'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson-strong)]',
-      };
+      return { label: 'Missable', classes: 'xv-milepost-crimson-soft' };
     case 'boss':
-      return {
-        label: 'Boss Battle',
-        classes:
-          'border-[var(--border-regal)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]',
-      };
+      return { label: 'Boss Battle', classes: 'xv-milepost-gold-soft' };
     case 'side':
-      return {
-        label: 'Side Priority',
-        classes:
-          'border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] text-[var(--accent-astral-strong)]',
-      };
+      return { label: 'Side Priority', classes: 'xv-milepost-astral' };
     case 'postgame':
-      return {
-        label: 'Postgame',
-        classes:
-          'border-[var(--border-regal)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]',
-      };
+      return { label: 'Postgame', classes: 'xv-milepost-gold-soft' };
     default:
-      return {
-        label: 'Story Route',
-        classes:
-          'border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-secondary)]',
-      };
+      return { label: 'Story Route', classes: 'xv-milepost-neutral' };
   }
 }
 
@@ -280,26 +257,22 @@ function getUmbraStatusBanner(
     case 'locked':
       return {
         label: 'Early Lucis · Umbra Locked Until Ch. 9',
-        classes:
-          'border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-secondary)]',
+        classes: 'xv-milepost-neutral',
       };
     case 'open-lucis':
       return {
         label: 'Open Eos · Safe Umbra Return Available',
-        classes:
-          'border-[var(--accent-astral)] bg-[var(--accent-astral-soft)] text-[var(--accent-astral-strong)]',
+        classes: 'xv-milepost-astral',
       };
     case 'one-way-corridor':
       return {
         label: 'ONE-WAY CORRIDOR · NO UMBRA RETURN!',
-        classes:
-          'border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] text-[var(--accent-crimson-strong)]',
+        classes: 'xv-milepost-crimson-soft',
       };
     case 'full-postgame':
       return {
         label: 'Postgame Open Eos · Full Umbra Access',
-        classes:
-          'border-[var(--border-regal)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]',
+        classes: 'xv-milepost-gold-soft',
       };
   }
 }
@@ -353,11 +326,11 @@ function InlineEnemyDossierBody({
         </div>
 
         <div className="flex items-start gap-2">
-          <div className="text-right font-hud tabular-nums">
-            <span className="block text-xs font-bold text-[var(--accent-gold-strong)] sm:text-sm">
+          <div className="text-right font-mono tabular-nums">
+            <span className="block text-xs font-semibold text-[var(--accent-gold-strong)] sm:text-sm">
               Lv. {enemy.level}
             </span>
-            <span className="block text-xs font-semibold text-[var(--text-secondary)]">
+            <span className="block text-xs font-medium text-[var(--text-secondary)]">
               {enemy.hp} HP
             </span>
           </div>
@@ -480,7 +453,7 @@ function NestedBossToggle({
       <button
         type="button"
         aria-expanded={isOpen}
-        aria-controls={subPanelId}
+        aria-controls={isOpen ? subPanelId : undefined}
         onClick={() => onToggleDossier(toggleKey)}
         className={`xv-touch-target inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
           isOpen
@@ -547,7 +520,7 @@ function InlineDossierCard({
         aria-label={`Enemy dossier for ${
           spoilerSafe ? cleanSpoilerText(enemy.spoilerSafeName ?? enemy.name, true) : enemy.name
         }`}
-        className="xv-folio-elevated border-l-4 border-l-[var(--accent-crimson)] p-3.5"
+        className="xv-folio-elevated xv-folio-crimson p-3.5"
       >
         <InlineEnemyDossierBody enemy={enemy} spoilerSafe={spoilerSafe} onClose={onClose} />
       </div>
@@ -580,7 +553,7 @@ function InlineDossierCard({
             </h4>
           </div>
           <div className="flex items-start gap-2">
-            <span className="font-hud text-xs font-bold tabular-nums text-[var(--accent-gold-strong)] sm:text-sm">
+            <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)] sm:text-sm">
               {arm.attack} ATK · {arm.crit} Crit
             </span>
             <button
@@ -734,7 +707,7 @@ function InlineDossierCard({
         id={panelId}
         role="region"
         aria-label={`Side quest briefing for ${chainName}`}
-        className="xv-folio-elevated space-y-2 border-l-4 border-l-[var(--accent-astral)] p-3.5"
+        className="xv-folio-elevated xv-folio-astral space-y-2 p-3.5"
       >
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
           <div className="min-w-0 flex-1">
@@ -812,7 +785,7 @@ function InlineDossierCard({
         id={panelId}
         role="region"
         aria-label={`Hunt briefing for ${huntName}`}
-        className="xv-folio-elevated space-y-2 border-l-4 border-l-[var(--accent-astral)] p-3.5"
+        className="xv-folio-elevated xv-folio-astral space-y-2 p-3.5"
       >
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
           <div className="min-w-0 flex-1">
@@ -881,10 +854,8 @@ function InlineDossierCard({
         id={panelId}
         role="region"
         aria-label={`Datalog pickup dossier for ${logTitle}`}
-        className={`xv-folio-elevated space-y-2 border-l-4 p-3.5 ${
-          log.missable
-            ? 'border-l-[var(--accent-crimson)]'
-            : 'border-l-[var(--accent-astral)]'
+        className={`xv-folio-elevated space-y-2 p-3.5 ${
+          log.missable ? 'xv-folio-crimson' : 'xv-folio-astral'
         }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
@@ -934,8 +905,8 @@ function InlineDossierCard({
         id={panelId}
         role="region"
         aria-label={`Recipe dossier for ${recipeName}`}
-        className={`xv-folio-elevated space-y-2 border-l-4 p-3.5 ${
-          recipe.missable ? 'border-l-[var(--accent-crimson)]' : 'border-l-[var(--accent-gold)]'
+        className={`xv-folio-elevated space-y-2 p-3.5 ${
+          recipe.missable ? 'xv-folio-crimson' : ''
         }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
@@ -994,7 +965,7 @@ function InlineDossierCard({
         id={panelId}
         role="region"
         aria-label={`Fishing dossier for ${fishName}`}
-        className="xv-folio-elevated space-y-2 border-l-4 border-l-[var(--accent-astral)] p-3.5"
+        className="xv-folio-elevated xv-folio-astral space-y-2 p-3.5"
       >
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
           <div className="min-w-0 flex-1">
@@ -1121,8 +1092,8 @@ function InlineDossierCard({
         id={panelId}
         role="region"
         aria-label={`Achievement briefing for ${achName}`}
-        className={`xv-folio-elevated space-y-2 border-l-4 p-3.5 ${
-          ach.missable ? 'border-l-[var(--accent-crimson)]' : 'border-l-[var(--accent-gold)]'
+        className={`xv-folio-elevated space-y-2 p-3.5 ${
+          ach.missable ? 'xv-folio-crimson' : ''
         }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
@@ -1298,12 +1269,12 @@ export function ChaptersWalkthroughView({
                 aria-label={`Chapter ${c.chapter}${hasCutoff ? ' (Missable Cutoff)' : ''}`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveChapter(c.chapter)}
-                className={`xv-touch-target relative inline-flex items-center gap-1 rounded-[3px] border px-2.5 py-1.5 font-hud text-xs font-bold uppercase tracking-wider tabular-nums transition-colors ${
+                className={`xv-touch-target relative inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-1.5 font-mono text-xs font-semibold uppercase tabular-nums transition-colors ${
                   selected
-                    ? 'border-[var(--accent-gold)] bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]'
+                    ? 'border-2 border-[var(--border-regal)] bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]'
                     : chDone
                       ? 'border-[var(--accent-emerald-strong)] bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald-strong)]'
-                      : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]'
+                      : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--trim-gold)]'
                 }`}
               >
                 <span>C{c.chapter}</span>
@@ -1342,22 +1313,20 @@ export function ChaptersWalkthroughView({
           <div className="space-y-3 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold)] px-2 py-0.5 font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-ink)]">
+                <span className="xv-milepost xv-milepost-gold">
                   {chapter.chapterCode}
                 </span>
-                <span
-                  className={`rounded-[2px] border px-2 py-0.5 font-hud text-xs font-bold uppercase tracking-wider ${umbraBanner.classes}`}
-                >
+                <span className={`xv-milepost ${umbraBanner.classes}`}>
                   {umbraBanner.label}
                 </span>
               </div>
-              <span className="font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
+              <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
                 {completedInChapter} / {chapter.steps.length} Steps ({chapterPercent}%)
               </span>
             </div>
 
             <div>
-              <h3 className="font-display text-lg font-bold tracking-wide text-[var(--text-primary)] sm:text-xl">
+              <h3 className="font-display text-lg font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-xl">
                 {chapterTitle}
               </h3>
               <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-astral-strong)]">
@@ -1368,12 +1337,13 @@ export function ChaptersWalkthroughView({
               </p>
             </div>
 
-            <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-inset)]">
-              <div
-                className="h-full bg-[var(--accent-gold)] transition-all"
-                style={{ width: `${chapterPercent}%` }}
-              />
-            </div>
+            <RegaliaOdometerGauge
+              variant="tachometer"
+              tone={chapter.umbraStatus === 'one-way-corridor' ? 'crimson' : 'gold'}
+              percent={chapterPercent}
+              label={`${chapter.chapterCode} completion ${chapterPercent}%`}
+              readout={`${completedInChapter}/${chapter.steps.length} · ${chapterPercent}%`}
+            />
 
             {chapter.cutoffWarning && (
               <div className="callout-crimson flex items-start gap-2.5 p-3.5 text-sm">
@@ -1420,19 +1390,19 @@ export function ChaptersWalkthroughView({
                   id={step.id}
                   className={`xv-folio p-4 sm:p-5 ${
                     step.kind === 'cutoff' || step.missable
-                      ? 'border-l-4 border-l-[var(--accent-crimson)]'
-                      : ''
+                      ? 'xv-folio-crimson'
+                      : step.kind === 'side'
+                        ? 'xv-folio-astral'
+                        : ''
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                        <span
-                          className={`rounded-[2px] border px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider ${badge.classes}`}
-                        >
+                        <span className={`xv-milepost ${badge.classes}`}>
                           {badge.label}
                         </span>
-                        <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+                        <span className="xv-milepost xv-milepost-neutral">
                           {step.region}
                         </span>
                       </div>
@@ -1522,7 +1492,7 @@ export function ChaptersWalkthroughView({
                                 <button
                                   type="button"
                                   aria-expanded={isOpen}
-                                  aria-controls={panelId}
+                                  aria-controls={isOpen ? panelId : undefined}
                                   aria-label={`${isOpen ? 'Hide' : 'Show'} inline briefing for ${cidLabel}`}
                                   title={`${isOpen ? 'Hide' : 'Show'} inline briefing`}
                                   onClick={() => toggleDossier(dossierKey)}
@@ -1580,7 +1550,7 @@ export function ChaptersWalkthroughView({
                               key={iid}
                               type="button"
                               aria-expanded={isOpen}
-                              aria-controls={panelId}
+                              aria-controls={isOpen ? panelId : undefined}
                               onClick={() => toggleDossier(dossierKey)}
                               className={`xv-touch-target inline-flex max-w-full items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-left text-xs font-semibold transition-colors ${
                                 isOpen

@@ -441,7 +441,6 @@ export function GuideProgressProvider({ children }: { children: ReactNode }) {
     const nextTheme = state.preferences.theme === 'light' ? 'light' : 'dark';
     if (nextTheme === 'dark') root.classList.add('dark');
     else root.classList.remove('dark');
-    root.style.colorScheme = nextTheme;
     try {
       window.localStorage.setItem(THEME_MIRROR_KEY, nextTheme);
     } catch {

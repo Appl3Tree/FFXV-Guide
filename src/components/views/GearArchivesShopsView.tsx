@@ -195,7 +195,7 @@ export function GearArchivesShopsView({
               medals.
             </p>
           </div>
-          <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-2.5 py-1 font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
+          <span className="xv-milepost xv-milepost-gold-soft font-mono">
             Missable Logs {missableLogsDone}/{DATALOG_CATEGORY_TOTALS.missableTotal}
           </span>
         </div>
@@ -285,10 +285,10 @@ export function GearArchivesShopsView({
                 >
                   <div>
                     <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                      <span className="xv-milepost xv-milepost-gold-soft">
                         {wpn.category}
                       </span>
-                      <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--text-secondary)]">
+                      <span className="xv-milepost xv-milepost-neutral">
                         {wpn.weaponClass}
                       </span>
                     </div>
@@ -354,10 +354,10 @@ export function GearArchivesShopsView({
               visibleArms.map((arm) => (
                 <article key={arm.id} id={arm.id} className="xv-folio p-4">
                   <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold)] px-1.5 py-0.5 font-hud text-xs font-bold uppercase tabular-nums text-[var(--accent-gold-ink)]">
+                    <span className="xv-milepost xv-milepost-gold font-mono">
                       Arm #{arm.number} · {arm.weaponType}
                     </span>
-                    <span className="font-hud text-xs font-bold tabular-nums text-[var(--accent-gold-strong)]">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
                       {arm.attack} ATK · {arm.crit} Crit
                     </span>
                   </div>
@@ -482,7 +482,7 @@ export function GearArchivesShopsView({
                     <span className="block font-hud text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                       {cat.category}
                     </span>
-                    <span className="block font-hud text-base font-bold tabular-nums text-[var(--accent-gold-strong)]">
+                    <span className="block font-mono text-base font-semibold tabular-nums text-[var(--accent-gold-strong)]">
                       {cat.total}
                     </span>
                     <span className="block text-[11px] text-[var(--text-muted)]">
@@ -529,18 +529,16 @@ export function GearArchivesShopsView({
                     key={log.id}
                     id={log.id}
                     className={`xv-folio p-4 ${
-                      log.missable ? 'border-l-4 border-l-[var(--accent-crimson)]' : ''
+                      log.missable ? 'xv-folio-crimson' : 'xv-folio-astral'
                     }`}
                   >
                     <div className="mb-1.5 flex flex-wrap items-center justify-between gap-1.5">
-                      <span className="rounded-[2px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-astral-strong)]">
+                      <span className="xv-milepost xv-milepost-astral">
                         {log.category}
                       </span>
                       <span
-                        className={`rounded-[2px] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider ${
-                          log.missable
-                            ? 'bg-[var(--accent-crimson)] text-[var(--accent-crimson-ink)]'
-                            : 'border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
+                        className={`xv-milepost ${
+                          log.missable ? 'xv-milepost-crimson' : 'xv-milepost-neutral'
                         }`}
                       >
                         {log.chapterWindow}
@@ -578,9 +576,13 @@ export function GearArchivesShopsView({
               </div>
             ) : (
               visibleShops.map((shop) => (
-                <article key={shop.id} id={shop.id} className="xv-folio space-y-2.5 p-4">
+                <article
+                  key={shop.id}
+                  id={shop.id}
+                  className="xv-folio xv-folio-astral space-y-2.5 p-4"
+                >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="rounded-[2px] border border-[var(--border-control)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-gold-strong)]">
+                    <span className="xv-milepost xv-milepost-gold-soft">
                       {shop.region}
                     </span>
                     <span className="text-xs text-[var(--text-muted)]">{shop.chapterAccess}</span>
@@ -624,7 +626,7 @@ export function GearArchivesShopsView({
                     >
                       {prize.worthIt}
                     </span>
-                    <span className="font-hud text-xs font-bold tabular-nums text-[var(--accent-gold-strong)]">
+                    <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
                       {prize.medals}
                     </span>
                   </div>

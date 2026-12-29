@@ -186,11 +186,7 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
             <Cloud className="h-4 w-4 text-[var(--accent-astral-strong)]" aria-hidden="true" />
             <span>Status: {getFriendlySyncLabel(syncStatus)}</span>
           </div>
-          {user && (
-            <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-2 py-0.5 font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-              Signed In
-            </span>
-          )}
+          {user && <span className="xv-milepost xv-milepost-gold-soft">Signed In</span>}
         </div>
 
         {displayError && (

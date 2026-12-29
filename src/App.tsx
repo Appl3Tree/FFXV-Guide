@@ -36,9 +36,10 @@ import {
 import { CHAPTER_META } from './data/chapterMeta';
 import { getProgressSummary } from './data/progressIds';
 import { useGuideProgress } from './hooks/useGuideProgress';
-import { prefersReducedMotion } from './lib/spoiler';
+import { lockBodyScroll, prefersReducedMotion } from './lib/spoiler';
 import type { ActiveView, SearchResultItem } from './types/guide';
 import { LucianCrownCrest } from './components/svg/LucianCrownCrest';
+import { RegaliaOdometerGauge } from './components/svg/RegaliaOdometerGauge';
 import { ViewBoundary } from './components/ui/ViewBoundary';
 import { RoadbookHubView } from './components/views/RoadbookHubView';
 import type { CrossViewJump, GearTabId } from './components/views/tabListNav';
@@ -135,10 +136,7 @@ class ModalErrorBoundary extends Component<ModalErrorBoundaryProps, ModalErrorBo
     if (this.state.hasError) {
       if (!this.props.hasConflict) return null;
       return (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ backgroundColor: 'var(--scrim)' }}
-        >
+        <div className="xv-scrim fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
             role="alertdialog"
             aria-modal="true"
@@ -280,7 +278,6 @@ export default function App() {
   // Sync theme to document root
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.documentElement.style.colorScheme = theme;
   }, [theme]);
 
   // Auto-close activeModal and mobile drawer whenever a sync conflict appears
@@ -382,8 +379,7 @@ export default function App() {
   useEffect(() => {
     if (!mobileDrawerOpen) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlockScroll = lockBodyScroll();
 
     const drawerEl = drawerRef.current;
     if (drawerEl) {
@@ -436,7 +432,7 @@ export default function App() {
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
     };
   }, [mobileDrawerOpen]);
 
@@ -506,11 +502,20 @@ export default function App() {
           Skip to main content
         </a>
 
-        {/* STICKY 58px REGALIA DASHBOARD HEADER */}
-        <header className="sticky top-0 z-30 h-[58px] border-b border-[var(--border-subtle)] bg-[var(--bg-header)]">
+        {/* STICKY 60px REGALIA DASHBOARD HEADER */}
+        <header className="xv-crest-rule sticky top-0 z-30 h-[60px] border-b-2 border-[var(--border-subtle)] bg-[var(--bg-header)]">
           <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-5">
-            {/* Brand + Single Semantic <h1> (min-w-0 truncate so 390px NEVER overflows) */}
-            <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-initial">
+            {/* Hub Back-Link Highway Shield + Brand <h1> (min-w-0 truncate so 390px NEVER overflows) */}
+            <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-initial sm:gap-2.5">
+              <a
+                href="https://appl3tree.github.io/FF-Guides/"
+                title="Return to Final Fantasy Guides Hub"
+                className="xv-hub-link min-h-11 shrink-0 whitespace-nowrap"
+              >
+                <span aria-hidden="true">←</span>
+                <span>All Guides</span>
+              </a>
+
               <h1 className="m-0 min-w-0 leading-none">
                 <button
                   type="button"
@@ -523,15 +528,15 @@ export default function App() {
                     <span className="block truncate font-display text-sm font-bold uppercase tracking-wider text-[var(--text-primary)] sm:text-base">
                       FINAL FANTASY XV
                     </span>
-                    <span className="hidden truncate font-hud text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold-strong)] sm:block">
-                      Royal Road-Trip Journal
+                    <span className="hidden truncate font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold-strong)] sm:block">
+                      Regalia Road-Trip Journal
                     </span>
                   </span>
                 </button>
               </h1>
             </div>
 
-            {/* xl+ Chapter Milepost Strip (C1-C15) */}
+            {/* xl+ Eos Highway Chapter Milepost Strip (C1-C15) */}
             <nav
               aria-label="Chapter 1 to 15 Milepost Strip"
               className="hidden items-center gap-0.5 xl:flex"
@@ -549,14 +554,14 @@ export default function App() {
                     aria-label={`Chapter ${ch.chapter}${ch.hasCutoff ? ' (Missable Cutoff)' : ''}`}
                     title={`${ch.chapterCode}${ch.hasCutoff ? ' · Missable Cutoff' : ''}`}
                     onClick={() => handleNavigate({ view: 'chapters', chapter: ch.chapter })}
-                    className={`relative inline-flex h-8 min-w-[30px] items-center justify-center rounded-[2px] border px-1.5 font-hud text-xs font-bold tabular-nums transition-colors ${
+                    className={`relative inline-flex h-8 min-w-[28px] items-center justify-center rounded-[2px] border px-1 font-mono text-[11px] font-semibold tabular-nums transition-colors ${
                       isSelected
-                        ? 'border-[var(--accent-gold)] bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]'
+                        ? 'border-2 border-[var(--border-regal)] bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]'
                         : isCurrent
-                          ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]'
+                          ? 'border-2 border-[var(--trim-gold)] bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)]'
                           : isComplete
                             ? 'border-[var(--accent-emerald-strong)] bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald-strong)]'
-                            : 'border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]'
+                            : 'border-[var(--border-control)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--trim-gold)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     <span>C{ch.chapter}</span>
@@ -575,14 +580,14 @@ export default function App() {
               })}
             </nav>
 
-            {/* Right Controls + sm-to-lg Compact Chapter Pill */}
+            {/* Right Controls + sm-to-lg Compact Milepost Pill */}
             <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => handleNavigate({ view: 'chapters', chapter: activeChapter })}
-                className="xv-btn-ghost xv-touch-target hidden items-center gap-1 px-2.5 py-1.5 font-hud text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)] sm:inline-flex xl:hidden"
+                className="xv-milepost xv-milepost-gold-soft xv-touch-target hidden items-center gap-1 font-mono sm:inline-flex xl:hidden"
               >
-                <span>Ch {activeChapter}</span>
+                <span>CH {activeChapter}</span>
               </button>
 
               <button
@@ -593,7 +598,7 @@ export default function App() {
               >
                 <Search className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
                 <span className="hidden md:inline">Search</span>
-                <kbd className="hidden rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1 py-0.5 font-hud text-[10px] font-bold text-[var(--text-muted)] md:inline">
+                <kbd className="hidden rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted)] md:inline">
                   Ctrl K
                 </kbd>
               </button>
@@ -654,28 +659,40 @@ export default function App() {
               })}
             </nav>
 
-            {/* Compact Lucian Progress Telemetry Strip & Global Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-2 text-xs">
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="font-hud font-bold uppercase tracking-wider tabular-nums text-[var(--accent-gold-strong)]">
-                    Overall {summary.overallPercent}%
+            {/* Compact Regalia Odometer Telemetry Strip & Global Controls */}
+            <div className="xv-stitch-divider flex flex-wrap items-center justify-between gap-3 pt-2.5 text-xs">
+              <div className="flex flex-wrap items-center gap-3.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-display font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                    ODO
                   </span>
-                  <div className="h-2 w-24 overflow-hidden rounded-[2px] bg-[var(--bg-inset)]">
-                    <div
-                      className="h-full bg-[var(--accent-gold)] transition-all"
-                      style={{ width: `${summary.overallPercent}%` }}
-                    />
-                  </div>
+                  <RegaliaOdometerGauge
+                    variant="compact"
+                    percent={summary.overallPercent}
+                    label={`Overall journal completion ${summary.overallPercent}%`}
+                    className="h-4 w-36 shrink-0"
+                  />
+                  <span className="font-mono text-xs font-semibold tabular-nums text-[var(--accent-gold-strong)]">
+                    {summary.overallPercent}%
+                  </span>
                 </div>
-                <span className="font-hud font-bold uppercase tracking-wider tabular-nums text-[var(--text-secondary)]">
-                  Royal Arms: {summary.royalArmsDone}/13
+                <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
+                  <span className="font-display font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    Arms{' '}
+                  </span>
+                  {summary.royalArmsDone}/13
                 </span>
-                <span className="font-hud font-bold uppercase tracking-wider tabular-nums text-[var(--text-secondary)]">
-                  Menace: {summary.menaceDone}/8
+                <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
+                  <span className="font-display font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    Menace{' '}
+                  </span>
+                  {summary.menaceDone}/8
                 </span>
-                <span className="font-hud font-bold uppercase tracking-wider tabular-nums text-[var(--text-secondary)]">
-                  Hunts/Quests: {summary.huntsDone + summary.questsDone}/
+                <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
+                  <span className="font-display font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    Hunts/SQ{' '}
+                  </span>
+                  {summary.huntsDone + summary.questsDone}/
                   {summary.huntsTotal + summary.questsTotal}
                 </span>
               </div>
@@ -703,7 +720,9 @@ export default function App() {
                   type="button"
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                   aria-label={
-                    theme === 'dark' ? 'Switch to light vellum theme' : 'Switch to dark night theme'
+                    theme === 'dark'
+                      ? 'Switch to Hammerhead Road Atlas light theme'
+                      : 'Switch to Astral Nocturne dark theme'
                   }
                   className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold"
                 >
@@ -730,7 +749,7 @@ export default function App() {
 
         {/* STICKY "← RETURN TO CHAPTER X" BAR */}
         {returnOrigin && activeView !== 'chapters' && (
-          <div className="sticky top-[58px] z-20 border-b border-[var(--border-regal)] bg-[var(--bg-surface)]">
+          <div className="sticky top-[60px] z-20 border-b border-[var(--border-regal)] bg-[var(--bg-surface)]">
             <div className="bg-[var(--accent-gold-soft)]">
               <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-1.5 sm:px-5">
                 <button
@@ -916,8 +935,7 @@ export default function App() {
       {/* <lg SLIDE-OVER JOURNAL DRAWER */}
       {mobileDrawerOpen && !conflict && (
         <div
-          className="fixed inset-0 z-50 flex justify-end lg:hidden"
-          style={{ backgroundColor: 'var(--scrim)' }}
+          className="xv-scrim fixed inset-0 z-50 flex justify-end lg:hidden"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setMobileDrawerOpen(false);
           }}
@@ -940,9 +958,8 @@ export default function App() {
                 >
                   Lucian Road-Trip Journal
                 </h2>
-                <p id={drawerDescId} className="text-xs text-[var(--text-muted)]">
-                  Overall Completion: {summary.overallPercent}% ({summary.overallDone}/
-                  {summary.overallTotal})
+                <p id={drawerDescId} className="font-mono text-xs text-[var(--text-muted)]">
+                  ODO {summary.overallPercent}% ({summary.overallDone}/{summary.overallTotal})
                 </p>
               </div>
               <button
@@ -956,17 +973,17 @@ export default function App() {
             </div>
 
             <div className="flex-1 space-y-4 overflow-y-auto p-4">
-              {/* Telemetry Strip */}
-              <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
-                <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-inset)]">
-                  <div
-                    className="h-full bg-[var(--accent-gold)]"
-                    style={{ width: `${summary.overallPercent}%` }}
-                  />
-                </div>
-                <div className="mt-2 grid grid-cols-3 gap-2 text-center font-hud text-xs font-bold tabular-nums">
+              {/* Regalia Odometer Telemetry Strip */}
+              <div className="xv-folio-elevated p-3">
+                <RegaliaOdometerGauge
+                  variant="compact"
+                  percent={summary.overallPercent}
+                  label={`Overall journal completion ${summary.overallPercent}%`}
+                  className="h-4 w-full"
+                />
+                <div className="mt-2.5 grid grid-cols-3 gap-2 text-center font-mono text-xs font-semibold tabular-nums">
                   <div>
-                    <span className="block text-[10px] uppercase text-[var(--text-muted)]">
+                    <span className="block font-display text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                       Arms
                     </span>
                     <span className="text-[var(--accent-gold-strong)]">
@@ -974,7 +991,7 @@ export default function App() {
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[10px] uppercase text-[var(--text-muted)]">
+                    <span className="block font-display text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                       Menace
                     </span>
                     <span className="text-[var(--accent-astral-strong)]">
@@ -982,7 +999,7 @@ export default function App() {
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[10px] uppercase text-[var(--text-muted)]">
+                    <span className="block font-display text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                       Hunts/SQ
                     </span>
                     <span className="text-[var(--text-primary)]">
@@ -1031,9 +1048,9 @@ export default function App() {
                         type="button"
                         aria-label={`Chapter ${ch.chapter}${ch.hasCutoff ? ' (Missable Cutoff)' : ''}`}
                         onClick={() => handleNavigate({ view: 'chapters', chapter: ch.chapter })}
-                        className={`xv-touch-target relative rounded-[3px] border py-1.5 font-hud text-xs font-bold tabular-nums ${
+                        className={`xv-touch-target relative rounded-[2px] border py-1.5 font-mono text-xs font-semibold tabular-nums ${
                           isSelected
-                            ? 'border-[var(--accent-gold)] bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]'
+                            ? 'border-2 border-[var(--border-regal)] bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]'
                             : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                         }`}
                       >
@@ -1079,7 +1096,9 @@ export default function App() {
                   onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                   className="xv-btn-ghost xv-touch-target flex w-full items-center justify-between px-3 py-2 text-xs font-semibold"
                 >
-                  <span>Theme: {theme === 'dark' ? 'Lucian Night (Dark)' : 'Touring Vellum (Light)'}</span>
+                  <span>
+                    Theme: {theme === 'dark' ? 'Astral Nocturne (Dark)' : 'Hammerhead Atlas (Light)'}
+                  </span>
                   {theme === 'dark' ? (
                     <Sun className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
                   ) : (

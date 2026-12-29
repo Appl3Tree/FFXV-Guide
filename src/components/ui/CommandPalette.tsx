@@ -150,6 +150,7 @@ export function CommandPalette({ open, onClose, onSelect }: CommandPaletteProps)
                   id={`cmd-opt-${item.id}`}
                   role="option"
                   aria-selected={isSelected}
+                  tabIndex={-1}
                   type="button"
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => handleChoose(item)}
@@ -161,7 +162,7 @@ export function CommandPalette({ open, onClose, onSelect }: CommandPaletteProps)
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-[2px] border border-[var(--border-regal)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
+                      <span className="xv-milepost xv-milepost-gold-soft">
                         {item.badge}
                       </span>
                       <span className="text-sm font-semibold text-[var(--text-primary)]">

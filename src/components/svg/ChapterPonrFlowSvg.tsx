@@ -70,7 +70,7 @@ export const ChapterPonrFlowSvg = memo(function ChapterPonrFlowSvg() {
             x="18"
             y="24"
             fill="var(--accent-gold-strong)"
-            fontFamily="Barlow Condensed, sans-serif"
+            fontFamily="var(--font-display)"
             fontSize="14"
             fontWeight="700"
             letterSpacing="1.6"
@@ -95,23 +95,23 @@ export const ChapterPonrFlowSvg = memo(function ChapterPonrFlowSvg() {
             y="56"
             textAnchor="middle"
             fill="var(--accent-astral-strong)"
-            fontFamily="Barlow Condensed, sans-serif"
+            fontFamily="var(--font-display)"
             fontSize="13"
             fontWeight="700"
             letterSpacing="0.8"
           >
             CH. 1–8 · OPEN LUCIS
           </text>
-          <text x="28" y="84" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="600">
+          <text x="28" y="84" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="600">
             Leide · Duscae · Cleigne
           </text>
-          <text x="28" y="104" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="28" y="104" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • Ch.2 Lv.6/18 Bannerman
           </text>
-          <text x="28" y="122" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="28" y="122" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • Ch.3 Pilgrimage + Photo
           </text>
-          <text x="28" y="140" fill="var(--accent-crimson-strong)" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600">
+          <text x="28" y="140" fill="var(--accent-crimson-strong)" fontFamily="var(--font-sans)" fontSize="10.5" fontWeight="600">
             • Ch.8 Cor 2nd Talk Flask
           </text>
 
@@ -143,23 +143,23 @@ export const ChapterPonrFlowSvg = memo(function ChapterPonrFlowSvg() {
             y="56"
             textAnchor="middle"
             fill="var(--accent-astral-strong)"
-            fontFamily="Barlow Condensed, sans-serif"
+            fontFamily="var(--font-display)"
             fontSize="13"
             fontWeight="700"
             letterSpacing="0.8"
           >
             CH. 9 · ALTISSIA
           </text>
-          <text x="224" y="84" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="600">
+          <text x="224" y="84" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="600">
             Umbra Unlocks (Leville)
           </text>
-          <text x="224" y="104" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="224" y="104" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • Royal Vessel + Bismarck
           </text>
-          <text x="224" y="122" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="224" y="122" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • Totomostro + Alessio
           </text>
-          <text x="224" y="140" fill="var(--accent-crimson-strong)" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600">
+          <text x="224" y="140" fill="var(--accent-crimson-strong)" fontFamily="var(--font-sans)" fontSize="10.5" fontWeight="600">
             • The Summit: 26 Pts!
           </text>
 
@@ -191,26 +191,26 @@ export const ChapterPonrFlowSvg = memo(function ChapterPonrFlowSvg() {
             y="53"
             textAnchor="middle"
             fill="var(--accent-crimson-ink)"
-            fontFamily="Barlow Condensed, sans-serif"
+            fontFamily="var(--font-display)"
             fontSize="13.5"
             fontWeight="700"
             letterSpacing="0.8"
           >
             CH. 10–13 · ONE-WAY!
           </text>
-          <text x="412" y="82" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="700">
+          <text x="412" y="82" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="700">
             NO UMBRA RETURN!
           </text>
-          <text x="412" y="100" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="412" y="100" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • Ch.10: Tin + 2 Quests + 2 Logs
           </text>
-          <text x="412" y="118" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="412" y="118" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • Ch.12: 3 Tenebrae Datalogs
           </text>
-          <text x="412" y="136" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="412" y="136" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • Ch.13: Noctis Route + 17 Logs
           </text>
-          <text x="412" y="154" fill="var(--accent-crimson-strong)" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600">
+          <text x="412" y="154" fill="var(--accent-crimson-strong)" fontFamily="var(--font-sans)" fontSize="10.5" fontWeight="600">
             (Play Verse 2 from Menu Later)
           </text>
 
@@ -242,23 +242,23 @@ export const ChapterPonrFlowSvg = memo(function ChapterPonrFlowSvg() {
             y="56"
             textAnchor="middle"
             fill="var(--accent-gold-strong)"
-            fontFamily="Barlow Condensed, sans-serif"
+            fontFamily="var(--font-display)"
             fontSize="13"
             fontWeight="700"
             letterSpacing="0.8"
           >
             CH. 14 · INSOMNIA
           </text>
-          <text x="624" y="84" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="600">
+          <text x="624" y="84" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="600">
             Final Cutoffs &amp; Citadel
           </text>
-          <text x="624" y="104" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="624" y="104" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • 2 Diner Logs + 3 Quests
           </text>
-          <text x="624" y="122" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="624" y="122" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • Courtyard Boss (Normal)
           </text>
-          <text x="624" y="140" fill="var(--accent-crimson-strong)" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600">
+          <text x="624" y="140" fill="var(--accent-crimson-strong)" fontFamily="var(--font-sans)" fontSize="10.5" fontWeight="600">
             • Ulric’s Kukris Spawn!
           </text>
 
@@ -290,23 +290,23 @@ export const ChapterPonrFlowSvg = memo(function ChapterPonrFlowSvg() {
             y="56"
             textAnchor="middle"
             fill="var(--accent-gold-ink)"
-            fontFamily="Barlow Condensed, sans-serif"
+            fontFamily="var(--font-display)"
             fontSize="13"
             fontWeight="700"
             letterSpacing="0.8"
           >
             CH. 15 · POSTGAME
           </text>
-          <text x="808" y="84" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="600">
+          <text x="808" y="84" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="600">
             Open World Clear Save
           </text>
-          <text x="808" y="104" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="808" y="104" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • 8 Menace + Type-F
           </text>
-          <text x="808" y="122" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="10.5">
+          <text x="808" y="122" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="10.5">
             • Pitioss + Armiger U.
           </text>
-          <text x="808" y="140" fill="var(--accent-gold-strong)" fontFamily="Inter, sans-serif" fontSize="10.5" fontWeight="600">
+          <text x="808" y="140" fill="var(--accent-gold-strong)" fontFamily="var(--font-sans)" fontSize="10.5" fontWeight="600">
             • Omega + Superbosses
           </text>
 
@@ -352,7 +352,7 @@ export const ChapterPonrFlowSvg = memo(function ChapterPonrFlowSvg() {
             y="184"
             textAnchor="middle"
             fill="var(--accent-crimson-strong)"
-            fontFamily="Barlow Condensed, sans-serif"
+            fontFamily="var(--font-display)"
             fontSize="11.5"
             fontWeight="700"
             letterSpacing="0.8"
@@ -376,20 +376,20 @@ export const ChapterPonrFlowSvg = memo(function ChapterPonrFlowSvg() {
             x="32"
             y="226"
             fill="var(--accent-astral-strong)"
-            fontFamily="Barlow Condensed, sans-serif"
+            fontFamily="var(--font-display)"
             fontSize="14"
             fontWeight="700"
             letterSpacing="1"
           >
             UMBRA TIME TRAVEL — SAFE REVISIT (CH. 9 / 14 / 15)
           </text>
-          <text x="32" y="248" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="600">
+          <text x="32" y="248" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="600">
             Revisits Past Lucis, Past Altissia &amp; Present Insomnia anytime.
           </text>
-          <text x="32" y="268" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="32" y="268" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="11">
             • Preserves 100% of Quests, Hunts, Hunter Rank, Map &amp; Ezma’s Key.
           </text>
-          <text x="32" y="288" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="32" y="288" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="11">
             • Cannot enter Ch. 10–13 or teach Chilled Food Tin (requires present camp).
           </text>
 
@@ -408,20 +408,20 @@ export const ChapterPonrFlowSvg = memo(function ChapterPonrFlowSvg() {
             x="502"
             y="226"
             fill="var(--accent-crimson-strong)"
-            fontFamily="Barlow Condensed, sans-serif"
+            fontFamily="var(--font-display)"
             fontSize="14"
             fontWeight="700"
             letterSpacing="1"
           >
             CHAPTER SELECT — WORLD RESET TRAP (BACK UP 2 SLOTS FIRST!)
           </text>
-          <text x="502" y="248" fill="var(--text-primary)" fontFamily="Inter, sans-serif" fontSize="11.5" fontWeight="600">
+          <text x="502" y="248" fill="var(--text-primary)" fontFamily="var(--font-sans)" fontSize="11.5" fontWeight="600">
             KEEPS: Levels, Gear, Royal Arms, Recipes, Fish, Bestiary &amp; Datalogs.
           </text>
-          <text x="502" y="268" fill="var(--accent-crimson-strong)" fontFamily="Inter, sans-serif" fontSize="11" fontWeight="600">
+          <text x="502" y="268" fill="var(--accent-crimson-strong)" fontFamily="var(--font-sans)" fontSize="11" fontWeight="600">
             RESETS: ALL Quests, 102 Hunts, Hunter Rank (→1), Map &amp; Type-D/F!
           </text>
-          <text x="502" y="288" fill="var(--text-secondary)" fontFamily="Inter, sans-serif" fontSize="11">
+          <text x="502" y="288" fill="var(--text-secondary)" fontFamily="var(--font-sans)" fontSize="11">
             • Never overwrite your primary Ch. 15 save after launching Chapter Select.
           </text>
         </g>
