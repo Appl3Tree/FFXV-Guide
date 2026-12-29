@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  Award,
   ChevronDown,
   ChevronUp,
   EyeOff,
   Search,
   ShieldAlert,
-  Trophy,
   X,
 } from 'lucide-react';
+import { DlcCrownIcon, RoyalArmIcon } from '../ui/GameIcons';
 import {
   DLC_EPISODES,
   FFXV_ACHIEVEMENTS,
@@ -100,8 +99,9 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
       <section className="xv-folio xv-crest-rule space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-xl">
-              Story DLC Episodes (4) &amp; Platform Achievements / Trophies
+            <h2 className="flex items-center gap-2 font-serif text-lg font-normal uppercase tracking-[0.12em] text-[var(--text-primary)] sm:text-xl">
+              <DlcCrownIcon className="h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
+              <span>Story DLC Episodes (4) &amp; Platform Achievements / Trophies</span>
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
               Spoiler-safe play order for Gladiolus, Prompto, Ignis (+ Verse 2), and Ardyn, plus the
@@ -159,9 +159,9 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
       <section aria-labelledby="dlc-episodes-heading" className="space-y-3">
         <h3
           id="dlc-episodes-heading"
-          className="flex items-center gap-2 font-display text-base font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-lg"
+          className="flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-[var(--text-primary)] sm:text-base"
         >
-          <Award className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
+          <RoyalArmIcon className="h-4 w-4 text-[var(--accent-gold-strong)]" />
           <span>Story DLC Episodes — Safe Play Order &amp; 100% Checklists</span>
         </h3>
 
@@ -361,9 +361,9 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3
               id="achievements-heading"
-              className="flex items-center gap-2 font-display text-base font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-lg"
+              className="flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-[var(--text-primary)] sm:text-base"
             >
-              <Trophy className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
+              <DlcCrownIcon className="h-4 w-4 text-[var(--accent-gold-strong)]" />
               <span>Achievements &amp; Trophies Checklist ({filteredAchievements.length})</span>
             </h3>
             <button

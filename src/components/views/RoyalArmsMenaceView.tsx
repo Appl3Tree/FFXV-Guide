@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  Car,
   ChevronDown,
   ChevronUp,
-  Crown,
   EyeOff,
   KeyRound,
   Map,
@@ -12,6 +10,7 @@ import {
   ShieldAlert,
   Swords,
 } from 'lucide-react';
+import { RegaliaCrestIcon, RoyalArmIcon } from '../ui/GameIcons';
 import {
   ADAMANTOISE_SUMMARY,
   FOUNDER_KING_SIGIL_GUIDE,
@@ -105,8 +104,9 @@ export function RoyalArmsMenaceView({
       <section className="xv-folio xv-crest-rule p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-display text-lg font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-xl">
-              Royal Arms (13), Menace Beneath Lucis (8) &amp; Endgame Milestones
+            <h2 className="flex items-center gap-2 font-serif text-lg font-normal uppercase tracking-[0.12em] text-[var(--text-primary)] sm:text-xl">
+              <RoyalArmIcon className="h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
+              <span>Royal Arms (13), Menace Beneath Lucis (8) &amp; Endgame Milestones</span>
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
               Track all 13 Tombs for Armiger Unleashed, conquer Ezma’s 8 sealed depths, unlock
@@ -156,8 +156,8 @@ export function RoyalArmsMenaceView({
       {/* FOUNDER KING'S SIGIL / ARMIGER UNLEASHED */}
       <section className="callout-gold space-y-2 p-4 sm:p-5">
         <div className="flex items-center gap-2">
-          <Crown className="h-5 w-5 text-[var(--accent-gold-strong)]" aria-hidden="true" />
-          <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
+          <RoyalArmIcon className="h-5 w-5 text-[var(--accent-gold-strong)]" />
+          <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)] sm:text-base">
             {FOUNDER_KING_SIGIL_GUIDE.title}
           </h3>
         </div>
@@ -459,8 +459,8 @@ export function RoyalArmsMenaceView({
         <div className="grid gap-4 lg:grid-cols-2">
           {/* Regalia Type-D & Type-F */}
           <article className="xv-folio space-y-3 p-4 sm:p-5">
-            <h4 className="flex items-center gap-2 font-display text-base font-bold text-[var(--text-primary)]">
-              <Car className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
+            <h4 className="flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
+              <RegaliaCrestIcon className="h-4 w-4 text-[var(--accent-gold-strong)]" />
               <span>Regalia Type-D &amp; Type-F</span>
             </h4>
             <div className="space-y-1 text-xs text-[var(--text-secondary)] sm:text-sm">

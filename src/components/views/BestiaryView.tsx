@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  BookOpen,
   ChevronLeft,
   ChevronRight,
   Search,
@@ -10,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { ENEMY_ALMANAC_TOTAL, FFXV_BESTIARY } from '../../data/bestiary';
+import { AstralStarIcon } from '../ui/GameIcons';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, scrollAndFocusElement } from '../../lib/spoiler';
 import type { EosRegion, FfxvBestiaryCategory } from '../../types/guide';
@@ -121,8 +121,9 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
       <section className="xv-folio xv-crest-rule space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-xl">
-              Eos Bestiary Encyclopedia ({FFXV_BESTIARY.length} Detailed Profiles)
+            <h2 className="flex items-center gap-2 font-serif text-lg font-normal uppercase tracking-[0.12em] text-[var(--text-primary)] sm:text-xl">
+              <AstralStarIcon className="h-5 w-5 shrink-0 text-[var(--accent-astral-strong)]" />
+              <span>Eos Bestiary Encyclopedia ({FFXV_BESTIARY.length} Detailed Profiles)</span>
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
               Every Story Boss, Superboss (Omega, Adamantoise, Melusine, MA-X Angelus-0, Garuda),
@@ -131,7 +132,7 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
             </p>
           </div>
           <div className="xv-milepost xv-milepost-gold-soft font-mono">
-            <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <AstralStarIcon className="h-3.5 w-3.5 shrink-0" />
             <span>Enemy Almanac: {ENEMY_ALMANAC_TOTAL} Records</span>
           </div>
         </div>

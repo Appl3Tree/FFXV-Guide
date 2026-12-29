@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Search, Swords, X } from 'lucide-react';
+import { Search, Swords, X } from 'lucide-react';
+import { RingOfLuciiIcon } from '../ui/GameIcons';
 import {
   DATALOG_CATEGORY_TOTALS,
   FFXV_ACCESSORIES,
@@ -186,8 +187,9 @@ export function GearArchivesShopsView({
       <section className="xv-folio xv-crest-rule space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="font-display text-lg font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-xl">
-              Gear, Datalog Archives, Shops &amp; Totomostro Encyclopedia
+            <h2 className="flex items-center gap-2 font-serif text-lg font-normal uppercase tracking-[0.12em] text-[var(--text-primary)] sm:text-xl">
+              <RingOfLuciiIcon className="h-5 w-5 shrink-0 text-[var(--accent-astral-strong)]" />
+              <span>Gear, Datalog Archives, Shops &amp; Totomostro Encyclopedia</span>
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
               Cid’s upgrades, Randolph &amp; Vortex weapons, top Accessories, all 24 missable
@@ -459,11 +461,8 @@ export function GearArchivesShopsView({
             {/* Pursuit of Knowledge + 7 Category Totals */}
             <div className="callout-gold space-y-3 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-base">
-                  <BookOpen
-                    className="h-4 w-4 text-[var(--accent-gold-strong)]"
-                    aria-hidden="true"
-                  />
+                <h3 className="flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)] sm:text-base">
+                  <RingOfLuciiIcon className="h-4 w-4 text-[var(--accent-gold-strong)]" />
                   <span>
                     Pursuit of Knowledge Trophy: {DATALOG_CATEGORY_TOTALS.trophyThreshold} /{' '}
                     {DATALOG_CATEGORY_TOTALS.total} Entries (80%)

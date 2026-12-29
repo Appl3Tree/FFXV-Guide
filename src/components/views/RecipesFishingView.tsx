@@ -1,15 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  ChefHat,
-  Compass,
   EyeOff,
   Fish,
   Search,
   Sparkles,
-  Utensils,
   X,
 } from 'lucide-react';
+import { CampfireLadleIcon, RegaliaCrestIcon } from '../ui/GameIcons';
 import {
   FISHING_GEAR_AND_SKILLS_GUIDE,
   KEY_FISH,
@@ -125,8 +123,9 @@ export function RecipesFishingView({
       <section className="xv-folio xv-crest-rule space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-xl">
-              Ignis’s Recipes, Noctis’s Fishing Log &amp; Level 10 Skill Paths
+            <h2 className="flex items-center gap-2 font-serif text-lg font-normal uppercase tracking-[0.12em] text-[var(--text-primary)] sm:text-xl">
+              <CampfireLadleIcon className="h-5 w-5 shrink-0 text-[var(--accent-gold-strong)]" />
+              <span>Ignis’s Recipes, Noctis’s Fishing Log &amp; Level 10 Skill Paths</span>
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
               <strong>Recipes:</strong> {RECIPE_COMPLETION_SUMMARY.displayTotal} ·{' '}
@@ -154,10 +153,7 @@ export function RecipesFishingView({
             </p>
           </div>
           <div className="callout-gold flex items-start gap-2.5 p-3.5 text-xs sm:text-sm">
-            <ChefHat
-              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]"
-              aria-hidden="true"
-            />
+            <CampfireLadleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold-strong)]" />
             <p className="text-[var(--text-primary)]">{RECIPE_COMPLETION_SUMMARY.cupNoodlesNote}</p>
           </div>
         </div>
@@ -238,9 +234,9 @@ export function RecipesFishingView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3
               id="recipes-heading"
-              className="flex items-center gap-2 font-display text-base font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-lg"
+              className="flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-[var(--text-primary)] sm:text-base"
             >
-              <Utensils className="h-4 w-4 text-[var(--accent-gold-strong)]" aria-hidden="true" />
+              <CampfireLadleIcon className="h-4 w-4 text-[var(--accent-gold-strong)]" />
               <span>Ignis’s Key Highlight Recipes ({filteredRecipes.length})</span>
             </h3>
             <div role="group" aria-label="Filter recipes by category" className="flex flex-wrap gap-1.5">
@@ -406,9 +402,9 @@ export function RecipesFishingView({
           <div className="xv-folio space-y-3 p-4 sm:p-5">
             <h3
               id="skills-heading"
-              className="flex items-center gap-2 font-display text-base font-bold uppercase tracking-wide text-[var(--text-primary)]"
+              className="flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-[var(--text-primary)]"
             >
-              <Compass className="h-4 w-4 text-[var(--accent-astral-strong)]" aria-hidden="true" />
+              <RegaliaCrestIcon className="h-4 w-4 text-[var(--accent-astral-strong)]" />
               <span>Endgame Fishing Loadout</span>
             </h3>
             <div className="space-y-2.5">

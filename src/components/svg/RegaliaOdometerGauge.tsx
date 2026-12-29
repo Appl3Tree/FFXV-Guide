@@ -122,21 +122,19 @@ export const RegaliaOdometerGauge = memo(function RegaliaOdometerGauge({
           focusable="false"
           className="block h-10 w-full sm:h-11"
         >
-          {/* Instrument cluster housing */}
+          {/* Minimalist 1px hairline instrument housing */}
           <rect
             x="0.75"
             y="0.75"
             width="638.5"
             height="42.5"
-            rx="2.5"
+            rx="1.5"
             fill="var(--bg-inset)"
-            stroke="var(--border-control)"
-            strokeWidth="1.25"
+            stroke="var(--border-hairline-strong)"
+            strokeWidth="1"
           />
-          {/* Left Regalia gold trim accent */}
-          <rect x="1" y="1" width="4" height="42" fill="var(--trim-gold)" />
-          {/* Top chrome bevel */}
-          <line x1="6" y1="2.2" x2="638" y2="2.2" stroke="var(--bevel-top)" strokeWidth="1" />
+          {/* Subtle 1.5px astral hairline accent */}
+          <rect x="1" y="1" width="1.5" height="42" fill="var(--accent-astral-strong)" />
 
           {/* Left odometer plate label */}
           <text

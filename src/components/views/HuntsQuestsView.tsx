@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Award, EyeOff, MapPin, Search, Swords, X } from 'lucide-react';
+import { AlertTriangle, EyeOff, MapPin, Search, Swords, X } from 'lucide-react';
+import { TipsterHuntIcon } from '../ui/GameIcons';
 import {
   ALL_102_HUNTS,
   HUNT_MILESTONES,
@@ -162,9 +163,12 @@ export function HuntsQuestsView({
       <section className="xv-folio xv-crest-rule space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-xl">
-              Hunter Rank 1–10 ({HUNT_TOTAL_COUNT} Hunts · {HUNT_TOTAL_STARS} Stars) &amp; Side
-              Quest Chains
+            <h2 className="flex items-center gap-2 font-serif text-lg font-normal uppercase tracking-[0.12em] text-[var(--text-primary)] sm:text-xl">
+              <TipsterHuntIcon className="h-5 w-5 shrink-0 text-[var(--accent-astral-strong)]" />
+              <span>
+                Hunter Rank 1–10 ({HUNT_TOTAL_COUNT} Hunts · {HUNT_TOTAL_STARS} Stars) &amp; Side
+                Quest Chains
+              </span>
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
               Track all 24 milestone hunts and 22 major side-quest chains including Cid’s upgrades,
@@ -184,8 +188,8 @@ export function HuntsQuestsView({
 
         {/* Hunter Rank 1-10 Table */}
         <div>
-          <h3 className="mb-2 flex items-center gap-2 font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-            <Award className="h-4 w-4" aria-hidden="true" />
+          <h3 className="mb-2 flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-gold-strong)] sm:text-sm">
+            <TipsterHuntIcon className="h-4 w-4" />
             <span>Hunter Rank 1–10 Star Progression (Note: Rank 8 → 9 Requires 30 Stars)</span>
           </h3>
           <div

@@ -2,24 +2,27 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Bookmark,
-  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
-  Crown,
   EyeOff,
   Fish,
   Map as MapIcon,
-  ScrollText,
   Shield,
   ShieldAlert,
   Swords,
-  Trophy,
-  Utensils,
   X,
 } from 'lucide-react';
+import {
+  CampfireLadleIcon,
+  DlcCrownIcon,
+  EngineBladeIcon,
+  RingOfLuciiIcon,
+  RoyalArmIcon,
+  TipsterHuntIcon,
+} from '../ui/GameIcons';
 import { FFXV_BESTIARY } from '../../data/bestiary';
 import { CHAPTER_META } from '../../data/chapterMeta';
 import { CHAPTERS_WALKTHROUGH } from '../../data/chaptersWalkthrough';
@@ -947,7 +950,7 @@ function InlineDossierCard({
           <div className="min-w-0 flex-1">
             <div className="mb-1 flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-gold-strong)]">
-                <Utensils className="h-3 w-3" aria-hidden="true" />
+                <CampfireLadleIcon className="h-3 w-3" />
                 <span>Recipe · {recipe.category}</span>
               </span>
               {recipe.missable && (
@@ -1062,7 +1065,7 @@ function InlineDossierCard({
           <div className="min-w-0 flex-1">
             <div className="mb-1 flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-gold-strong)]">
-                <Trophy className="h-3 w-3" aria-hidden="true" />
+                <DlcCrownIcon className="h-3 w-3" />
                 <span>DLC Episode · {dlc.trophyCount} Trophies</span>
               </span>
               <span className="rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--text-secondary)]">
@@ -1154,7 +1157,7 @@ function InlineDossierCard({
           <div className="min-w-0 flex-1">
             <div className="mb-1 flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-[2px] border border-[var(--border-regal)] bg-[var(--accent-gold-soft)] px-1.5 py-0.5 font-hud text-[11px] font-bold uppercase text-[var(--accent-gold-strong)]">
-                <Trophy className="h-3 w-3" aria-hidden="true" />
+                <DlcCrownIcon className="h-3 w-3" />
                 <span>{ach.pack}</span>
               </span>
               {ach.missable && (
@@ -1257,8 +1260,9 @@ export function ChaptersWalkthroughView({
       {/* CHAPTER 1-15 WAI-ARIA TABLIST */}
       <section className="xv-folio p-3.5 sm:p-4">
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-base font-bold uppercase tracking-wide text-[var(--text-primary)]">
-            Chapters 1–15 Chronological Walkthrough
+          <h2 className="flex items-center gap-2 font-serif text-base font-normal uppercase tracking-[0.14em] text-[var(--text-primary)] sm:text-lg">
+            <EngineBladeIcon className="h-4 w-4 shrink-0 text-[var(--accent-astral-strong)]" />
+            <span>Chapters 1–15 Chronological Walkthrough</span>
           </h2>
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -1762,22 +1766,13 @@ export function ChaptersWalkthroughView({
                                 />
                               )}
                               {meta.icon === 'arm' && (
-                                <Crown
-                                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold-strong)]"
-                                  aria-hidden="true"
-                                />
+                                <RoyalArmIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-gold-strong)]" />
                               )}
                               {meta.icon === 'quest' && (
-                                <ScrollText
-                                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-astral-strong)]"
-                                  aria-hidden="true"
-                                />
+                                <TipsterHuntIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-astral-strong)]" />
                               )}
                               {meta.icon === 'log' && (
-                                <BookOpen
-                                  className="h-3.5 w-3.5 shrink-0 text-[var(--accent-astral-strong)]"
-                                  aria-hidden="true"
-                                />
+                                <RingOfLuciiIcon className="h-3.5 w-3.5 shrink-0 text-[var(--accent-astral-strong)]" />
                               )}
                               <span>{meta.label}</span>
                               {isOpen ? (

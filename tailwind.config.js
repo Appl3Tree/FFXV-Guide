@@ -5,6 +5,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        serif: ['var(--font-title-serif)'],
         display: ['var(--font-display)'],
         hud: ['var(--font-display)'],
         sans: ['var(--font-sans)'],
