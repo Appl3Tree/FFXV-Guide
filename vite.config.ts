@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
       configuredSlug === EXPECTED_GUIDE_SLUG,
   );
   const styleSrc =
-    isFirebaseConfigured || mode === 'development'
+    mode === 'development'
       ? "style-src 'self' 'unsafe-inline'"
       : "style-src 'self'";
 
