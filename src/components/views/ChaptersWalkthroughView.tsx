@@ -236,7 +236,7 @@ function getIntelButtonMeta(
   const menace = MENACE_BY_ID.get(id);
   if (menace) {
     return {
-      label: `Menace Dossier: ${cleanSpoilerText(menace.name, spoilerSafe)} (${menace.floors}F · Lv. ${menace.recommendedLevel})`,
+      label: `Menace Guide: ${cleanSpoilerText(menace.name, spoilerSafe)} (${menace.floors}F · Lv. ${menace.recommendedLevel})`,
       accentClasses: 'text-[var(--accent-gold-strong)]',
       icon: 'arm',
     };

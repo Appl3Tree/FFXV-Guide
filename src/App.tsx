@@ -14,6 +14,7 @@ import {
 import {
   ArrowLeft,
   ArrowUp,
+  ChevronDown,
   Cloud,
   Download,
   Eye,
@@ -903,42 +904,51 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Clean FFXV Status Telemetry Boxes (Mode / ODO / Menace / Hunts) */}
-              <div className="space-y-1.5 border-t border-[var(--border-hairline)] px-4 py-3">
-                <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
-                  <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-astral-strong)]">
-                    MODE
+              {/* Collapsible Secondary Progress Summary (Mode / ODO / Menace / Hunts) */}
+              <details className="group border-t border-[var(--border-hairline)] px-4 py-2.5">
+                <summary className="flex cursor-pointer list-none items-center justify-between font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+                  <span>Run Summary</span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tabular-nums text-[var(--accent-gold-strong)]">
+                    <span>{modeProgress.overallPercent}%</span>
+                    <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)] transition-transform group-open:rotate-180" aria-hidden="true" />
                   </span>
-                  <span className="px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-primary)]">
-                    {activeModeMeta.shortLabel}
-                  </span>
+                </summary>
+                <div className="mt-2.5 space-y-1.5">
+                  <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
+                    <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-astral-strong)]">
+                      MODE
+                    </span>
+                    <span className="px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-primary)]">
+                      {activeModeMeta.shortLabel}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
+                    <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-gold-strong)]">
+                      ODO
+                    </span>
+                    <span className="px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[var(--text-primary)]">
+                      {modeProgress.overallPercent}% ({modeProgress.overallDone}/{modeProgress.overallTotal})
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
+                    <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                      MENACE
+                    </span>
+                    <span className="px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
+                      {summary.menaceDone} / 8
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
+                    <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                      HUNTS/SQ
+                    </span>
+                    <span className="px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
+                      {summary.huntsDone + summary.questsDone}/
+                      {summary.huntsTotal + summary.questsTotal}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
-                  <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-gold-strong)]">
-                    ODO
-                  </span>
-                  <span className="px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[var(--text-primary)]">
-                    {modeProgress.overallPercent}% ({modeProgress.overallDone}/{modeProgress.overallTotal})
-                  </span>
-                </div>
-                <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
-                  <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
-                    MENACE
-                  </span>
-                  <span className="px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
-                    {summary.menaceDone} / 8
-                  </span>
-                </div>
-                <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
-                  <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
-                    HUNTS/SQ
-                  </span>
-                  <span className="px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
-                    {summary.huntsDone + summary.questsDone}/
-                    {summary.huntsTotal + summary.questsTotal}
-                  </span>
-                </div>
-              </div>
+              </details>
 
               {/* Minimalist Command Utilities */}
               <div className="space-y-1.5 border-t border-[var(--border-hairline)] px-4 py-3">
