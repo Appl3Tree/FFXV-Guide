@@ -123,8 +123,8 @@ export function CommandPalette({ open, onClose, onSelect }: CommandPaletteProps)
         <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
           <span>
             {query.trim().length === 0
-              ? 'Quick chapter jump — type to search all 390+ journal records'
-              : `${results.length} matching ${results.length === 1 ? 'record' : 'records'}`}
+              ? 'Quick chapter jump — type to search all 390+ guide entries'
+              : `${results.length} matching ${results.length === 1 ? 'entry' : 'entries'}`}
           </span>
           <span className="hidden sm:inline font-hud uppercase tracking-wider">
             ↑↓ Navigate · Enter Jump · Esc Close
@@ -133,7 +133,7 @@ export function CommandPalette({ open, onClose, onSelect }: CommandPaletteProps)
 
         {results.length === 0 ? (
           <div className="rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-6 text-center text-sm text-[var(--text-secondary)]">
-            No matching records found for “{query}”. Try another boss, weapon, chapter, or recipe name.
+            No matching entries found for “{query}”. Try another boss, weapon, chapter, or recipe name.
           </div>
         ) : (
           <div

@@ -407,18 +407,22 @@ export const GameEmblem = memo(function GameEmblem(props: GameEmblemProps) {
               </span>
               {props.activeChapter}
             </span>
-            <span>
-              <span className="font-sans font-light uppercase tracking-[0.16em] text-[var(--text-muted)]">
-                ARMS{' '}
+            {props.activeChapter >= 2 && (
+              <span>
+                <span className="font-sans font-light uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                  ARMS{' '}
+                </span>
+                {props.royalArmsDone}/13
               </span>
-              {props.royalArmsDone}/13
-            </span>
-            <span>
-              <span className="font-sans font-light uppercase tracking-[0.16em] text-[var(--text-muted)]">
-                MENACE{' '}
+            )}
+            {props.activeChapter >= 15 && (
+              <span>
+                <span className="font-sans font-light uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                  MENACE{' '}
+                </span>
+                {props.menaceDone}/8
               </span>
-              {props.menaceDone}/8
-            </span>
+            )}
           </div>
         </div>
 

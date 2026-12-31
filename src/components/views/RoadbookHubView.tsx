@@ -82,7 +82,7 @@ const PLATFORM_OPTIONS: readonly PlatformSummary[] = [
     shortLabel: 'PS4 / PS5',
     fullLabel: 'PS4 / PS5 (Royal Edition)',
     ratio: '88 / 98 Current Patch (Platinum Obtainable)',
-    note: 'Base Platinum (51 Base trophies) is 100% obtainable. On current patches, 10 integrated Comrades trophies are discontinued without an older v1.26 patch rollback; Standalone Comrades uses a separate list.',
+    note: 'Base Platinum (51 Base trophies) is 100% obtainable. On current updates, 10 integrated Comrades trophies are discontinued without rolling back to game update 1.26; Standalone Comrades uses a separate list.',
   },
   {
     id: 'xbox',
@@ -94,14 +94,20 @@ const PLATFORM_OPTIONS: readonly PlatformSummary[] = [
 ];
 
 function getUmbraStatusLabel(
+  chapter: number,
   status: 'locked' | 'open-lucis' | 'one-way-corridor' | 'full-postgame',
-): { label: string; toneClass: string } {
+): { label: string; toneClass: string } | null {
+  if (chapter < 9) {
+    return status === 'open-lucis'
+      ? {
+          label: 'Open Lucis',
+          toneClass: 'xv-milepost-astral',
+        }
+      : null;
+  }
   switch (status) {
     case 'locked':
-      return {
-        label: 'Early Lucis · Umbra Locked',
-        toneClass: 'xv-milepost-neutral',
-      };
+      return null;
     case 'open-lucis':
       return {
         label: 'Open Eos · Umbra Safe',
@@ -153,8 +159,19 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
   const activePlatformMeta =
     PLATFORM_OPTIONS.find((p) => p.id === activePlatform) ?? PLATFORM_OPTIONS[0]!;
 
-  const activePrimer = UMBRA_AND_CHAPTER_SELECT_GUIDE[primerTab];
-  const umbraBadge = getUmbraStatusLabel(activeChapterMeta.umbraStatus);
+  const activeChapterNum = activeChapterMeta.chapter;
+  const isPostgame = activeChapterNum >= 15;
+  const effectivePrimerTab = isPostgame ? primerTab : 'umbra';
+  const activePrimer = UMBRA_AND_CHAPTER_SELECT_GUIDE[effectivePrimerTab];
+  const visibleCutoffs = CRITICAL_CUTOFF_WATCHLIST.filter(
+    (item) => item.chapter <= Math.max(activeChapterNum, 2),
+  );
+  const showMenaceOverview = isPostgame && companion.playstyle === '100%';
+
+  const umbraBadge = getUmbraStatusLabel(
+    activeChapterMeta.chapter,
+    activeChapterMeta.umbraStatus,
+  );
 
   const activeChapterTitle = spoilerSafe
     ? cleanSpoilerText(activeChapterMeta.safeTitle, true)
@@ -184,25 +201,20 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
       jump: { view: 'chapters', chapter: activeChapterMeta.chapter },
     },
     {
-      label: companion.playstyle === '100%' ? 'Royal Arms & Menace' : 'Royal Arms',
-      value:
-        companion.playstyle === '100%'
-          ? `${summary.royalArmsDone}/13 · ${summary.menaceDone}/8`
-          : `${modeProgress.armsDone}/${modeProgress.armsTotal}`,
-      percent:
-        companion.playstyle === '100%'
-          ? Math.round(
-              ((summary.royalArmsDone + summary.menaceDone) /
-                (summary.royalArmsTotal + summary.menaceTotal)) *
-                100,
-            )
-          : Math.round((modeProgress.armsDone / modeProgress.armsTotal) * 100),
-      detail:
-        companion.playstyle === 'story'
-          ? '7 Story Tombs'
-          : companion.playstyle === 'platinum'
-            ? 'All 13 Tombs (Menace Optional)'
-            : 'Tombs & Sealed Doors',
+      label: showMenaceOverview ? 'Royal Arms & Menace' : 'Royal Arms',
+      value: showMenaceOverview
+        ? `${summary.royalArmsDone}/13 · ${summary.menaceDone}/8`
+        : `${modeProgress.armsDone}/${modeProgress.armsTotal}`,
+      percent: showMenaceOverview
+        ? Math.round(
+            ((summary.royalArmsDone + summary.menaceDone) /
+              (summary.royalArmsTotal + summary.menaceTotal)) *
+              100,
+          )
+        : Math.round((modeProgress.armsDone / modeProgress.armsTotal) * 100),
+      detail: showMenaceOverview
+        ? 'Tombs & Sealed Doors'
+        : companion.playstyle === 'story' ? '7 Story Tombs' : 'All 13 Tombs',
       icon: RoyalArmIcon,
       jump: { view: 'arms-menace' },
     },
@@ -299,9 +311,11 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
               <span className="xv-milepost xv-milepost-gold">
                 Active Route · {activeChapterMeta.chapterCode}
               </span>
-              <span className={`xv-milepost ${umbraBadge.toneClass}`}>
-                {umbraBadge.label}
-              </span>
+              {umbraBadge && (
+                <span className={`xv-milepost ${umbraBadge.toneClass}`}>
+                  {umbraBadge.label}
+                </span>
+              )}
             </div>
             <span className="font-mono text-xs font-medium tabular-nums text-[var(--accent-astral-strong)]">
               {activeChapterDone}/{activeChapterModeSteps.length} {activeModeMeta.shortLabel} steps
@@ -409,8 +423,8 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
               <span>Edition &amp; Platform Target</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              Tailors your 100% obtainable denominator for PS4 Platinum and the 2018 Comrades
-              platform split.
+              Adjusts your 100% completion total for your platform, including the PS4 Platinum and
+              Comrades availability.
             </p>
           </div>
           <div
@@ -456,19 +470,19 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
             onClick={() => onNavigate({ view: 'dlc-trophies' })}
             className="xv-btn-ghost xv-touch-target mt-2 shrink-0 px-3 py-1.5 text-xs font-medium tracking-wider sm:mt-0"
           >
-            View Split Matrix →
+            View Platform Breakdown →
           </button>
         </div>
       </section>
 
-      {/* 6-CELL COMPLETION LEDGER */}
+      {/* 6-CELL COMPLETION OVERVIEW */}
       <section aria-labelledby="hub-completion-heading" className="space-y-3">
         <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2">
           <h2
             id="hub-completion-heading"
             className="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-[var(--accent-gold-strong)]"
           >
-            Royal Completion Ledger
+            Royal Completion Overview
           </h2>
           <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-muted)]">
             {activeModeMeta.shortLabel}: {modeProgress.overallDone} / {modeProgress.overallTotal}{' '}
@@ -538,7 +552,8 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
               <span>Chapter 1–15 Milepost Matrix</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              Crimson tags mark hard missable cutoffs or one-way chapters with no Umbra return.
+              Red tags mark chapters with missable cutoffs or one-way sections you cannot revisit
+              later.
             </p>
           </div>
           <span className="font-mono text-xs font-medium tabular-nums text-[var(--text-muted)]">
@@ -641,19 +656,19 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
                 className="h-4 w-4 text-[var(--accent-crimson-strong)]"
                 aria-hidden="true"
               />
-              <span>Critical Cutoffs &amp; Chapter Select Watchlist</span>
+              <span>Missable Cutoffs</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              Review and mark each irreversible gate as you clear it so nothing slips through.
+              Review these warnings as you go. More appear as you move through the story.
             </p>
           </div>
           <span className="font-mono text-xs font-medium tabular-nums text-[var(--accent-gold-strong)]">
-            {reviewedSet.size}/{CRITICAL_CUTOFF_WATCHLIST.length} Reviewed
+            {visibleCutoffs.filter((item) => reviewedSet.has(item.id)).length}/{visibleCutoffs.length} Reviewed
           </span>
         </div>
 
         <div className="grid gap-2.5 md:grid-cols-2">
-          {CRITICAL_CUTOFF_WATCHLIST.map((item) => {
+          {visibleCutoffs.map((item) => {
             const reviewed = reviewedSet.has(item.id);
             return (
               <div
@@ -670,7 +685,7 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
                       <span className="xv-milepost xv-milepost-gold-soft">
                         Chapter {item.chapter}
                       </span>
-                      <RecoveryBadge status={item.recoveryStatus} />
+                      <RecoveryBadge status={item.recoveryStatus} chapter={activeChapterNum} />
                     </div>
                     <span className="text-[11px] font-semibold text-[var(--accent-crimson-strong)]">
                       {cleanSpoilerText(item.cutoffPoint, spoilerSafe)}
@@ -717,87 +732,87 @@ export function RoadbookHubView({ onNavigate }: RoadbookHubViewProps) {
         </div>
       </section>
 
-      {/* WAI-ARIA TABBED ESSENTIAL MECHANICS PRIMER */}
-      <section aria-labelledby="hub-primer-heading" className="xv-folio p-4 sm:p-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2
-            id="hub-primer-heading"
-            className="flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]"
-          >
-            <EngineBladeIcon className="h-4 w-4 text-[var(--accent-gold-strong)]" />
-            <span>Essential Royal / Windows Edition Systems Primer</span>
-          </h2>
-          <span className="text-xs text-[var(--text-muted)]">
-            Umbra · Chapter Select · Regalia · Pitioss
-          </span>
-        </div>
+      {activeChapterNum >= 9 && (
+        <section aria-labelledby="hub-primer-heading" className="xv-folio p-4 sm:p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2
+              id="hub-primer-heading"
+              className="flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]"
+            >
+              <EngineBladeIcon className="h-4 w-4 text-[var(--accent-gold-strong)]" />
+              <span>{isPostgame ? 'Travel & Replay Tips' : 'Umbra Time Travel Guide'}</span>
+            </h2>
+          </div>
 
-        <div
-          role="tablist"
-          aria-label="Essential Final Fantasy XV systems"
-          onKeyDown={(e) =>
-            handleTabListKeyDown(e, PRIMER_KEYS, primerTab, setPrimerTab, 'primer')
-          }
-          className="flex flex-wrap gap-1.5 border-b border-[var(--border-hairline)] pb-3"
-        >
-          {PRIMER_KEYS.map((key) => {
-            const section = UMBRA_AND_CHAPTER_SELECT_GUIDE[key];
-            const selected = primerTab === key;
-            return (
-              <button
-                key={key}
-                id={`primer-tab-${key}`}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                aria-controls={`primer-panel-${key}`}
-                tabIndex={selected ? 0 : -1}
-                onClick={() => setPrimerTab(key)}
-                className={`xv-touch-target rounded-[2px] border px-3 py-1.5 font-sans text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
-                  selected
-                    ? 'xv-btn-active'
-                    : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-astral)]'
-                }`}
-              >
-                {section.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div
-          id={`primer-panel-${primerTab}`}
-          role="tabpanel"
-          aria-labelledby={`primer-tab-${primerTab}`}
-          className="mt-4 space-y-3"
-        >
-          <h3 className="font-serif text-base font-normal tracking-[0.06em] text-[var(--text-primary)] sm:text-lg">
-            {activePrimer.headline}
-          </h3>
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-            {cleanSpoilerText(activePrimer.summary, spoilerSafe)}
-          </p>
-          <ul className="space-y-1.5 text-sm text-[var(--text-secondary)]">
-            {activePrimer.bullets.map((bullet, idx) => (
-              <li key={idx} className="flex items-start gap-2">
-                <LucianCursorIcon className="mt-1 h-3 w-3 shrink-0 text-[var(--accent-astral-strong)]" />
-                <span>{cleanSpoilerText(bullet, spoilerSafe)}</span>
-              </li>
-            ))}
-          </ul>
-          {activePrimer.warning && (
-            <div className="callout-crimson flex items-start gap-2.5 p-3.5 text-sm">
-              <ShieldAlert
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
-                aria-hidden="true"
-              />
-              <p className="font-medium text-[var(--text-primary)]">
-                {cleanSpoilerText(activePrimer.warning, spoilerSafe)}
-              </p>
+          {isPostgame && (
+            <div
+              role="tablist"
+              aria-label="Travel and replay tips"
+              onKeyDown={(e) =>
+                handleTabListKeyDown(e, PRIMER_KEYS, effectivePrimerTab, setPrimerTab, 'primer')
+              }
+              className="flex flex-wrap gap-1.5 border-b border-[var(--border-hairline)] pb-3"
+            >
+              {PRIMER_KEYS.map((key) => {
+                const section = UMBRA_AND_CHAPTER_SELECT_GUIDE[key];
+                const selected = effectivePrimerTab === key;
+                return (
+                  <button
+                    key={key}
+                    id={`primer-tab-${key}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls={`primer-panel-${key}`}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => setPrimerTab(key)}
+                    className={`xv-touch-target rounded-[2px] border px-3 py-1.5 font-sans text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+                      selected
+                        ? 'xv-btn-active'
+                        : 'border-[var(--border-control)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--accent-astral)]'
+                    }`}
+                  >
+                    {section.label}
+                  </button>
+                );
+              })}
             </div>
           )}
-        </div>
-      </section>
+
+          <div
+            id={`primer-panel-${effectivePrimerTab}`}
+            role={isPostgame ? 'tabpanel' : undefined}
+            aria-labelledby={isPostgame ? `primer-tab-${effectivePrimerTab}` : undefined}
+            className="mt-4 space-y-3"
+          >
+            <h3 className="font-serif text-base font-normal tracking-[0.06em] text-[var(--text-primary)] sm:text-lg">
+              {activePrimer.headline}
+            </h3>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+              {cleanSpoilerText(activePrimer.summary, spoilerSafe)}
+            </p>
+            <ul className="space-y-1.5 text-sm text-[var(--text-secondary)]">
+              {activePrimer.bullets.map((bullet, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <LucianCursorIcon className="mt-1 h-3 w-3 shrink-0 text-[var(--accent-astral-strong)]" />
+                  <span>{cleanSpoilerText(bullet, spoilerSafe)}</span>
+                </li>
+              ))}
+            </ul>
+            {activePrimer.warning && (
+              <div className="callout-crimson flex items-start gap-2.5 p-3.5 text-sm">
+                <ShieldAlert
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
+                  aria-hidden="true"
+                />
+                <p className="font-medium text-[var(--text-primary)]">
+                  {cleanSpoilerText(activePrimer.warning, spoilerSafe)}
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -662,7 +662,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     cutoffNote: 'Complete Relics of the Empire, A Glaive Out of Time, and Crown City Without a King before the Citadel Gate fight if you want Cor to join phase two. Quests can still be finished in present Insomnia, but replay Chapter 14 to recover Cor’s assist. A Gift from Cid unlocks in Chapter 15.',
     recoveryStatus: 'chapter-select',
     walkthroughSummary:
-      'In Royal/Windows Edition’s expanded Chapter 14 Insomnia: (1) A Glaive Out of Time (10 Crown City Batteries around Vesperway: 3 W, 3 SW, 3 NW, 1 N → Wanderer’s Talisman), (2) Crown City Without a King (5 zoomed-out photos → Clever’s Talisman), and (3) Relics of the Empire (Josef upstairs — clear 3 Imperial Bases → Tall’s Talisman + Magnetron & Magitek Suit!). Return in Ch. 15 for Talcott’s A Gift from Cid.',
+      'In Royal/Windows Edition’s expanded Chapter 14 Insomnia, finish three base camp quests: A Glaive Out of Time (10 Crown City Batteries around Vesperway for Wanderer’s Talisman), Crown City Without a King (5 zoomed-out photos for Clever’s Talisman), and Relics of the Empire (talk to Josef upstairs and clear 3 Imperial bases for Tall’s Talisman, Magnetron, and Magitek Suit). Return in Chapter 15 for Talcott’s A Gift from Cid.',
     linkedBestiaryId: 'enemy-cerberus',
     tags: ['base', 'missable', 'postgame'],
   },
@@ -674,7 +674,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     chapterStart: 'Chapter 3 ONLY',
     questCount: 1,
     keyRewards: '500 EXP + unique Chapter 3 worldbuilding dialogue (Disc of Cauthess)',
-    cutoffNote: 'Finish by the end of Chapter 3, before agreeing to follow the Chancellor in The Way of Gods and Kings. Umbra will not restore this quest; replay Chapter 3 if you miss it.',
+    cutoffNote: 'Finish by the end of Chapter 3, before agreeing to follow the Chancellor in The Way of Gods and Kings. You cannot return for this quest later without replaying Chapter 3.',
     recoveryStatus: 'chapter-select',
     walkthroughSummary:
       'Speak with the NPC outside Wiz Chocobo Post (or near the Disc overlook) in Chapter 3 and inspect the meteor trail overlooking the Disc of Cauthess before triggering Chapter 4.',
@@ -688,7 +688,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     chapterStart: 'Chapter 8',
     questCount: 1,
     keyRewards: 'Cup Noodles (#103) quest completion + route-exclusive Bestiary foe',
-    cutoffNote: '3 mutually exclusive choices (Meat → Rogue Behemoth Lv. 35, Egg → Glimmering Zu Egg, Shrimp → Rogue Karlabos Lv. 40). Pick Meat or Shrimp for Bestiary; 100% Bestiary needs Chapter Select for the other.',
+    cutoffNote: 'You can only pick one of three routes: Meat (Lv. 35 Rogue Behemoth), Egg (Glimmering Zu Egg), or Shrimp (Lv. 40 Rogue Karlabos). Pick Meat or Shrimp for a unique Bestiary entry; filling both requires replaying the chapter later.',
     recoveryStatus: 'chapter-select',
     walkthroughSummary:
       'Available in Lestallum during Chapter 8. Choose Meat (Rogue Behemoth) or Shrimp (Rogue Karlabos)—Egg skips a unique Bestiary entry—then camp once with your chosen ingredient (Behemoth Round / Zu Egg / Karlabos Carapace) to upgrade base Cup Noodles permanently into Cup Noodles (real taste) (+80 STR, +500 HP, +20% EXP).',
@@ -715,7 +715,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     chain: 'Adventurer from Another World (FFXIV Garuda Crossover)',
     giver: 'Y’jhimei (Cauthess Rest Area)',
     region: 'Duscae',
-    chapterStart: 'Chapter 5+ (after meeting Umbra)',
+    chapterStart: 'Chapter 5+ (after the first Runestone scene)',
     questCount: 1,
     keyRewards: 'All 4 auto-crit Vortex Weapons (Gaze, Pain, Plumes, Abandon of the Vortex) + Garuda Summon!',
     walkthroughSummary:

@@ -259,8 +259,8 @@ export interface BestiaryEntry {
   spoilerSafeName?: string;
   category: FfxvBestiaryCategory;
   region: EosRegion;
-  level: string;
-  hp: string;
+  level?: string;
+  hp?: string;
   weaknesses: string[];
   resistances: string[];
   drops: string;

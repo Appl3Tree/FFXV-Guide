@@ -88,7 +88,13 @@ export function BossQuickCard({
   );
 }
 
-export function StepPickupChecklist({ pickups }: { pickups: readonly StepPickupCheck[] }) {
+export function StepPickupChecklist({
+  pickups,
+  chapter,
+}: {
+  pickups: readonly StepPickupCheck[];
+  chapter?: number;
+}) {
   const { state } = useGuideProgress();
   const { companion, setPickupChecked } = useCompanionState();
   const spoilerSafe = state.preferences.spoilerSafe;
@@ -125,7 +131,7 @@ export function StepPickupChecklist({ pickups }: { pickups: readonly StepPickupC
                 compact
               />
             </div>
-            <RecoveryBadge status={item.recoveryStatus} compact />
+            <RecoveryBadge status={item.recoveryStatus} chapter={chapter} compact />
           </li>
         ))}
       </ul>
@@ -136,9 +142,11 @@ export function StepPickupChecklist({ pickups }: { pickups: readonly StepPickupC
 export function BeforeYouLeave({
   id,
   gate,
+  chapter,
 }: {
   id: string;
   gate: CutoffGate;
+  chapter?: number;
 }) {
   const { state, setCheckedMany } = useGuideProgress();
   const { companion, setPickupChecked } = useCompanionState();
@@ -182,13 +190,16 @@ export function BeforeYouLeave({
       ? 'xv-milepost-crimson'
       : 'xv-milepost-astral';
 
+  const umbraUnlocked = chapter === undefined || chapter >= 9;
+  const cleanupWord = umbraUnlocked ? 'Umbra Cleanup' : 'Optional Cleanup';
+
   const statusText = isSafe
     ? 'Safe to Advance · 0 Remaining'
     : hasLockouts && remainingCleanup.length > 0
-      ? `${remainingLockouts.length} Cutoff · ${remainingCleanup.length} Umbra Cleanup`
+      ? `${remainingLockouts.length} Cutoff · ${remainingCleanup.length} ${cleanupWord}`
       : hasLockouts
-        ? `${remainingLockouts.length} Cutoff ${remainingLockouts.length === 1 ? 'Lockout' : 'Lockouts'} Remaining`
-        : `${remainingCleanup.length} Umbra-Safe Cleanup Remaining`;
+        ? `${remainingLockouts.length} Cutoff ${remainingLockouts.length === 1 ? 'Item' : 'Items'} Left`
+        : `${remainingCleanup.length} ${cleanupWord} Left`;
 
   return (
     <section id={id} className={`${containerTone} space-y-2.5 p-3 sm:p-4`}>
@@ -213,8 +224,8 @@ export function BeforeYouLeave({
             {isSafe
               ? 'Safe to Advance'
               : hasCleanupOnly
-                ? 'Before You Leave — Recoverable Route Cleanup (No Hard Lockouts Left)'
-                : 'Before You Leave — Pre-Cutoff Gate'}
+                ? 'Before You Leave — Optional Route Cleanup (No Cutoffs Left)'
+                : 'Before You Leave — Cutoff Checklist'}
           </span>
         </h4>
         <span ref={statusRef} tabIndex={-1} role="status" className={`xv-milepost ${statusBadgeTone}`}>
@@ -235,7 +246,9 @@ export function BeforeYouLeave({
       {remainingLockouts.length > 0 && (
         <div className="space-y-1.5">
           <p className="font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
-            Must Grab Before Cutoff (Permanent / Chapter-Select Reset Risk)
+            {chapter !== undefined && chapter < 15
+              ? 'Must Grab Before Moving On (Permanent or Chapter Cutoff)'
+              : 'Must Grab Before Cutoff (Permanent / Chapter Select Reset Risk)'}
           </p>
           <ul className="divide-y divide-[var(--border-subtle)] rounded-[2px] border border-[var(--accent-crimson)] bg-[var(--bg-surface)] px-2.5">
             {remainingLockouts.map((item) => (
@@ -251,7 +264,7 @@ export function BeforeYouLeave({
                     compact
                   />
                 </div>
-                <RecoveryBadge status={item.recoveryStatus} compact />
+                <RecoveryBadge status={item.recoveryStatus} chapter={chapter} compact />
               </li>
             ))}
           </ul>
@@ -261,7 +274,9 @@ export function BeforeYouLeave({
       {remainingCleanup.length > 0 && (
         <div className="space-y-1.5">
           <p className="font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--accent-astral-strong)]">
-            Remaining Route Pickups &amp; Milestones (Recoverable Later via Umbra — Zero Reset)
+            {umbraUnlocked
+              ? 'Remaining Optional Pickups & Milestones (Recoverable Later via Umbra — Zero Reset)'
+              : 'Remaining Optional Pickups & Milestones (You Can Return for These Later)'}
           </p>
           <ul className="divide-y divide-[var(--border-subtle)] rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5">
             {remainingCleanup.map((item) => (
@@ -277,7 +292,7 @@ export function BeforeYouLeave({
                     compact
                   />
                 </div>
-                <RecoveryBadge status={item.recoveryStatus} compact />
+                <RecoveryBadge status={item.recoveryStatus} chapter={chapter} compact />
               </li>
             ))}
           </ul>
@@ -287,8 +302,8 @@ export function BeforeYouLeave({
       {isSafe && (
         <p className="text-xs font-medium text-[var(--accent-emerald-strong)]">
           {totalCount > 0
-            ? `All ${totalCount}/${totalCount} active-mode checks cleared — Safe to Advance!`
-            : 'No missables at this transition — Safe to Advance!'}
+            ? `All ${totalCount}/${totalCount} checklist items cleared — Safe to Advance!`
+            : 'No missables at this point — Safe to Advance!'}
         </p>
       )}
     </section>

@@ -32,7 +32,6 @@ export const UMBRA_AND_CHAPTER_SELECT_GUIDE: Record<
       'Unlocks in Chapter 9 after meeting Gentiana at The Leville hotel in Altissia.',
       'Last story Umbra stop before the finale is inside the parked train sleeping car at Tenebrae Station (Chapter 12) and the dormitories in Chapter 13/14.',
       'ONE-WAY CORRIDOR: Umbra CANNOT return to Chapters 10, 11, 12, or 13 (Cartanica, Express Train, Tenebrae, or Zegnautus Keep)! Grab every missable Datalog, quest, and enemy in one sweep.',
-      'In Chapter 15 Postgame, Umbra lets you freely jump between Past Lucis, Past Altissia, and Present Insomnia (including Omega) with zero progress loss.',
     ],
     warning:
       'Camping in Past Lucis via Umbra does NOT teach the missable Chilled Food Tin recipe—you must camp in the PRESENT during Chapter 10 (Plantagh Haven) or Chapter 14 (Lachyrte Haven).',
@@ -46,6 +45,7 @@ export const UMBRA_AND_CHAPTER_SELECT_GUIDE: Record<
     bullets: [
       'KEEPS: Character Levels, EXP, Gil, Inventory, Weapons, Accessories, Royal Arms, Ascension Grid, Skills (Lv. 10), Recipes, Fish Log, Datalog Archives, and Bestiary records.',
       'RESETS COMPLETELY: ALL Side Quests, ALL 102 Hunts & Hunter Rank (back to Rank 1!), dungeon completion flags, map fog & parking spots, Regalia Type-D/Type-F unlocks, chapter-gated item pickups, and Ezma’s Sealbreaker’s Key! (Note: non-transformative Regalia mods, Engine Blade, and Drain Lance auto-carry/re-add; Umbra & Royal Vessel are unavailable unless selecting Ch. 9+, and Umbra stays locked during story lockouts in Ch. 11, late Ch. 12, most of Ch. 13, and early Ch. 14.)',
+      'For ordinary postgame travel, call Umbra instead. You can revisit Past Lucis, Past Altissia, or Present Insomnia (including Omega) without losing progress.',
       'Safe workflow: Save your finished Chapter 15 run into TWO separate manual save slots BEFORE ever launching Chapter Select, or wait until you finish Hunts/Menace first.',
     ],
     warning:
@@ -58,7 +58,7 @@ export const UMBRA_AND_CHAPTER_SELECT_GUIDE: Record<
     summary:
       'Cindy upgrades the Regalia twice into full transformation forms in Royal / Windows Edition, culminating in airship flight required to reach Pitioss Ruins.',
     bullets: [
-      'Regalia Type-D (Off-Road): Unlocks in Chapter 8 in Royal / Windows Edition via Cindy’s Into Uncharted Territory quest (collect 4 off-road tires; pre-Royal Patch 1.12 unlocked it in Ch. 3). Required for Speed Daemon’s 3 cross-country races.',
+      'For the off-road Regalia Type-D in Royal or Windows Edition, check the garage plans at Hammerhead in Chapter 8 and bring four tires back to Cindy. In the older base game with patch 1.12, ask Cindy to fit it from Chapter 3 instead. You need the Type-D for the three Speed Daemon races.',
       'Regalia Type-F (Airship): Unlocks in Chapter 15 after Cindy’s 5 quests + 3 Imperial stronghold parts: Warped Wings (Ch. 5 Aracheole), Unstable Stabilizer (Ch. 6 Fort Vaullerey), and Strange Engine (Formouth Garrison).',
       'Type-F carries infinite fuel automatically (making Totomostro’s 3.6M-medal Magitek Generator optional).',
     ],
@@ -68,7 +68,7 @@ export const UMBRA_AND_CHAPTER_SELECT_GUIDE: Record<
   pitioss: {
     id: 'pitioss',
     label: 'Pitioss Ruins Protocol',
-    headline: 'Solo Nighttime Platforming Gauntlet → Black Hood',
+    headline: 'Solo Nighttime Platforming Dungeon for Black Hood',
     summary:
       'Hidden behind the Rock of Ravatogh lies Eos’s only combat-free 3D platforming labyrinth, accessible exclusively by landing the Regalia Type-F on the tiny Hulldagh Pike dirt runway.',
     bullets: [
@@ -144,7 +144,7 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
     chapter: 13,
     title: 'Ch. 13 Noctis Route vs. Verse 2 + 17 Datalogs',
     cutoffPoint: 'Hangar Fall & Touching the Crystal',
-    summary: 'Stay on Noctis’s route (play Verse 2 from Main Menu → Special later!) to sweep Haywire Axeman, Hangar Coin, and all 17 Datalogs.',
+    summary: 'Stay on Noctis’s route (play Verse 2 later from Main Menu, Special) to collect Haywire Axeman, the Hangar Coin, and all 17 Datalogs.',
     recoveryStatus: 'chapter-select',
   },
   {
@@ -197,8 +197,8 @@ export const CHAPTER_META: ChapterMetaEntry[] = [
     safeTitle: 'The Open World — Duscae & Cleigne',
     realTitle: 'The Open World — Duscae & Cleigne',
     regions: 'Duscae & Cleigne (Wiz Post, Lestallum, Glacial Grotto)',
-    summary: 'Unlock Chocobos, finish Pilgrimage & Photo Op: Disc before the hard cutoff, forge Ultima Blade early, and unlock Armiger.',
-    cutoffWarning: 'HARD CUTOFF BEFORE FOLLOWING THE CHANCELLOR: Complete Pilgrimage & Photo Op: Disc before ending Chapter 3! (A Flower for Iris stays available through Ch. 15 via Umbra.)',
+    summary: 'Unlock Chocobos, finish Pilgrimage & Photo Op: Disc before the cutoff, forge Ultima Blade early, and unlock Armiger.',
+    cutoffWarning: 'CUTOFF BEFORE FOLLOWING THE CHANCELLOR: Complete Pilgrimage and Photo Op: Disc before ending Chapter 3. (A Flower for Iris stays available from Ch. 3–15.)',
     umbraStatus: 'open-lucis',
     stepCount: 5,
     stepIds: ['ch03-01', 'ch03-02', 'ch03-03', 'ch03-04', 'ch03-05'],
@@ -222,7 +222,7 @@ export const CHAPTER_META: ChapterMetaEntry[] = [
     safeTitle: 'Dark Clouds — Storms Over Duscae',
     realTitle: 'Dark Clouds — Storms Over Duscae',
     regions: 'Duscae (Fociaugh Hollow & Aracheole Stronghold)',
-    summary: 'Meet Umbra (unlocking FFXIV Garuda & Terra Wars crossovers), clear Fociaugh Hollow, and reclaim the Regalia + Warped Wings.',
+    summary: 'Visit Ramuh’s Runestones (unlocking two crossover quests), clear Fociaugh Hollow, and reclaim the Regalia and Warped Wings.',
     umbraStatus: 'open-lucis',
     stepCount: 4,
     stepIds: ['ch05-01', 'ch05-02', 'ch05-03', 'ch05-04'],

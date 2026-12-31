@@ -95,9 +95,9 @@ const NAV_SECTIONS: readonly NavSection[] = [
   },
   {
     id: 'arms-menace',
-    label: 'Royal Arms & Menace',
-    shortLabel: 'Arms & Menace',
-    hint: 'Track all 13 Royal Tombs, 8 Menace depths, and Pitioss Ruins.',
+    label: 'Royal Arms & Endgame',
+    shortLabel: 'Arms & Endgame',
+    hint: 'Track all 13 Royal Tombs, 8 postgame sealed dungeons, and Pitioss Ruins.',
     icon: RoyalArmIcon,
   },
   {
@@ -111,7 +111,7 @@ const NAV_SECTIONS: readonly NavSection[] = [
     id: 'recipes-fishing',
     label: 'Recipes & Fishing',
     shortLabel: 'Meals & Fish',
-    hint: 'Complete Ignis’s recipe ledger, Noctis’s fishing log, and skills.',
+    hint: 'Complete Ignis’s recipe list, Noctis’s fishing log, and party skills.',
     icon: CampfireLadleIcon,
   },
   {
@@ -872,37 +872,39 @@ export default function App() {
                 })}
               </nav>
 
-              {/* ARMIGER 13-ROYAL-ARMS GLYPH STRIP (Directly inspired by FFXV Main Menu) */}
-              <div className="border-t border-[var(--border-hairline)] px-4 py-3">
-                <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-[0.22em]">
-                  <span className="font-sans font-light text-[var(--accent-gold-strong)]">
-                    Armiger
-                  </span>
-                  <span className="font-mono font-medium tabular-nums text-[var(--text-secondary)]">
-                    {summary.royalArmsDone}/13
-                  </span>
+              {/* ROYAL ARMS 13-SLOT GLYPH STRIP (Shown once Royal Arms unlock in Chapter 2+) */}
+              {activeChapter >= 2 && (
+                <div className="border-t border-[var(--border-hairline)] px-4 py-3">
+                  <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-[0.22em]">
+                    <span className="font-sans font-light text-[var(--accent-gold-strong)]">
+                      Royal Arms
+                    </span>
+                    <span className="font-mono font-medium tabular-nums text-[var(--text-secondary)]">
+                      {summary.royalArmsDone}/13
+                    </span>
+                  </div>
+                  <div
+                    aria-label={`Royal Arms collected: ${summary.royalArmsDone} of 13`}
+                    className="grid grid-cols-[repeat(13,minmax(0,1fr))] gap-1"
+                  >
+                    {ALL_ROYAL_ARM_IDS.map((armId, idx) => {
+                      const collected = Object.prototype.hasOwnProperty.call(state.checked, armId);
+                      return (
+                        <span
+                          key={armId}
+                          title={`Royal Arm #${idx + 1}${collected ? ' (Collected)' : ''}`}
+                          aria-hidden="true"
+                          className={`h-3.5 rounded-[1px] border transition-colors ${
+                            collected
+                              ? 'border-[var(--accent-astral-strong)] bg-[var(--accent-astral)]'
+                              : 'border-[var(--border-hairline)] bg-[var(--bg-inset)]'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
                 </div>
-                <div
-                  aria-label={`Armiger Royal Arms collected: ${summary.royalArmsDone} of 13`}
-                  className="grid grid-cols-[repeat(13,minmax(0,1fr))] gap-1"
-                >
-                  {ALL_ROYAL_ARM_IDS.map((armId, idx) => {
-                    const collected = Object.prototype.hasOwnProperty.call(state.checked, armId);
-                    return (
-                      <span
-                        key={armId}
-                        title={`Royal Arm #${idx + 1}${collected ? ' (Collected)' : ''}`}
-                        aria-hidden="true"
-                        className={`h-3.5 rounded-[1px] border transition-colors ${
-                          collected
-                            ? 'border-[var(--accent-astral-strong)] bg-[var(--accent-astral)]'
-                            : 'border-[var(--border-hairline)] bg-[var(--bg-inset)]'
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
+              )}
 
               {/* Collapsible Secondary Progress Summary (Mode / ODO / Menace / Hunts) */}
               <details className="group border-t border-[var(--border-hairline)] px-4 py-2.5">
@@ -930,17 +932,19 @@ export default function App() {
                       {modeProgress.overallPercent}% ({modeProgress.overallDone}/{modeProgress.overallTotal})
                     </span>
                   </div>
+                  {activeChapter >= 15 && (
+                    <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
+                      <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                        MENACE
+                      </span>
+                      <span className="px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
+                        {summary.menaceDone} / 8
+                      </span>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
                     <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                      MENACE
-                    </span>
-                    <span className="px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
-                      {summary.menaceDone} / 8
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between border border-[var(--border-hairline)] bg-[var(--bg-inset)]">
-                    <span className="bg-[var(--bg-elevated)] px-2 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                      HUNTS/SQ
+                      HUNTS &amp; QUESTS
                     </span>
                     <span className="px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-[var(--text-secondary)]">
                       {summary.huntsDone + summary.questsDone}/
@@ -1157,27 +1161,31 @@ export default function App() {
                 })}
               </nav>
 
-              {/* Compact Telemetry Summary */}
-              <div className="grid grid-cols-3 gap-1.5 border-y border-[var(--border-hairline)] py-3 text-center font-mono text-xs font-medium tabular-nums">
+              {/* Compact Progress Summary */}
+              <div className="flex items-center justify-around gap-1.5 border-y border-[var(--border-hairline)] py-3 text-center font-mono text-xs font-medium tabular-nums">
+                {activeChapter >= 2 && (
+                  <div>
+                    <span className="block font-sans text-[10px] font-light uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                      Arms
+                    </span>
+                    <span className="text-[var(--accent-gold-strong)]">
+                      {summary.royalArmsDone}/13
+                    </span>
+                  </div>
+                )}
+                {activeChapter >= 15 && (
+                  <div>
+                    <span className="block font-sans text-[10px] font-light uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                      Menace
+                    </span>
+                    <span className="text-[var(--accent-astral-strong)]">
+                      {summary.menaceDone}/8
+                    </span>
+                  </div>
+                )}
                 <div>
                   <span className="block font-sans text-[10px] font-light uppercase tracking-[0.16em] text-[var(--text-muted)]">
-                    Arms
-                  </span>
-                  <span className="text-[var(--accent-gold-strong)]">
-                    {summary.royalArmsDone}/13
-                  </span>
-                </div>
-                <div>
-                  <span className="block font-sans text-[10px] font-light uppercase tracking-[0.16em] text-[var(--text-muted)]">
-                    Menace
-                  </span>
-                  <span className="text-[var(--accent-astral-strong)]">
-                    {summary.menaceDone}/8
-                  </span>
-                </div>
-                <div>
-                  <span className="block font-sans text-[10px] font-light uppercase tracking-[0.16em] text-[var(--text-muted)]">
-                    Hunts/SQ
+                    Hunts &amp; Quests
                   </span>
                   <span className="text-[var(--text-primary)]">
                     {summary.huntsDone + summary.questsDone}/

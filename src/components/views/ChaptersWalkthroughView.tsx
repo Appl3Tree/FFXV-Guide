@@ -217,8 +217,12 @@ function getIntelButtonMeta(
     const displayName = spoilerSafe
       ? cleanSpoilerText(enemy.spoilerSafeName ?? enemy.name, true)
       : enemy.name;
+    const stats: string[] = [];
+    if (enemy.level) stats.push(`Lv. ${enemy.level}`);
+    if (enemy.hp) stats.push(`${enemy.hp} HP`);
+    const statSuffix = stats.length > 0 ? ` (${stats.join(' · ')})` : '';
     return {
-      label: `Enemy Intel: ${displayName} (Lv. ${enemy.level} · ${enemy.hp} HP)`,
+      label: `Enemy Info: ${displayName}${statSuffix}`,
       accentClasses: 'text-[var(--accent-crimson-strong)]',
       icon: 'enemy',
     };
@@ -290,14 +294,15 @@ function getStepKindBadge(kind: ChapterStepKind): { label: string; classes: stri
 }
 
 function getUmbraStatusBanner(
+  chapterNumber: number,
   status: 'locked' | 'open-lucis' | 'one-way-corridor' | 'full-postgame',
-): { label: string; classes: string } {
+): { label: string; classes: string } | null {
+  if (chapterNumber < 9) {
+    return null;
+  }
   switch (status) {
     case 'locked':
-      return {
-        label: 'Early Lucis · Umbra Locked Until Ch. 9',
-        classes: 'xv-milepost-neutral',
-      };
+      return null;
     case 'open-lucis':
       return {
         label: 'Open Eos · Safe Umbra Return Available',
@@ -365,19 +370,25 @@ function InlineEnemyDossierBody({
         </div>
 
         <div className="flex items-start gap-2">
-          <div className="text-right font-mono tabular-nums">
-            <span className="block text-xs font-semibold text-[var(--accent-gold-strong)] sm:text-sm">
-              Lv. {enemy.level}
-            </span>
-            <span className="block text-xs font-medium text-[var(--text-secondary)]">
-              {enemy.hp} HP
-            </span>
-          </div>
+          {(enemy.level || enemy.hp) && (
+            <div className="text-right font-mono tabular-nums">
+              {enemy.level && (
+                <span className="block text-xs font-semibold text-[var(--accent-gold-strong)] sm:text-sm">
+                  Lv. {enemy.level}
+                </span>
+              )}
+              {enemy.hp && (
+                <span className="block text-xs font-medium text-[var(--text-secondary)]">
+                  {enemy.hp} HP
+                </span>
+              )}
+            </div>
+          )}
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              aria-label={`Collapse ${displayName} enemy dossier`}
+              aria-label={`Collapse ${displayName} enemy details`}
               className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -485,7 +496,11 @@ function NestedBossToggle({
   const displayName = spoilerSafe
     ? cleanSpoilerText(enemy.spoilerSafeName ?? enemy.name, true)
     : enemy.name;
-  const subPanelId = `subdossier-${toggleKey.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+  const subPanelId = `subdetails-${toggleKey.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+  const statParts: string[] = [];
+  if (enemy.level) statParts.push(`Lv. ${enemy.level}`);
+  if (enemy.hp) statParts.push(`${enemy.hp} HP`);
+  const statSuffix = statParts.length > 0 ? ` (${statParts.join(' · ')})` : '';
 
   return (
     <div className="border-t border-[var(--border-subtle)] pt-2.5">
@@ -502,7 +517,7 @@ function NestedBossToggle({
       >
         <Swords className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>
-          Boss Intel: {displayName} (Lv. {enemy.level} · {enemy.hp} HP)
+          Boss Info: {displayName}{statSuffix}
         </span>
         {isOpen ? (
           <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -556,7 +571,7 @@ function InlineDossierCard({
       <div
         id={panelId}
         role="region"
-        aria-label={`Enemy dossier for ${
+        aria-label={`Enemy details for ${
           spoilerSafe ? cleanSpoilerText(enemy.spoilerSafeName ?? enemy.name, true) : enemy.name
         }`}
         className="xv-folio-elevated xv-folio-crimson p-3.5"
@@ -574,7 +589,7 @@ function InlineDossierCard({
       <div
         id={panelId}
         role="region"
-        aria-label={`Royal Arm dossier for ${armName}`}
+        aria-label={`Royal Arm details for ${armName}`}
         className="xv-folio-elevated space-y-2 border-l-4 border-l-[var(--accent-gold)] p-3.5"
       >
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
@@ -598,7 +613,7 @@ function InlineDossierCard({
             <button
               type="button"
               onClick={onClose}
-              aria-label={`Collapse ${armName} dossier`}
+              aria-label={`Collapse ${armName} details`}
               className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -649,7 +664,7 @@ function InlineDossierCard({
       <div
         id={panelId}
         role="region"
-        aria-label={`Menace dungeon dossier for ${menaceName}`}
+        aria-label={`Menace dungeon guide for ${menaceName}`}
         className="xv-folio-elevated space-y-2.5 border-l-4 border-l-[var(--accent-gold)] p-3.5"
       >
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
@@ -670,7 +685,7 @@ function InlineDossierCard({
           <button
             type="button"
             onClick={onClose}
-            aria-label={`Collapse ${menaceName} dossier`}
+            aria-label={`Collapse ${menaceName} guide`}
             className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -921,7 +936,7 @@ function InlineDossierCard({
       <div
         id={panelId}
         role="region"
-        aria-label={`Datalog pickup dossier for ${logTitle}`}
+        aria-label={`Datalog pickup details for ${logTitle}`}
         className={`xv-folio-elevated space-y-2 p-3.5 ${
           log.missable ? 'xv-folio-crimson' : 'xv-folio-astral'
         }`}
@@ -949,7 +964,7 @@ function InlineDossierCard({
           <button
             type="button"
             onClick={onClose}
-            aria-label={`Collapse ${logTitle} dossier`}
+            aria-label={`Collapse ${logTitle} details`}
             className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -972,7 +987,7 @@ function InlineDossierCard({
       <div
         id={panelId}
         role="region"
-        aria-label={`Recipe dossier for ${recipeName}`}
+        aria-label={`Recipe details for ${recipeName}`}
         className={`xv-folio-elevated space-y-2 p-3.5 ${
           recipe.missable ? 'xv-folio-crimson' : ''
         }`}
@@ -997,7 +1012,7 @@ function InlineDossierCard({
           <button
             type="button"
             onClick={onClose}
-            aria-label={`Collapse ${recipeName} dossier`}
+            aria-label={`Collapse ${recipeName} details`}
             className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1032,7 +1047,7 @@ function InlineDossierCard({
       <div
         id={panelId}
         role="region"
-        aria-label={`Fishing dossier for ${fishName}`}
+        aria-label={`Fishing details for ${fishName}`}
         className="xv-folio-elevated xv-folio-astral space-y-2 p-3.5"
       >
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
@@ -1052,7 +1067,7 @@ function InlineDossierCard({
           <button
             type="button"
             onClick={onClose}
-            aria-label={`Collapse ${fishName} dossier`}
+            aria-label={`Collapse ${fishName} details`}
             className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1089,7 +1104,7 @@ function InlineDossierCard({
       <div
         id={panelId}
         role="region"
-        aria-label={`DLC episode dossier for ${dlcTitle}`}
+        aria-label={`DLC episode guide for ${dlcTitle}`}
         className="xv-folio-elevated space-y-2 border-l-4 border-l-[var(--accent-gold)] p-3.5"
       >
         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
@@ -1110,7 +1125,7 @@ function InlineDossierCard({
           <button
             type="button"
             onClick={onClose}
-            aria-label={`Collapse ${dlcTitle} dossier`}
+            aria-label={`Collapse ${dlcTitle} guide`}
             className="xv-btn-ghost xv-touch-target inline-flex items-center justify-center p-1.5 text-[var(--text-secondary)]"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1393,7 +1408,8 @@ export function ChaptersWalkthroughView({
           ? 'Screen wake lock is unavailable. You can switch it off and try again.'
           : '';
 
-  const umbraBanner = getUmbraStatusBanner(chapter.umbraStatus);
+  const canShowTravelMap = chapter.chapter >= 9;
+  const umbraBanner = getUmbraStatusBanner(chapter.chapter, chapter.umbraStatus);
 
   const chapterTitle = spoilerSafe
     ? cleanSpoilerText(chapter.safeTitle, true)
@@ -1446,23 +1462,25 @@ export function ChaptersWalkthroughView({
               <span>Keep Screen Awake</span>
             </button>
 
-            <button
-              type="button"
-              aria-expanded={showFlowSvg}
-              onClick={() => setShowFlowSvg((prev) => !prev)}
-              className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
-            >
-              <MapIcon
-                className="h-3.5 w-3.5 text-[var(--accent-gold-strong)]"
-                aria-hidden="true"
-              />
-              <span>Umbra &amp; Cutoff Flow Map</span>
-              {showFlowSvg ? (
-                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-            </button>
+            {canShowTravelMap && (
+              <button
+                type="button"
+                aria-expanded={showFlowSvg}
+                onClick={() => setShowFlowSvg((prev) => !prev)}
+                className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
+              >
+                <MapIcon
+                  className="h-3.5 w-3.5 text-[var(--accent-gold-strong)]"
+                  aria-hidden="true"
+                />
+                <span>Umbra &amp; Cutoff Flow Map</span>
+                {showFlowSvg ? (
+                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+            )}
 
             {!focusMode && (
               <button
@@ -1536,10 +1554,14 @@ export function ChaptersWalkthroughView({
               >
                 {nextCutoff.kind === 'lockout'
                   ? `${nextCutoff.chapter < chapter.chapter ? 'Earlier' : 'Next'} Missable Cutoff (${nextCutoff.chapterCode}):`
-                  : `Next Umbra Cleanup Gate (${nextCutoff.chapterCode}):`}
+                  : chapter.chapter >= 9
+                    ? `Next Umbra Cleanup Gate (${nextCutoff.chapterCode}):`
+                    : `Next Optional Cleanup Gate (${nextCutoff.chapterCode}):`}
               </span>
               <span role="status" className="font-semibold text-[var(--text-primary)]">
-                <SpoilerText text={nextCutoff.gateTitle} /> · {nextCutoff.remainingCount} remaining
+                {nextCutoff.chapter > chapter.chapter
+                  ? 'See the chapter checklist'
+                  : <SpoilerText text={nextCutoff.gateTitle} />} · {nextCutoff.remainingCount} remaining
               </span>
               <span
                 className={`xv-milepost ${
@@ -1550,7 +1572,9 @@ export function ChaptersWalkthroughView({
                   ? `${nextCutoff.lockoutCount} Cutoff · ${nextCutoff.cleanupCount} Cleanup`
                   : nextCutoff.kind === 'lockout' ? 'Chapter Cutoff' : 'Route Cleanup'}
               </span>
-              {nextCutoff.recoveryStatus && <RecoveryBadge status={nextCutoff.recoveryStatus} />}
+              {nextCutoff.recoveryStatus && (
+                <RecoveryBadge status={nextCutoff.recoveryStatus} chapter={chapter.chapter} />
+              )}
             </div>
             <button
               type="button"
@@ -1627,9 +1651,9 @@ export function ChaptersWalkthroughView({
           })}
         </div>
 
-        {showFlowSvg && (
+        {canShowTravelMap && showFlowSvg && (
           <div className="mt-4">
-            <ChapterPonrFlowSvg />
+            <ChapterPonrFlowSvg chapter={chapter.chapter} />
           </div>
         )}
       </section>
@@ -1652,9 +1676,11 @@ export function ChaptersWalkthroughView({
                 <span className="xv-milepost xv-milepost-gold">
                   {chapter.chapterCode}
                 </span>
-                <span className={`xv-milepost ${umbraBanner.classes}`}>
-                  {umbraBanner.label}
-                </span>
+                {umbraBanner && (
+                  <span className={`xv-milepost ${umbraBanner.classes}`}>
+                    {umbraBanner.label}
+                  </span>
+                )}
                 {focusMode && (
                   <span className="xv-milepost xv-milepost-astral">
                     Focus · Step {focusedIndex + 1}/{focusPool.length}
@@ -1734,7 +1760,11 @@ export function ChaptersWalkthroughView({
                 <div key={step.id} className="space-y-3">
                   {/* Live "Before You Leave / Safe to Advance?" Pre-Step Cutoff Gate */}
                   {step.beforeGate && (
-                    <BeforeYouLeave id={`${step.id}-before-gate`} gate={step.beforeGate} />
+                    <BeforeYouLeave
+                      id={`${step.id}-before-gate`}
+                      gate={step.beforeGate}
+                      chapter={chapter.chapter}
+                    />
                   )}
 
                   <article
@@ -1756,7 +1786,9 @@ export function ChaptersWalkthroughView({
                           <span className="xv-milepost xv-milepost-neutral">
                             {step.region}
                           </span>
-                          {step.recoveryStatus && <RecoveryBadge status={step.recoveryStatus} />}
+                          {step.recoveryStatus && (
+                            <RecoveryBadge status={step.recoveryStatus} chapter={chapter.chapter} />
+                          )}
                         </div>
                         <XvCheckbox
                           checked={stepDone}
@@ -1973,14 +2005,14 @@ export function ChaptersWalkthroughView({
 
                   {/* Inline Checkable Route Pickups & Missable Checks */}
                   {step.pickupChecks && step.pickupChecks.length > 0 && (
-                    <StepPickupChecklist pickups={step.pickupChecks} />
+                    <StepPickupChecklist pickups={step.pickupChecks} chapter={chapter.chapter} />
                   )}
 
-                  {/* Inline checkIds sub-pills with in-place collapsible dossier toggles (ZERO redirects) */}
+                  {/* Inline checkIds sub-pills with in-place collapsible detail toggles (ZERO redirects) */}
                   {checkIds.length > 0 && (
                     <div className="mt-3 space-y-2">
                       <p className="font-hud text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                        Linked Trackable Checkoffs — Expand Chevron for Inline Briefing
+                        Linked Checklist Items — Click Arrow for Details
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {checkIds.map((cid) => {
@@ -1989,7 +2021,7 @@ export function ChaptersWalkthroughView({
                           const canExpand = hasInlineDossier(cid);
                           const dossierKey = `${step.id}::${cid}`;
                           const isOpen = Boolean(expandedDossiers[dossierKey]);
-                          const panelId = `dossier-${step.id}-${cid}`;
+                          const panelId = `details-${step.id}-${cid}`;
 
                           return (
                             <div
@@ -2050,7 +2082,7 @@ export function ChaptersWalkthroughView({
                             <InlineDossierCard
                               key={cid}
                               id={cid}
-                              panelId={`dossier-${step.id}-${cid}`}
+                              panelId={`details-${step.id}-${cid}`}
                               stepId={step.id}
                               stepIntelIdSet={intelIdSet}
                               spoilerSafe={spoilerSafe}
@@ -2073,7 +2105,7 @@ export function ChaptersWalkthroughView({
                           if (!meta) return null;
                           const dossierKey = `${step.id}::${iid}`;
                           const isOpen = Boolean(expandedDossiers[dossierKey]);
-                          const panelId = `dossier-${step.id}-${iid}`;
+                          const panelId = `details-${step.id}-${iid}`;
 
                           return (
                             <button
@@ -2120,7 +2152,7 @@ export function ChaptersWalkthroughView({
                             <InlineDossierCard
                               key={iid}
                               id={iid}
-                              panelId={`dossier-${step.id}-${iid}`}
+                              panelId={`details-${step.id}-${iid}`}
                               stepId={step.id}
                               stepIntelIdSet={intelIdSet}
                               spoilerSafe={spoilerSafe}
@@ -2137,7 +2169,11 @@ export function ChaptersWalkthroughView({
 
                   {/* Live "Before You Leave / Safe to Advance?" Post-Step Cutoff Gate */}
                   {step.afterGate && (
-                    <BeforeYouLeave id={`${step.id}-after-gate`} gate={step.afterGate} />
+                    <BeforeYouLeave
+                      id={`${step.id}-after-gate`}
+                      gate={step.afterGate}
+                      chapter={chapter.chapter}
+                    />
                   )}
                 </div>
               );

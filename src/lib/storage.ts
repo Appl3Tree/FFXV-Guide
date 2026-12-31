@@ -682,3 +682,4 @@ export function parseAndValidateBackupJson(
     preferences: sanitizePreferences(parsed.preferences),
   };
 }
+

@@ -12,7 +12,7 @@ interface ScratchpadBoxProps {
 export function ScratchpadBox({
   noteKey,
   label,
-  placeholder = 'Jot down Cid materials needed, target hunts, Menace camp checkpoints, or remaining collectibles…',
+  placeholder = 'Jot down Cid upgrade materials, target hunts, camp checkpoints, or remaining collectibles…',
 }: ScratchpadBoxProps) {
   const { state, setNote, authGeneration, getAuthGeneration } = useGuideProgress();
   const savedText = state.notes[noteKey] ?? '';

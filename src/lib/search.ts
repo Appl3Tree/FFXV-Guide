@@ -217,17 +217,21 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     });
   }
 
-  // 8. All 69 Bestiary Entries
+  // 8. Bestiary Entries
   for (const enemy of FFXV_BESTIARY) {
     const enemyName = spoilerSafe ? enemy.spoilerSafeName ?? enemy.name : enemy.name;
+    const statParts: string[] = [];
+    if (enemy.level) statParts.push(`Lv. ${enemy.level}`);
+    if (enemy.hp) statParts.push(`${enemy.hp} HP`);
+    const statLabel = statParts.length > 0 ? ` (${statParts.join(', ')})` : '';
     pushItem({
       id: `search-${enemy.id}`,
       title: enemyName,
-      subtitle: `${enemy.category} (Lv. ${enemy.level}, ${enemy.hp} HP) · Weak: ${enemy.weaknesses.join(', ')} · ${enemy.location}`,
+      subtitle: `${enemy.category}${statLabel} · Weak: ${enemy.weaknesses.join(', ')} · ${enemy.location}`,
       badge: enemy.category,
       targetView: 'bestiary',
       targetAnchorId: enemy.id,
-      keywords: `bestiary enemy boss almanac ${enemy.category} ${enemy.region} ${enemy.level} ${enemy.hp} ${enemy.weaknesses.join(' ')} ${enemy.resistances.join(' ')} ${enemy.drops} ${enemy.breakDrop ?? ''} ${enemy.location} ${enemy.missableCutoff ?? ''} ${enemy.tactics}`,
+      keywords: `bestiary enemy boss almanac ${enemy.category} ${enemy.region} ${enemy.level ?? ''} ${enemy.hp ?? ''} ${enemy.weaknesses.join(' ')} ${enemy.resistances.join(' ')} ${enemy.drops} ${enemy.breakDrop ?? ''} ${enemy.location} ${enemy.missableCutoff ?? ''} ${enemy.tactics}`,
       tags: enemy.tags,
     });
   }

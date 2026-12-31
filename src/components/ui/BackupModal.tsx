@@ -173,7 +173,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       open={open}
       onClose={onClose}
       title="Backup & Restore Progress"
-      subtitle="Export or restore journal progress. Companion settings and route pickup checks stay on this device."
+      subtitle="Save or load a backup file of your guide progress. Playstyle settings and local pickup checks stay on this device."
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-5">
@@ -200,10 +200,10 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
         {/* Export Section */}
         <section className="space-y-2.5 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
           <h3 className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-gold-strong)]">
-            Export Current Progress
+            Save Backup File
           </h3>
           <p className="text-xs text-[var(--text-secondary)]">
-            Saves all completed steps, Royal Arms, Menace dungeons, notes, platform setting, and
+            Saves all completed steps, Royal Arms, postgame dungeons, notes, platform setting, and
             reviewed cutoffs.
           </p>
           <div className="flex flex-wrap gap-2.5 pt-1">
@@ -213,7 +213,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               className="xv-regal-cta xv-touch-target inline-flex items-center gap-2 px-4 py-2 text-sm"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Backup File</span>
+              <span>Save Backup File</span>
             </button>
             <button
               type="button"
@@ -229,7 +229,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
         {/* Restore Section */}
         <section className="space-y-3 rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
           <h3 className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-astral-strong)]">
-            Restore From Backup
+            Load Backup File
           </h3>
           <div>
             <input

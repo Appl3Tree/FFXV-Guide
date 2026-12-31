@@ -30,7 +30,7 @@ export const PLAYSTYLE_OPTIONS: Readonly<Record<PlaystyleMode, PlaystyleOptionMe
     shortLabel: 'Story / Casual',
     badge: 'Zero Missables',
     summary:
-      'Main Chapters 1–14, every missable & Point of No Return cutoff, and the Ch. 15 dual-save guard. Skips optional dungeons, Menace depths, and postgame grinds.',
+      'Main Chapters 1–14, every missable and Point of No Return cutoff, and the Ch. 15 dual-save guard. Skips optional dungeons and postgame grinds.',
   },
   platinum: {
     id: 'platinum',
@@ -38,7 +38,7 @@ export const PLAYSTYLE_OPTIONS: Readonly<Record<PlaystyleMode, PlaystyleOptionMe
     shortLabel: 'Platinum',
     badge: 'Trophies',
     summary:
-      'Full story + every obtainable Base Platinum, Royal Pack & Story DLC trophy (13 Royal Arms, Type-F, Armiger Unleashed, Adamantoise, Omega, 76/94 Datalogs). Excludes 8 Menace Dungeons, Randolph, and 102-Hunt grinds.',
+      'Full story plus every obtainable Base Platinum, Royal Pack, and Story DLC trophy (all 13 Royal Arms, endgame bosses, and 76 of 94 Datalogs). Skips optional postgame dungeons, legendary weapon hunts, and the full 102-hunt climb.',
   },
   '100%': {
     id: '100%',
@@ -46,7 +46,7 @@ export const PLAYSTYLE_OPTIONS: Readonly<Record<PlaystyleMode, PlaystyleOptionMe
     shortLabel: 'True 100%',
     badge: 'Perfect Eos',
     summary:
-      'The full tracked guide: all 64 steps and the complete route, including Menace, Pitioss, hunting, recipes, fishing, Datalogs, Enemy Almanac and DLC. The ledger measures guide milestones, not your in-game save.',
+      'The complete guide: all 64 steps and every optional detour, including postgame dungeons, all 102 hunts, recipes, fishing, Datalogs, Bestiary, and DLC. This checklist tracks guide milestones, not your in-game save percentage.',
   },
 };
 
@@ -252,7 +252,10 @@ export function getPlaystyleProgress(
   };
 }
 
-export function getRecoveryBadgeMeta(status: RecoveryStatus): {
+export function getRecoveryBadgeMeta(
+  status: RecoveryStatus,
+  chapter?: number,
+): {
   label: string;
   shortLabel: string;
   toneClass: string;
@@ -265,21 +268,33 @@ export function getRecoveryBadgeMeta(status: RecoveryStatus): {
         toneClass: 'xv-milepost-crimson',
       };
     case 'chapter-select':
-      return {
-        label: 'Recoverable via Chapter Select (Resets Hunts/Quests)',
-        shortLabel: 'Chapter Select',
-        toneClass: 'xv-milepost-crimson-soft',
-      };
+      return chapter !== undefined && chapter < 15
+        ? {
+            label: 'Missable — Requires Replaying This Chapter Later (Resets Hunts & Quests)',
+            shortLabel: 'Chapter Cutoff',
+            toneClass: 'xv-milepost-crimson-soft',
+          }
+        : {
+            label: 'Recoverable via Chapter Select (Resets Hunts & Quests)',
+            shortLabel: 'Chapter Select',
+            toneClass: 'xv-milepost-crimson-soft',
+          };
     case 'umbra':
-      return {
-        label: 'Recoverable via Umbra (Zero Reset)',
-        shortLabel: 'Umbra Safe',
-        toneClass: 'xv-milepost-astral',
-      };
+      return chapter !== undefined && chapter < 9
+        ? {
+            label: 'Can Be Revisited Later (No Reset)',
+            shortLabel: 'Revisit Later',
+            toneClass: 'xv-milepost-astral',
+          }
+        : {
+            label: 'Recoverable via Umbra (Zero Reset)',
+            shortLabel: 'Umbra Safe',
+            toneClass: 'xv-milepost-astral',
+          };
     case 'ng-plus':
       return {
         label: 'Recoverable via New Game+',
-        shortLabel: 'NG+ Only',
+        shortLabel: 'New Game+ Only',
         toneClass: 'xv-milepost-gold-soft',
       };
     case 'episode-replay':

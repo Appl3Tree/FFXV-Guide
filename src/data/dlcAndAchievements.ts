@@ -54,7 +54,7 @@ export const PLATFORM_COMRADES_MATRIX: PlatformComradesRow[] = [
     obtainableNow: 88,
     discontinuedCount: 10,
     comradesNote:
-      '98 total trophies (51 Base incl. Platinum + 47 DLC). Base Platinum is 100% obtainable! On current patches, the 10 main-list Comrades trophies are discontinued (only reachable via an old v1.26 patch downgrade); Standalone Comrades has its own separate 16-trophy list.',
+      '98 total trophies (51 Base including Platinum plus 47 DLC). Base Platinum is 100% obtainable! On current updates, the 10 main-list Comrades trophies are discontinued without rolling back to game update 1.26; Standalone Comrades has its own separate 16-trophy list.',
   },
 ];
 
@@ -72,7 +72,7 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
     checklistSummary: [
       'Complete trials on Normal (Shield of the Chosen King) & perform 5 Link-Strikes with Cor (Master and Pupil).',
       'Collect all 48 items (check checkpoints: 19 → 26 → 43 → 48) and uproot all 19 stone columns in one run.',
-      'Clear Cor’s Final Trial (Transcendence) — stay close, parry normal swings, and burn Glaive Arts for i-frames during red shield-break mode.',
+      'Clear Cor’s Final Trial (Transcendence) — stay close, parry normal swings, and use Glaive Arts for brief invincibility during his red shield-break mode.',
       'Score 500,000 (Rugged Attire / No Pain, No Gain) and 1,000,000+ in Score Attack (A New Blademaster).',
     ],
     walkthroughSections: [
@@ -101,8 +101,8 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
         title: 'Score Attack (1,000,000 pts) & Cor’s Final Trial (Transcendence)',
         items: [
           'Timers: 10 min per segment (15 min for Trial 3). No saves, no Cor, no pickups; unused items grant end-of-run bonus. Hold Guard ~1s then release to reliably Parry non-red swings toward a 4.0x multiplier, then open boss phases with 4.0x Rage Dual Master (press Attack on timing prompt after Maelstrom — avoid letting it land the killing blow for max bonus).',
-          'Score Attack pacing: ~50k after Hallway 1 → ~180k after Skeleton room → ~300k after Nergal → ~450k after Enkidu → ~600k+ after Bandersnatch bridge → ~800k entering Humbaba → ~850k+ before Gilgamesh.',
-          'Cor’s Final Trial (fixed 3 Potions + 1 Phoenix Down): hug close range so he stops throwing projectiles, parry normal swings (3-hit counter), and burn Glaive Arts for i-frames during his red shield-break mode. Phase 2 loop: parrying his red-prompt move and mashing/holding Attack can lock Cor into a repeating spin cycle.',
+          'Score Attack pacing benchmarks: aim for about 50,000 after Hallway 1, 180,000 after the Skeleton room, 300,000 after Nergal, 450,000 after Enkidu, 600,000+ after the Bandersnatch bridge, 800,000 entering Humbaba, and 850,000+ before Gilgamesh.',
+          'Cor’s Final Trial (fixed 3 Potions and 1 Phoenix Down): stay close so he stops throwing projectiles, parry normal swings for a 3-hit counter, and trigger Glaive Arts for brief invincibility during his red shield-break mode. In Phase 2, parrying his red-prompt move and holding Attack can lock Cor into a repeating spin cycle.',
         ],
       },
     ],
@@ -175,8 +175,8 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
         title: 'Extra Verse Dialogue Choices (Another Path) & Noctis Friendly Match (A+)',
         items: [
           'Extra Verse (unlocks after clearing the main scenario; also reachable from the pre-final-battle autosave by choosing "Play Along"): Fight the Chancellor for 4 minutes, then pick "Risk Your Life" (up to 2x to chip extra HP at the cost of healing items) or "Sacrifice Your Life" (forced on 3rd prompt, or pick immediately — empowers Ignis for 4 min to unlock Another Path). ("Give Up" triggers the 3rd/Game Over ending.)',
-          'Friendly Match vs. Noctis (A+ Rank — A New Protagonist): Requires 30+ max combo and finishing BEFORE Ravus intervenes at 15:00 real-time (unless Noctis is <20% HP). Phase shifts: 80% (Elemancy + Parry), 50% (Armiger — pop a Tech for i-frames!), 25% (Ring of the Lucii — rush close to interrupt).',
-          'Billboard & Corner Loop: When Noctis warps onto the east billboard, hookshot + QTE for 3,000 damage (once). Run to the SW corner fence by the trailer and land a 30+ Flamebound combo when he hits Stasis; when he leaps onto roofs, hug the south wall plants and fire Stormbound Total Clarity near the 3rd-to-last parking spot, resetting west to recharge.',
+          'Friendly Match vs. Noctis (A+ Rank — A New Protagonist): reach a 30+ max combo and finish before Ravus intervenes at 15:00 real-time (unless Noctis is below 20% HP). Watch for phase shifts at 80% (Elemancy and Parry), 50% (Armiger — use a technique for brief invincibility), and 25% (Ring of the Lucii — rush in close to interrupt).',
+          'Billboard & Corner Loop: when Noctis warps onto the east billboard, hookshot up and clear the button prompt for 3,000 damage (once). Run to the southwest corner fence by the trailer and land a 30+ Flamebound combo when he hits Stasis; when he leaps onto roofs, hug the south wall plants and fire Stormbound Total Clarity near the third-to-last parking spot, then reset west to recharge.',
         ],
       },
     ],
@@ -203,23 +203,23 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
         title: '7 Amplifiers, Safety Helmet & West-Road Daemonification Farm',
         items: [
           '7 Sectors (Insomnia Insurgence): Destroy each amplifier’s 4 manafonts to awaken its Royal Guardian (use your Flame Astral summon to melt Guardians fast). Clearing a sector reveals local map treasures. Buy the Safety Helmet hat (7,500 yen, SW / lower-right rooftop hat shop west of SE amplifier) for durability.',
-          'Daemonification & AP Loop: Strike foes 5 times → Daemonify prompt (or QTE knockdown / Big Phantom / Rising Phantom). After clearing all 7 amplifiers, run north–south along the FAR-WEST ROAD to spawn endless 2–3 Lucian warp-strike squads until you have 100+ Daemonifications and every Descension node (prioritize Spectral Charge + Meteor Strike early, then Rising Phantom + row 3).',
+          'Daemonification & AP Loop: strike enemies 5 times to trigger the Daemonify prompt (or trigger it from a knockdown, Big Phantom, or Rising Phantom). After clearing all 7 amplifiers, run north and south along the far-west road to spawn endless squads of 2–3 Lucian soldiers until you reach 100+ Daemonifications and unlock every Descension ability (buy Spectral Charge and Meteor Strike early, then Rising Phantom and row 3).',
         ],
       },
       {
         title: 'Exact 9-Category A+ ("Absolutely Astounding") Thresholds',
         items: [
           'Rule: A+ overall requires A+ in all 9 categories with at most TWO A’s OR ONE B (any C immediately caps you at A). Make backup saves before Awakening’s Flame Astral fight and before entering the Citadel gate!',
-          'Total Score: 1,500,000+ (enter Citadel gates with 1,375,000+; smash festival props + Daemonify) · Max Combo: 350+ (at a Fierce Guardian, hit 12x multiplier → Meteor Strike → circle/strafe sawblade combo) · Enemies Defeated: ~134+ · Daemonifications: 100+ (count manually!).',
+          'Target numbers: Total Score 1,500,000+ (enter the Citadel gates with 1,375,000+ by smashing festival props and Daemonifying), Max Combo 350+ (at a Fierce Guardian, build a 12× multiplier, use Meteor Strike, then circle-strafe with sawblade combos), Enemies Defeated ~134+, and Daemonifications 100+ (count manually).',
           'Sectors Controlled: 7/7 · Undying States (Overkill): 1 ONLY (the mandatory Angelgard tutorial; never trigger again) · Damage Incurred: ≤ 15,000 for A+ (≤ 20,000 = A) · Successful Strategies: 4/4 tutorial prompts · Battle Time: ≤ 50 minutes cumulative combat.',
         ],
       },
       {
         title: 'Citadel Bosses & Post-Clear Kingly Clash',
         items: [
-          'Regis: Parry the Royal Arms barrage QTE for a long Vulnerable window, then summon your Flame Astral to strip his barrier. · Somnus: Warp onto side-street rooftops to evade his OHKO beam and Blizzard AoE, countering with Royal Retribution + Rising Phantom + Flame Astral.',
+          'Regis: parry the Royal Arms barrage prompt for a long Vulnerable window, then summon your Flame Astral to shatter his barrier. Somnus: warp onto the side-street rooftops to dodge his one-hit-KO beam and AoE Blizzard, then counter with Royal Retribution, Rising Phantom, and your Flame Astral.',
           'Bahamut Clarification: Bahamut appears ONLY in a post-fight cutscene in Episode Ardyn (his playable Lv. 50 rematch boss is in Multiplayer Expansion: Comrades — The Bladekeeper’s Trial).',
-          'Kingly Clash (post-clear bonus, no trophy): Focus down Noctis → Prompto → Ignis → Gladiolus in order while spamming AoE Tornado.',
+          'Kingly Clash (post-clear bonus, no trophy): defeat Noctis, then Prompto, then Ignis, then Gladiolus in order while using AoE Tornado.',
         ],
       },
     ],

@@ -128,7 +128,7 @@ export function RoyalArmsMenaceView({
               className="xv-btn-ghost xv-touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
             >
               <Map className="h-3.5 w-3.5 text-[var(--accent-gold-strong)]" aria-hidden="true" />
-              <span>Unlock Schematic</span>
+              <span>Unlock Map</span>
               {showSchematic ? (
                 <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
               ) : (

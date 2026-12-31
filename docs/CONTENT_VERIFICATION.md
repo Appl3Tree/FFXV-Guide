@@ -33,7 +33,7 @@ All gameplay claims, permanent missables, chapter cutoffs, boss stats, weapon/ac
 4. **Chapter 2 Magitek Bannerman Lv. 6 & Lv. 18:**
    - *Resolution:* Both GameFAQs `bover_87` and EliteGrindLab failed to reproduce spawns past Chapter 2 (Chapter 3+ dropships spawn Lv. 44); flagged as a **Chapter 2 cutoff** before Norduscaen Blockade.
 5. **Regalia Type-D Unlock Timing (Chapter 8 in Royal/Windows vs. Chapter 3 in Patch 1.12):**
-   - *Resolution:* Explicitly documented: Royal/Windows Edition unlocks Type-D via Cindy's Chapter 8 quest *Into Uncharted Territory* (4 off-road tires), whereas pre-Royal Patch 1.12 unlocked it at Chapter 3.
+   - *Resolution:* In Royal/Windows Edition, examine the plans inside the Hammerhead garage in Chapter 8, retrieve four tires from the Norduscaen Blockade and return them to Cindy ([Gamer Guides quest](https://www.gamerguides.com/final-fantasy-xv/database/quests/side-quests/into-uncharted-territory), [bover_87's Windows walkthrough](https://gamefaqs.gamespot.com/pc/217648-final-fantasy-xv-windows-edition/faqs/78363/cindys-quests#into-uncharted-territory)). The pre-Royal version introduced in the [original 1.12 update](https://www.rpgsite.net/feature/5731-final-fantasy-xv-regalia-type-d-how-to-get-the-regalia-type-d-off-road-monster-truck-car-upgrade) had no tire quest.
 6. **Zwill Crossblades Source:**
    - *Resolution:* Confirmed via GameFAQs & IGN as the 5th **Randolph Legendary Weapon** reward (*Wondrous Weapon* — Lv. 120 Naglfar), NOT a Menace dungeon chest.
 7. **Cid's Weapon Upgrades (`12` Base Weapons / `15` Transactions):**
@@ -146,3 +146,35 @@ Actual GameFAQs guides listings inspected across Windows Edition (`pc/217648`), 
 - **Compared Sections with Minor Open Verification Notes:** `ch01-04` `Playful Pop` exact English motel dialogue wording (`[UNVERIFIED-2ND-SRC]` beyond non-rainy motel trigger); `Crestholm 20F Doltham Haven` (`Celestriad` vs `Mighty Guard` documented explicitly in both data & ledger); `Omega` body Lightning exact % (`bover_87` vs `FF Wiki` wording documented qualitatively).
 - **Not Yet Room-by-Room Compared Sections:** Non-missable overworld treasure scatter across Ch. 4–6 open Lucis, `Lost_Nemo10` Ch. 2–8 room-by-room diff, and `Comrades` standalone mission tables (outside main-game Royal/Windows scope).
 - **Verification Gate Note:** Fast data/missable/search audits and file-scoped TypeScript/ESLint checks run in this pass; full production build and live browser visual QA on edited walkthrough steps run in the parent integration pass prior to publication.
+
+---
+
+## Unknown / Unverified Data
+
+All unknown, unverified, or multi-source-conflicting values have been omitted from player-facing stat fields (never displayed as fake placeholders or meta-labels like `HP unverified`) and are recorded here with the reason they could not be independently confirmed:
+
+1. **DLC & Comrades Boss HP and Levels (`src/data/bestiary.ts` — 9 entries):**
+   - **Entries omitted from `hp` (all 9) and `level` (7 without verified numeric levels):**
+     - `enemy-dlc-gladio-trials` (*Nergal, Enkidu, Inannaduru & Humbaba*, `level: '30 (Trials 1–3)'` kept; `hp` omitted)
+     - `enemy-dlc-gilgamesh` (*Gilgamesh*, `level` and `hp` omitted)
+     - `enemy-dlc-cor` (*Cor the Immortal*, `level` and `hp` omitted)
+     - `enemy-dlc-kaiser-behemoth` (*Kaiser Behemoth*, `level` and `hp` omitted)
+     - `enemy-dlc-barbarus-immortalis` (*Barbarus & Immortalis*, `level` and `hp` omitted)
+     - `enemy-dlc-max-aureus` (*MA-X Aureus*, `level` and `hp` omitted)
+     - `enemy-dlc-regis` (*Regis Lucis Caelum*, `level` and `hp` omitted)
+     - `enemy-dlc-somnus` (*Somnus Lucis Caelum*, `level` and `hp` omitted)
+     - `enemy-comrades-bahamut` (*Bahamut*, `level: '50 (Rematch)'` kept; `hp` omitted)
+   - **Why:** Story DLC episodes (*Gladiolus*, *Prompto*, *Ignis*, *Ardyn*) and *Comrades* do not write entries into the main-game Royal/Windows Enemy Almanac, and several entries group multi-boss or multi-phase encounters without two independent corroborated numeric HP/level tables. Previously these fields held non-numeric placeholder strings (e.g., `'DLC Trial Encounters'`, `'4-Phase Duel'`, `'DLC Story Boss'`); they are now omitted cleanly on screen.
+2. **Crestholm Channels Menace — 20F Doltham Haven Pickup (`menace-07`, `acc-13`, `acc-14`):**
+   - **Omitted meta-note:** Removed `"edition/guide reports differ"` / `"some editions/guides report..."` meta-text from player-facing copy.
+   - **Why:** `bover_87` (Windows Edition) lists `Celestriad` at 20F Doltham Haven while Final Fantasy Wiki lists `Mighty Guard`; neither source provides a patch-note citation resolving which edition/patch changed the 20F spawn. Both reliable alternate sources (`Alessio` 20 Oracle Ascension Coins for `Mighty Guard`; 10-Gil *Justice Monsters Five* 99+ chests for `Celestriad`) remain documented on screen.
+3. **Omega Body Lightning Exact Damage Percentage (`enemy-omega`):**
+   - **Omitted conflicting number:** Removed `"20% body dmg vs. 1% all else"` from the weakness chip in favor of qualitative verified guidance (`Lightning (best elemental option on body)`).
+   - **Why:** Final Fantasy Wiki describes Lightning as dealing `80%` damage to Omega's body (20% resistance), whereas `bover_87` describes `80%` resistance (20% damage). Until verified directly against the Royal/Windows enemy data table, the guide keeps the confirmed gameplay fact (Lightning bypasses Omega's 99% elemental body resistance) without asserting the disputed percentage.
+4. **Chapter 2 vs. Chapter 8 Magitek Bannerman Lv. 6 / Lv. 18 Dropship Report (`ch02-03`):**
+   - **Omitted meta-note:** Removed `"one unconfirmed Ch. 8 report exists"` from player-facing copy in `ch02-03`.
+   - **Why:** Only a single uncorroborated footnote in `bover_87` mentions a possible Chapter 8 Lv. 6/18 dropship spawn; neither `bover_87` nor `EliteGrindLab` reproduced it past Chapter 2. The walkthrough therefore treats Chapter 2 before Norduscaen Blockade as the cutoff.
+5. **Chapter 1 `Playful Pop` Exact English Motel Dialogue Prompt Wording (`ch01-04`):**
+   - **Why:** Non-rainy motel rooftop trigger (Longwythe, Taelpar, or Old Lestallum) and the 3-step choice intent (make small talk → urge him to keep talking → act unsurprised) are corroborated across multiple guides, while exact quoted button wording had only a single verbatim source; player-facing copy states the verified intent clearly without quoting unconfirmed verbatim UI labels.
+6. **Ayakashi Level in Older Pre-Patch Guides (`enemy-ayakashi`):**
+   - **Note:** Royal/Windows Edition Almanac confirms Lv. 99 (`enemy-ayakashi`); older pre-patch guides cited Lv. 110. Kept verified Lv. 99 cleanly on screen.

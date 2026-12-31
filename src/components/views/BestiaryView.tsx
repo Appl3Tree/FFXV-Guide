@@ -57,7 +57,7 @@ const REGIONS: readonly ('All' | EosRegion)[] = [
 // Precompute lowercase search haystacks once at module load (both spoiler-safe and full)
 const BESTIARY_SEARCH_ROWS = FFXV_BESTIARY.map((enemy) => {
   const safeName = cleanSpoilerText(enemy.spoilerSafeName ?? enemy.name, true);
-  const sharedFields = `${enemy.category} ${enemy.region} lv ${enemy.level} ${enemy.hp} ${enemy.weaknesses.join(' ')} ${enemy.resistances.join(' ')} ${enemy.drops} ${enemy.breakDrop ?? ''} ${enemy.location} ${enemy.missableCutoff ?? ''}`;
+  const sharedFields = `${enemy.category} ${enemy.region} ${enemy.level ? `lv ${enemy.level}` : ''} ${enemy.hp ?? ''} ${enemy.weaknesses.join(' ')} ${enemy.resistances.join(' ')} ${enemy.drops} ${enemy.breakDrop ?? ''} ${enemy.location} ${enemy.missableCutoff ?? ''}`;
   return {
     enemy,
     safeHaystack: cleanSpoilerText(`${safeName} ${sharedFields} ${enemy.tactics}`, true).toLowerCase(),
@@ -135,7 +135,7 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
           </div>
           <div className="xv-milepost xv-milepost-gold-soft font-mono">
             <AstralStarIcon className="h-3.5 w-3.5 shrink-0" />
-            <span>Enemy Almanac: {ENEMY_ALMANAC_TOTAL} Records</span>
+            <span>In-Game Enemy Almanac: {ENEMY_ALMANAC_TOTAL} Entries</span>
           </div>
         </div>
       </section>
@@ -283,14 +283,20 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
                       </h3>
                     </div>
 
-                    <div className="text-right font-mono tabular-nums">
-                      <span className="block text-sm font-semibold text-[var(--accent-gold-strong)]">
-                        Lv. {enemy.level}
-                      </span>
-                      <span className="block text-xs font-medium text-[var(--text-secondary)]">
-                        {enemy.hp} HP
-                      </span>
-                    </div>
+                    {(enemy.level || enemy.hp) && (
+                      <div className="text-right font-mono tabular-nums">
+                        {enemy.level && (
+                          <span className="block text-sm font-semibold text-[var(--accent-gold-strong)]">
+                            Lv. {enemy.level}
+                          </span>
+                        )}
+                        {enemy.hp && (
+                          <span className="block text-xs font-medium text-[var(--text-secondary)]">
+                            {enemy.hp} HP
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {/* Missable Cutoff */}

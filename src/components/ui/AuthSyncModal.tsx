@@ -213,9 +213,9 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
           <div className="callout-gold space-y-2 p-4 text-sm text-[var(--text-primary)]">
             <p className="font-semibold">Automatic Device Saving Is Active</p>
             <p className="text-[var(--text-secondary)]">
-              Cloud sync is currently unavailable in this deployment. All checked steps, notes, and
-              platform settings are saved directly in this browser, and you can move them between
-              devices anytime with Backup &amp; Restore.
+              Cloud sync is not turned on right now. All checked steps, notes, and platform settings
+              are saved directly on this device, and you can move them between devices anytime with
+              Backup &amp; Restore.
             </p>
           </div>
         ) : user ? (
@@ -228,8 +228,8 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
                 {user.email ?? user.displayName ?? 'Cloud Sync Account'}
               </p>
               <p className="mt-2 text-xs text-[var(--text-secondary)]">
-                Changes sync automatically while online. Signing out flushes pending updates before
-                switching back to guest progress on this device.
+                Changes sync automatically while online. Signing out saves any pending updates first,
+                then switches back to progress saved on this device.
               </p>
             </div>
 

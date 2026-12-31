@@ -8,7 +8,7 @@ export const RoyalArmsMenaceMapSvg = memo(function RoyalArmsMenaceMapSvg() {
     <div
       tabIndex={0}
       role="region"
-      aria-label="13 Royal Arms to Armiger Unleashed and 8 Menace Beneath Lucis Progression Schematic"
+      aria-label="13 Royal Arms to Armiger Unleashed and 8 Menace Beneath Lucis Unlock Diagram"
       className="overflow-x-auto rounded-[3px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-3"
     >
       <svg
@@ -18,9 +18,9 @@ export const RoyalArmsMenaceMapSvg = memo(function RoyalArmsMenaceMapSvg() {
         xmlns="http://www.w3.org/2000/svg"
         className="w-full min-w-[800px] h-auto block"
       >
-        <title id={titleId}>13 Royal Arms &amp; 8 Menace Beneath Lucis Unlock Schematic</title>
+        <title id={titleId}>13 Royal Arms &amp; 8 Menace Beneath Lucis Unlock Map</title>
         <desc id={descId}>
-          Two-tier completion schematic. Tier A maps 7 story-mandatory Royal Arms and 6 optional
+          Two-tier completion diagram. Tier A maps 7 story-mandatory Royal Arms and 6 optional
           Royal Arms converging on the Keycatrich Statue to unlock Founder King Sigil and Armiger
           Unleashed. Tier B maps 4 prerequisite dungeons unlocking Ezma Sealbreaker Key and all 8
           Menace Beneath Lucis dungeons, highlighting Steyliff 100F wing-break and Costlemark 60F
