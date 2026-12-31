@@ -5,7 +5,7 @@ export const RECIPE_COMPLETION_SUMMARY = {
   dlcBonusCount: 1,
   displayTotal: '115 Numbered + 1 DLC (Crispy Cheese Pizza)',
   cupNoodlesNote:
-    'Gladiolus’s Chapter 8 quest A Need for Noodles cooks a one-time camp feast (using Behemoth Round / Zu Egg / Karlabos Carapace), while the permanent dish remains Cup Noodles (#103)—this is normal and never breaks 100% completion.',
+    'Cup Noodles has 5 game states: base Cup Noodles (+30 STR / +300 HP), 3 temporary quest versions (Behemoth Round / Glimmering Zu Egg / Karlabos Carapace), and Cup Noodles (real taste) (+80 STR / +500 HP / +20% EXP), which permanently replaces base Cup Noodles after camping in A Need for Noodles!',
   missableNote:
     'Chilled Food Tin is the ONLY missable recipe: you must camp in the PRESENT during Chapter 10 (Plantagh Haven) or Chapter 14 (Lachyrte Haven). Returning to Past Lucis via Umbra does NOT teach it!',
 };
@@ -86,10 +86,10 @@ export const KEY_RECIPES: RecipeEntry[] = [
   },
   {
     id: 'rec-09',
-    name: 'Cup Noodles',
+    name: 'Cup Noodles (real taste)',
     category: 'Missable / Unique',
-    effects: 'Attack +80, Max HP +500, EXP +20% (permanent dish remains Cup Noodles after quest camp)',
-    ingredients: 'Cup Noodles (quest camp uses Behemoth Round / Zu Egg / Karlabos Carapace)',
+    effects: 'Strength +80, Max HP +500, EXP +20% (permanently replaces base +30 STR / +300 HP Cup Noodles)',
+    ingredients: 'Cup Noodles (3 temporary quest variants use Behemoth Round / Glimmering Zu Egg / Karlabos Carapace)',
     unlockMethod: 'Complete Gladiolus’s Chapter 8 quest A Need for Noodles (Lestallum) and camp once.',
     missable: true,
     tags: ['base', 'missable'],
@@ -345,11 +345,11 @@ export const KEY_FISH: FishEntry[] = [
     id: 'fish-07',
     name: 'Noble Arapaima',
     region: 'Cleigne',
-    spot: 'Vesperpool — North Bank (Liege of the Lake tour!)',
-    timeOrWeather: 'Morning (05:00–09:00) during Gladio’s Capitis Haven camp tour',
-    bestLure: 'Fatal Roulette: Ahriman / Big Blaze Bahamut',
+    spot: 'Vesperpool — East Bank (Liege of the Lake tour!)',
+    timeOrWeather: 'Morning (05:00–09:00) during Gladio’s Capitis Haven camp tour (large double-blue circle NE corner at Fishing Lv. 10)',
+    bestLure: 'Stinker: Great Malboro / Giant Needle 10,000: Gold Gigantuar',
     difficulty: 'Boss Fish',
-    notes: 'Target of Gladiolus’s Liege of the Lake Tour at Capitis Haven; rewards the Big Blaze Bahamut lure on victory!',
+    notes: 'Target of Gladiolus’s Liege of the Lake Tour at Capitis Haven (rewards Big Blaze Bahamut + 20 AP). Equip Tranquility + Llymlaen (or Dragon Drain) + Dragon’s Beard line + Kupoberry Cheesecake; NEVER reel while the Tension icon shows or it changes direction!',
     tags: ['base'],
   },
   {

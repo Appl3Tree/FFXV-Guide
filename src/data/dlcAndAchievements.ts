@@ -146,18 +146,18 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
   },
   {
     id: 'dlc-03',
-    title: 'Episode Ignis (+ Chapter 3 Verse 2)',
+    title: 'Episode Ignis (+ Extra Verse)',
     safePlayPoint: 'POSTGAME ONLY (contains major endgame spoilers!)',
     spoilerRisk: 'Full Endgame (Postgame Only)',
     bundledInRoyal: true,
     trophyCount: 7,
     mainRewards: 'Spelldaggers (main game weapon) & Unkempt Hair / Attire',
     missableOrRankNote:
-      'Altissian Ambassador (all 15 documents) is missable within a run—the true point of no return is boarding the boat after the Tigiano defense ("Hop in the boat", when Document #13 spawns)! Clear Verse 1 first to unlock Chapter 3 Verse 2 ("Play Along").',
+      'Altissian Ambassador (all 15 documents) is missable within a run—the true point of no return is boarding the boat after the Tigiano defense ("Hop in the boat", when Document #13 spawns)! Clear the main scenario first to unlock Extra Verse ("Play Along" from the pre-final-battle autosave preserves your items).',
     checklistSummary: [
       'Complete Episode Ignis on Normal (A Noble Sacrifice) and collect all 15 Altissian documents BEFORE boarding the boat (Altissian Ambassador).',
       'Clear 10 Spelldagger kills (Hidden Power), 10 Counterstrike kills (Swift Retaliation), and 100 Total Clarity kills (Master of the Elements).',
-      'Unlock Chapter 3, Verse 2 (Extra Verse) after Verse 1, choose "Play Along", and finish the alternate ending (Another Path).',
+      'Unlock Extra Verse from the Episode Ignis menu (or reload the decision autosave and choose "Play Along" to keep your items) and finish the alternate ending (Another Path).',
       'Achieve A+ Rank against Noctis in the Friendly Match at Hammerhead (A New Protagonist — 30+ max combo, finish before 15:00).',
     ],
     walkthroughSections: [
@@ -172,9 +172,9 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
         ],
       },
       {
-        title: 'Verse 2 Dialogue Choices (Another Path) & Noctis Friendly Match (A+)',
+        title: 'Extra Verse Dialogue Choices (Another Path) & Noctis Friendly Match (A+)',
         items: [
-          'Verse 2 (unlocks after clearing Verse 1): Choose "Play Along" to diverge. Fight the Chancellor for 4 minutes, then pick "Risk Your Life" (up to 2x to chip extra HP at the cost of healing items) or "Sacrifice Your Life" (forced on 3rd prompt, or pick immediately — empowers Ignis for 4 min to unlock Another Path). ("Give Up" triggers the 3rd/Game Over ending.)',
+          'Extra Verse (unlocks after clearing the main scenario; also reachable from the pre-final-battle autosave by choosing "Play Along"): Fight the Chancellor for 4 minutes, then pick "Risk Your Life" (up to 2x to chip extra HP at the cost of healing items) or "Sacrifice Your Life" (forced on 3rd prompt, or pick immediately — empowers Ignis for 4 min to unlock Another Path). ("Give Up" triggers the 3rd/Game Over ending.)',
           'Friendly Match vs. Noctis (A+ Rank — A New Protagonist): Requires 30+ max combo and finishing BEFORE Ravus intervenes at 15:00 real-time (unless Noctis is <20% HP). Phase shifts: 80% (Elemancy + Parry), 50% (Armiger — pop a Tech for i-frames!), 25% (Ring of the Lucii — rush close to interrupt).',
           'Billboard & Corner Loop: When Noctis warps onto the east billboard, hookshot + QTE for 3,000 damage (once). Run to the SW corner fence by the trailer and land a 30+ Flamebound combo when he hits Stasis; when he leaps onto roofs, hug the south wall plants and fire Stormbound Total Clarity near the 3rd-to-last parking spot, resetting west to recharge.',
         ],
@@ -640,9 +640,9 @@ export const FFXV_ACHIEVEMENTS: AchievementEntry[] = [
     id: 'ach-xv-47',
     name: 'Another Path',
     pack: 'Episode Ignis',
-    conditionSafe: 'Complete the alternate timeline finale in Episode Ignis Chapter 3, Verse 2.',
-    conditionReal: 'Defeat Ardyn in Episode Ignis Chapter 3, Verse 2.',
-    guideTip: 'Unlocks after clearing Verse 1—choose to resist at the Altar branch and master Overclock + Quick Recipeh buffs.',
+    conditionSafe: 'Complete the alternate timeline finale in Episode Ignis Extra Verse.',
+    conditionReal: 'Defeat Ardyn in Episode Ignis Extra Verse.',
+    guideTip: 'Unlocks after clearing the main scenario—launch Extra Verse from the menu (or reload the autosave and pick "Play Along" to keep items).',
     tags: ['dlc'],
   },
   {

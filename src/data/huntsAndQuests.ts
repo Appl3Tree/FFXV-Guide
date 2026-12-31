@@ -662,7 +662,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     cutoffNote: 'Complete Relics of the Empire, A Glaive Out of Time, and Crown City Without a King before the Citadel Gate fight if you want Cor to join phase two. Quests can still be finished in present Insomnia, but replay Chapter 14 to recover Cor’s assist. A Gift from Cid unlocks in Chapter 15.',
     recoveryStatus: 'chapter-select',
     walkthroughSummary:
-      'In Royal/Windows Edition’s expanded Chapter 14 Insomnia: (1) A Glaive Out of Time (9 batteries around Vesperway → Wanderer’s Talisman), (2) Crown City Without a King (5 zoomed-out photos → Clever’s Talisman), and (3) Relics of the Empire (Josef upstairs — clear 3 Imperial Bases → Tall’s Talisman + Magnetron & Magitek Suit!). Return in Ch. 15 for Talcott’s A Gift from Cid.',
+      'In Royal/Windows Edition’s expanded Chapter 14 Insomnia: (1) A Glaive Out of Time (10 Crown City Batteries around Vesperway: 3 W, 3 SW, 3 NW, 1 N → Wanderer’s Talisman), (2) Crown City Without a King (5 zoomed-out photos → Clever’s Talisman), and (3) Relics of the Empire (Josef upstairs — clear 3 Imperial Bases → Tall’s Talisman + Magnetron & Magitek Suit!). Return in Ch. 15 for Talcott’s A Gift from Cid.',
     linkedBestiaryId: 'enemy-cerberus',
     tags: ['base', 'missable', 'postgame'],
   },
@@ -691,7 +691,7 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     cutoffNote: '3 mutually exclusive choices (Meat → Rogue Behemoth Lv. 35, Egg → Glimmering Zu Egg, Shrimp → Rogue Karlabos Lv. 40). Pick Meat or Shrimp for Bestiary; 100% Bestiary needs Chapter Select for the other.',
     recoveryStatus: 'chapter-select',
     walkthroughSummary:
-      'Available in Lestallum during Chapter 8. Choose Meat (Rogue Behemoth) or Shrimp (Rogue Karlabos)—Egg skips a unique Bestiary entry—then camp once with your chosen ingredient (Behemoth Round / Zu Egg / Karlabos Carapace); the permanent dish remains Cup Noodles.',
+      'Available in Lestallum during Chapter 8. Choose Meat (Rogue Behemoth) or Shrimp (Rogue Karlabos)—Egg skips a unique Bestiary entry—then camp once with your chosen ingredient (Behemoth Round / Zu Egg / Karlabos Carapace) to upgrade base Cup Noodles permanently into Cup Noodles (real taste) (+80 STR, +500 HP, +20% EXP).',
     linkedBestiaryId: 'enemy-rogue-behemoth',
     tags: ['base', 'missable'],
   },
@@ -757,11 +757,11 @@ export const SIDE_QUEST_CHAINS: SideQuestChainEntry[] = [
     region: 'Cleigne',
     chapterStart: 'Chapter 15 (requires Regalia Type-F)',
     questCount: 1,
-    keyRewards: 'Black Hood (auto-dodge accessory!), Genji Gloves, Black Prince, 50+ Oracle Ascension Coins',
-    cutoffNote: 'SAVE IMMEDIATELY UPON EXITING PITIOSS RUINS before touching the Regalia Type-F—a takeoff crash wipes the entire clear!',
+    keyRewards: 'Magitek Core + 50,000 EXP (quest reward outside entrance), Black Hood, Genji Gloves, Black Prince, 68 Oracle Ascension Coins',
+    cutoffNote: 'SAVE IMMEDIATELY UPON EXITING PITIOSS RUINS before touching the Regalia Type-F—take off heading NORTH only (southward always crashes)!',
     recoveryStatus: 'umbra',
     walkthroughSummary:
-      'Fly Regalia Type-F to the short Hulldagh Pike dirt runway north of Ravatogh, enter the ruins after 20:00, and master Noctis’s solo 9-chamber 3D platforming labyrinth to claim Genji Gloves and Black Hood.',
+      'Fly Regalia Type-F from the SOUTH over the mountains (holding Land + decelerate) to Hulldagh Pike north of Ravatogh, grab Magitek Core + 50,000 EXP outside for Stealing the Past, enter the ruins at night (20:00–05:00), and clear all 9 solo chambers for Genji Gloves and Black Hood.',
     tags: ['postgame'],
   },
   {

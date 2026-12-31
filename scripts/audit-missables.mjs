@@ -74,8 +74,8 @@ const chText = (num) => {
 const stepIndex = (chNum, stepId) =>
   chByNum.get(chNum)?.steps.findIndex((s) => s.id === stepId) ?? -1;
 
-// 1. Ch. 1 — Engine Blade never-sell rule, Alphatusk, Playful Pop filter
-cues('Chapter 1 rules', chText(1), /NEVER sell/i, /Engine Blade/i, /Alphatusk/i, /Playful Pop/i, /Bloodhorn/i, /5x/i);
+// 1. Ch. 1 — Engine Blade never-sell rule, Bloodhorn (unique boss), Playful Pop filter
+cues('Chapter 1 rules', chText(1), /NEVER sell/i, /Engine Blade/i, /Playful Pop/i, /Bloodhorn/i, /2\.5x/i);
 
 // 2. Ch. 2 — Magitek Bannerman Lv. 6 & Lv. 18 BEFORE Norduscaen Blockade
 cues('Chapter 2 Bannerman cutoff', chText(2), /Bannerman/i, /Lv\. 6/i, /Lv\. 18/i, /Norduscaen/i, /Lv\. 44/i);
@@ -116,8 +116,8 @@ cues(
   /Magic Flask/i,
 );
 
-// 6. Ch. 9 — The Summit 26-pt diplomatic table BEFORE Leviathan + Umbra + Royal Vessel
-cues('Chapter 9 Summit & Umbra', chText(9), /The Summit/i, /26-point|26 pts/i, /19 points|19 pts/i, /4 Oracle Ascension Coins/i, /Camelia/i, /Royal Vessel/i, /Bismarck/i);
+// 6. Ch. 9 — The Summit 27-pt max diplomatic table BEFORE Leviathan + Umbra + Royal Vessel
+cues('Chapter 9 Summit & Umbra', chText(9), /The Summit/i, /27-point|27\/27/i, /19 points|19 pts/i, /4 Oracle Ascension Coins/i, /Camelia/i, /Royal Vessel/i, /Bismarck/i);
 check(
   stepIndex(9, 'ch09-03') >= 0 && stepIndex(9, 'ch09-03') < stepIndex(9, 'ch09-04'),
   'Ch. 9 Summit cutoff (ch09-03) MUST precede Leviathan (ch09-04)',
@@ -239,6 +239,36 @@ cues('Melusine dawn despawn warning', `${melusine?.location} ${melusine?.tactics
 const epArdyn = dlcAchievements.DLC_EPISODES.find((d) => d.id === 'dlc-04');
 cues('Episode Ardyn rules', `${epArdyn?.missableOrRankNote}`, /SOLD SEPARATELY/i, /A\+/i, /Easy OR Normal/i, /Hat.*NO achievement/i);
 
+// 12B. Phase 3 Batch 5 P0/P1 Regression Guards (Omega, Accessories, Ch. 3 Iris, Ep. Ignis Extra Verse, Ch. 13 3x3 grid)
+const omega = bestiary.FFXV_BESTIARY.find((e) => e.id === 'enemy-omega');
+cues(
+  'Omega non-inverted mechanics',
+  `${omega?.weaknesses.join(' ')} ${omega?.tactics} ${chText(15)}`,
+  /4 legs/i,
+  /Berserk/i,
+  /IMMUNE to Royal Arms/i,
+);
+const celestriad = gearArchives.FFXV_ACCESSORIES.find((a) => a.id === 'acc-14');
+cues('Celestriad 10-Gil 99 chests', `${celestriad?.source}`, /^99\+ chests on 10-Gil/i);
+const blueDiamond = gearArchives.FFXV_ACCESSORIES.find((a) => a.id === 'acc-24');
+cues('Blue Diamond Bracelet 10,000-Gil 50 chests', `${blueDiamond?.effect} ${blueDiamond?.source}`, /\+80/i, /10,000-Gil/i, /50 chests/i);
+const robeLord = gearArchives.FFXV_ACCESSORIES.find((a) => a.id === 'acc-20');
+cues('Robe of the Lord exact effect', `${robeLord?.effect}`, /MP Recovery Rate \+5%/i, /Noctis only/i);
+check(!/\+\d+\s*(MP|MAG|SPR|Magic|Spirit)/i.test(robeLord?.effect ?? ''), 'Robe of the Lord must NOT claim Max MP, Magic, or Spirit bonuses');
+const epIgnisAch = dlcAchievements.FFXV_ACHIEVEMENTS.find((a) => a.id === 'ach-xv-47');
+check(
+  /Extra Verse/i.test(epIgnisAch?.conditionReal ?? '') && !/Chapter 3, Verse 2/i.test(epIgnisAch?.conditionReal ?? ''),
+  'ach-xv-47 Another Path must name Episode Ignis Extra Verse (not Chapter 3, Verse 2)',
+);
+check(
+  !/Leave Panel A on/i.test(chText(13)) && /A\+B/i.test(chText(13)) && /B\+C/i.test(chText(13)),
+  'Ch. 13 3x3 grid must use the verified A/B/C circuit-breaker matrix (not impossible "Leave Panel A on")',
+);
+check(
+  /stays available.*Ch\. 3.?15/i.test(chText(3)),
+  'Ch. 3 must clarify A Flower for Iris remains available Ch. 3-15 via Umbra (not a Ch. 3 hard cutoff)',
+);
+
 // 13. All 24 missable Datalogs exist in gearArchivesShops and are accounted for in Ch. 10, 12, 13, 14
 const allCheckedInWalkthrough = new Set(
   walkthrough.CHAPTERS_WALKTHROUGH.flatMap((c) => c.steps.flatMap((s) => s.checkIds ?? [])),
@@ -257,5 +287,5 @@ if (errors.length) {
 }
 
 console.log(
-  `AUDIT:MISSABLES PASSED — Ch. 1 Engine Blade/Alphatusk, Ch. 2 Bannerman Lv.6/18, Ch. 3 Pilgrimage/Disc, Ch. 6/7 guest windows, Ch. 8 Type-D/Noodles/Cor 2nd Flask, Ch. 9 26-pt Summit, Ch. 10-13 One-Way Corridor (Chilled Food Tin present-camp, Noctis Route vs. Verse 2, all 24/24 missable Datalogs), Ch. 14 Base Camp/Trihead Heart/Chosen King/Ulric's Kukris, Ch. 15 dual backup/Type-F/Pitioss/Steyliff wing-break/Costlemark No-Items, Episode Ardyn & Comrades split verified.`,
+  `AUDIT:MISSABLES PASSED — Ch. 1 Engine Blade/Bloodhorn, Ch. 2 Bannerman Lv.6/18, Ch. 3 Pilgrimage/Disc, Ch. 6/7 guest windows, Ch. 8 Type-D/Noodles/Cor 2nd Flask, Ch. 9 27/27 Summit, Ch. 10-13 One-Way Corridor (Chilled Food Tin present-camp, Noctis Route vs. Verse 2, all 24/24 missable Datalogs), Ch. 14 Base Camp/Trihead Heart/Chosen King/Ulric's Kukris, Ch. 15 dual backup/Type-F/Pitioss/Steyliff wing-break/Costlemark No-Items, Episode Ardyn & Comrades split verified.`,
 );

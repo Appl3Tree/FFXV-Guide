@@ -45,7 +45,7 @@ export const UMBRA_AND_CHAPTER_SELECT_GUIDE: Record<
       'Chapter Select unlocks on a completed Chapter 15 clear save, letting you replay earlier chapters for missed Datalogs or mutually exclusive Bestiary foes—at a steep world-state reset cost.',
     bullets: [
       'KEEPS: Character Levels, EXP, Gil, Inventory, Weapons, Accessories, Royal Arms, Ascension Grid, Skills (Lv. 10), Recipes, Fish Log, Datalog Archives, and Bestiary records.',
-      'RESETS COMPLETELY: ALL Side Quests, ALL 102 Hunts & Hunter Rank (back to Rank 1!), dungeon completion flags, map fog & parking spots, Regalia Type-D/Type-F unlocks, and Ezma’s Sealbreaker’s Key!',
+      'RESETS COMPLETELY: ALL Side Quests, ALL 102 Hunts & Hunter Rank (back to Rank 1!), dungeon completion flags, map fog & parking spots, Regalia Type-D/Type-F unlocks, chapter-gated item pickups, and Ezma’s Sealbreaker’s Key! (Note: non-transformative Regalia mods, Engine Blade, and Drain Lance auto-carry/re-add; Umbra & Royal Vessel are unavailable unless selecting Ch. 9+, and Umbra stays locked during story lockouts in Ch. 11, late Ch. 12, most of Ch. 13, and early Ch. 14.)',
       'Safe workflow: Save your finished Chapter 15 run into TWO separate manual save slots BEFORE ever launching Chapter Select, or wait until you finish Hunts/Menace first.',
     ],
     warning:
@@ -72,12 +72,12 @@ export const UMBRA_AND_CHAPTER_SELECT_GUIDE: Record<
     summary:
       'Hidden behind the Rock of Ravatogh lies Eos’s only combat-free 3D platforming labyrinth, accessible exclusively by landing the Regalia Type-F on the tiny Hulldagh Pike dirt runway.',
     bullets: [
-      'Trigger Stealing the Past by eavesdropping on a glowing night window in Lestallum between 21:00 and 05:00 (or fly directly to Hulldagh Pike in Chapter 15).',
-      'Wait until nightfall (20:00+) for the stone entrance to open—Noctis enters completely alone with zero manual saves inside (room checkpoints only).',
-      'Final reward: Black Hood (auto-dodges almost every enemy attack for Noctis) + Genji Gloves + Oracle Ascension Coins.',
+      'Trigger Stealing the Past by eavesdropping on a glowing night window in Lestallum between 21:00 and 05:00 (or fly directly to Hulldagh Pike in Chapter 15). Approach from the SOUTH holding Land + decelerate; take off heading NORTH only (southward always crashes).',
+      'Wait until nighttime (official in-game night cycle: 20:00–05:00; Pitioss glyph lights up once night begins) to enter alone with zero manual saves inside (room checkpoints only).',
+      'Final reward: Magitek Core + 50,000 EXP (quest pickup outside entrance), Black Hood, Genji Gloves, and 68 Oracle Ascension Coins.',
     ],
     warning:
-      'MANDATORY EXIT RULE: The second you step outside Pitioss Ruins with the Black Hood, STOP AND SAVE MANUALLY BEFORE TOUCHING THE REGALIA! Better yet, use "Return to Rest Point" or tow the car via Hammerhead instead of risking a takeoff crash.',
+      'MANDATORY EXIT RULE: The second you step outside Pitioss Ruins with the Black Hood, STOP AND SAVE MANUALLY BEFORE TOUCHING THE REGALIA! Take off heading NORTH only, or use "Return to Rest Point" / tow to Hammerhead.',
   },
 };
 
@@ -126,9 +126,9 @@ export const CRITICAL_CUTOFF_WATCHLIST: CutoffWatchItem[] = [
   {
     id: 'cutoff-ch9-summit',
     chapter: 9,
-    title: 'The Summit (26-Pt Diplomatic Table)',
+    title: 'The Summit (27-Pt Max Diplomatic Table)',
     cutoffPoint: 'Negotiation with Camelia in Altissia',
-    summary: 'Score >19 points (optimal path hits 26 pts) to claim all 4 Oracle Ascension Coins during The Summit.',
+    summary: 'Score 20+ points (19 overlaps between 3 & 4 coins in tables; optimal path hits 27/27) to claim all 4 Oracle Ascension Coins during The Summit.',
     recoveryStatus: 'chapter-select',
   },
   {
@@ -198,7 +198,7 @@ export const CHAPTER_META: ChapterMetaEntry[] = [
     realTitle: 'The Open World — Duscae & Cleigne',
     regions: 'Duscae & Cleigne (Wiz Post, Lestallum, Glacial Grotto)',
     summary: 'Unlock Chocobos, finish Pilgrimage & Photo Op: Disc before the hard cutoff, forge Ultima Blade early, and unlock Armiger.',
-    cutoffWarning: 'HARD CUTOFF BEFORE FOLLOWING THE CHANCELLOR: Complete Pilgrimage & Photo Op: Disc (plus A Flower for Iris) before ending Chapter 3!',
+    cutoffWarning: 'HARD CUTOFF BEFORE FOLLOWING THE CHANCELLOR: Complete Pilgrimage & Photo Op: Disc before ending Chapter 3! (A Flower for Iris stays available through Ch. 15 via Umbra.)',
     umbraStatus: 'open-lucis',
     stepCount: 5,
     stepIds: ['ch03-01', 'ch03-02', 'ch03-03', 'ch03-04', 'ch03-05'],
@@ -273,8 +273,8 @@ export const CHAPTER_META: ChapterMetaEntry[] = [
     safeTitle: 'Callings — City on the Sea',
     realTitle: 'Callings — City on the Sea',
     regions: 'Accordo (Altissia & Open Ocean)',
-    summary: 'Unlock Umbra and the Royal Vessel (Bismarck!), ace The Summit (26 pts = 4 Oracle Coins), and battle Leviathan.',
-    cutoffWarning: 'DIPLOMATIC CUTOFF: Score >19 points (optimal 26 pts) during The Summit with Camelia to win all 4 Oracle Ascension Coins!',
+    summary: 'Unlock Umbra and the Royal Vessel (Bismarck!), ace The Summit (27/27 max = 4 Oracle Coins), and battle Leviathan.',
+    cutoffWarning: 'DIPLOMATIC CUTOFF: Score 20+ points (optimal 27/27 via Remain silent ×2) during The Summit with Camelia to win all 4 Oracle Ascension Coins!',
     umbraStatus: 'open-lucis',
     stepCount: 5,
     stepIds: ['ch09-01', 'ch09-02', 'ch09-03', 'ch09-04', 'ch09-05'],

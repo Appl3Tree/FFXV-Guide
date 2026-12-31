@@ -105,7 +105,7 @@ export function DlcTrophiesView({ pendingAnchorId, onClearAnchor }: DlcTrophiesV
               <span>Story DLC Episodes (4) &amp; Platform Achievements / Trophies</span>
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
-              Spoiler-safe play order for Gladiolus, Prompto, Ignis (+ Verse 2), and Ardyn, plus the
+              Spoiler-safe play order for Gladiolus, Prompto, Ignis (+ Extra Verse), and Ardyn, plus the
               exact PC vs. Console Comrades achievement split.
             </p>
           </div>
