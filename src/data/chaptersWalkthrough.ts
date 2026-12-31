@@ -260,7 +260,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         missable: true,
         recoveryStatus: 'chapter-select',
         details:
-          'At Longwythe Rest Area, play one 10-Gil round of Justice Monsters Five for High Five for Justice! Stay at the motel on a dry night and talk to Prompto on the roof. Make small talk, urge him to keep talking, then act unsurprised to get his Playful Pop filter. Head to Galdin Quay, meet Dino, and rest to finish the chapter.',
+          'At Longwythe Rest Area, play one 10-Gil round of Justice Monsters Five for High Five for Justice! Stay at the motel on a dry night and talk to Prompto on the roof. Choose “Urge him” when he hesitates and “Comfort him” when he opens up to get his Playful Pop filter. Head to Galdin Quay, meet Dino, and rest to finish the chapter.',
         tactics: [
           'Catch a Cygillan Grouper from the pier and feed the cat to finish Kitty Catering. This lets you help the cat again later for a weapon upgrade material.',
           'Playful Pop comes from the motel scene, not from leveling Photography. You can also see the scene on dry nights at Taelpar or Old Lestallum.',
