@@ -2145,8 +2145,8 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         bossQuickCards: [
           {
             enemyId: 'enemy-omega',
-            weakness: 'Break all 4 legs for Vulnerable and Head Cross-Chain; Royal Arms during normal phase',
-            resist: '99% normal weapons, Fire, and Ice; absorbs Light; Berserk is IMMUNE to Royal Arms',
+            weakness: 'Break all 4 legs for Vulnerable and Head Cross-Chain. Use Royal Arms or Lightning during the normal phase.',
+            resist: 'On the body, Lightning deals a reported 80% damage (20% resistance); some guides list 20% damage. Normal weapons, Fire, and Ice deal 1%. It absorbs Light and is immune to Royal Arms while Berserk.',
             keyDrop: 'Rare Metal (100% — +500 Strength, −500 Vitality, −90% Max HP, Break Damage Limit)',
             breakTrigger: 'Avoid the antenna (2× damage triggers Berserk) and break all 4 legs with Royal Arms.',
             danger: 'Berserk Stop forcefield, homing missiles around 70% HP, and leaving the plaza resets the fight.',

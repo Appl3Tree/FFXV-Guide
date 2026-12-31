@@ -218,7 +218,7 @@ export const DLC_EPISODES: DlcEpisodeEntry[] = [
         title: 'Citadel Bosses & Post-Clear Kingly Clash',
         items: [
           'Regis: parry the Royal Arms barrage prompt for a long Vulnerable window, then summon your Flame Astral to shatter his barrier. Somnus: warp onto the side-street rooftops to dodge his one-hit-KO beam and AoE Blizzard, then counter with Royal Retribution, Rising Phantom, and your Flame Astral.',
-          'Bahamut Clarification: Bahamut appears ONLY in a post-fight cutscene in Episode Ardyn (his playable Lv. 50 rematch boss is in Multiplayer Expansion: Comrades — The Bladekeeper’s Trial).',
+          'Bahamut Clarification: Bahamut appears ONLY in a post-fight cutscene in Episode Ardyn (his playable fights are in Multiplayer Expansion: Comrades — The Bladekeeper’s Trial — reported as Lv. 50 story, Lv. 70 · 336,700 HP Rematch, and Lv. 99 · 999,999 HP Final Round).',
           'Kingly Clash (post-clear bonus, no trophy): defeat Noctis, then Prompto, then Ignis, then Gladiolus in order while using AoE Tornado.',
         ],
       },

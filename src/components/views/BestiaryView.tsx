@@ -8,7 +8,7 @@ import {
   Swords,
   X,
 } from 'lucide-react';
-import { FFXV_BESTIARY } from '../../data/bestiary';
+import { FFXV_BESTIARY, formatBestiaryHp } from '../../data/bestiary';
 import { ENEMY_ALMANAC_TOTAL } from '../../data/chapterMeta';
 import { AstralStarIcon } from '../ui/GameIcons';
 import { RecoveryBadge } from '../ui/RecoveryBadge';
@@ -292,7 +292,7 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
                         )}
                         {enemy.hp && (
                           <span className="block text-xs font-medium text-[var(--text-secondary)]">
-                            {enemy.hp} HP
+                            {formatBestiaryHp(enemy.hp)}
                           </span>
                         )}
                       </div>

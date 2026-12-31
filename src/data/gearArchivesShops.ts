@@ -582,7 +582,7 @@ export const FFXV_ACCESSORIES: AccessoryEntry[] = [
     name: 'Celestriad',
     effect: 'Fire, Ice, and Lightning Resistance +30%',
     source: '99+ chests on 10-Gil Justice Monsters Five machines (50 chests on the 10,000-Gil Altissia machine gives Blue Diamond Bracelet), Steyliff Grove Menace (12F East), and Costlemark Tower Menace (48F, 50%)',
-    notes: 'Can also appear at Crestholm Channels Menace 20F Doltham Haven.',
+    notes: 'Dungeon pickups are in Steyliff Grove Menace (12F East) and Costlemark Tower Menace (48F); Crestholm Channels Menace 20F Doltham Haven holds Mighty Guard instead.',
     tags: ['postgame'],
   },
   {

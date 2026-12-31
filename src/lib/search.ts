@@ -1,4 +1,4 @@
-import { FFXV_BESTIARY } from '../data/bestiary';
+import { FFXV_BESTIARY, formatBestiaryHp } from '../data/bestiary';
 import { CHAPTERS_WALKTHROUGH } from '../data/chaptersWalkthrough';
 import { DLC_EPISODES, FFXV_ACHIEVEMENTS } from '../data/dlcAndAchievements';
 import {
@@ -222,7 +222,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     const enemyName = spoilerSafe ? enemy.spoilerSafeName ?? enemy.name : enemy.name;
     const statParts: string[] = [];
     if (enemy.level) statParts.push(`Lv. ${enemy.level}`);
-    if (enemy.hp) statParts.push(`${enemy.hp} HP`);
+    if (enemy.hp) statParts.push(formatBestiaryHp(enemy.hp));
     const statLabel = statParts.length > 0 ? ` (${statParts.join(', ')})` : '';
     pushItem({
       id: `search-${enemy.id}`,

@@ -1,5 +1,11 @@
 import type { BestiaryEntry } from '../types/guide';
 
+const DLC_HP_HIDDEN = 'Hidden in-game (DLC omits Libra HP)';
+
+export function formatBestiaryHp(hp: string): string {
+  return /\bHP\b/.test(hp) ? hp : `${hp} HP`;
+}
+
 export const FFXV_BESTIARY: BestiaryEntry[] = [
   // =========================================================================
   // STORY BOSSES (22)
@@ -405,12 +411,12 @@ export const FFXV_BESTIARY: BestiaryEntry[] = [
     region: 'Insomnia',
     level: '119',
     hp: '555,300',
-    weaknesses: ['Royal Arms and Armiger Unleashed (normal phase)', 'Break all 4 legs for Vulnerable and Head Cross-Chain', 'Lightning (best elemental option on body)'],
-    resistances: ['99% resist standard weapons, Fire, and Ice on body', 'Light (Absorbs)', 'Berserk: IMMUNE to Royal Arms and Armiger', 'Immune to Death and Alterna'],
+    weaknesses: ['Royal Arms and Armiger Unleashed (normal phase)', 'Break all 4 legs for Vulnerable and Head Cross-Chain', 'Lightning is the best element against the body'],
+    resistances: ['Body: 80% Lightning damage (20% resistance, reported; some guides list only 20% damage)', 'Body: 1% damage from normal weapons, Fire, and Ice', 'Light (Absorbs)', 'Berserk: IMMUNE to Royal Arms and Armiger', 'Immune to Death and Alterna'],
     drops: 'Rare Metal (100% — +500 Strength, −500 Vitality, −90% Max HP, Break Damage Limit)',
     location: 'Expanded Insomnia Ruins (neutral until hit — plaza east of LR Station) — Ch. 14 / Ch. 15',
     tactics:
-      'Avoid the antenna! Hitting it deals 2× damage, but repeated hits trigger Berserk: Omega puts up a damaging Stop forcefield, turns hyper-aggressive, and becomes IMMUNE to Royal Arms and Armiger while losing its 99% normal-weapon resistance for 20–30 seconds (back off or switch to Prompto’s firearms until Berserk ends). To make Omega Vulnerable, break all 4 legs with Royal Arms such as Trident of the Oracle or Armiger Unleashed, then hit the head for a 99,999 Cross-Chain (Omega repairs its legs afterward). Watch for Omega Beam (downs anyone not immune to Dark, cannot turn), homing missiles around 70% HP (Phase them so you do not get marked), and the sweeping Dark laser with Poison/Petrify smoke around 50% HP. Eat Scientia-Style Sushi, wear Ribbons and Armiger Accelerator, and stay inside the plaza.',
+      'Avoid the antenna! It ignores Omega’s resistances and takes 2× damage, but repeated hits trigger Berserk: Omega puts up a damaging Stop forcefield, turns hyper-aggressive, and becomes IMMUNE to Royal Arms and Armiger while losing its 99% normal-weapon resistance for 20–30 seconds (back off or switch to Prompto’s firearms until Berserk ends). To make Omega Vulnerable, break all 4 legs with Royal Arms such as Trident of the Oracle or Armiger Unleashed, then hit the head for a 99,999 Cross-Chain (Omega repairs its legs afterward). Watch for Omega Beam (downs anyone not immune to Dark, cannot turn), homing missiles around 70% HP (Phase them so you do not get marked), and the sweeping Dark laser with Poison/Petrify smoke around 50% HP. Eat Scientia-Style Sushi, wear Ribbons and Armiger Accelerator, and stay inside the plaza.',
     tags: ['postgame'],
   },
   {
@@ -2784,6 +2790,7 @@ export const FFXV_BESTIARY: BestiaryEntry[] = [
     category: 'DLC Boss',
     region: 'Global',
     level: '30 (Trials 1–3)',
+    hp: DLC_HP_HIDDEN,
     weaknesses: ['Perfect Guard parries and 4× Rage Glaive Arts'],
     resistances: ['Red-glow unblockable slams (dodge instead of blocking)'],
     drops: 'Story Trials plus Columns 6–7 (Enkidu), 17 (Inannaduru), and 19 (Humbaba)',
@@ -2796,11 +2803,13 @@ export const FFXV_BESTIARY: BestiaryEntry[] = [
     name: 'Gilgamesh (Episode Gladiolus)',
     category: 'DLC Boss',
     region: 'Global',
+    level: '???',
+    hp: DLC_HP_HIDDEN,
     weaknesses: ['Perfect Guard parries and 4× Rage Dual Master'],
     resistances: ['Unblockable red slash chains'],
     drops: 'Genji Blade (carries into the main game)',
     location: 'Episode Gladiolus — Final Sanctuary',
-    tactics: 'Escalates through four weapons: Greatsword, Fencing Sword, Genji Blade, and Powered Genji Blade. Hold Guard about a second before hits to parry cleanly into 4× Rage Dual Master. In Score Attack, avoid letting Dual Master land the final blow so you earn maximum bonus points.',
+    tactics: 'Displayed as Lv. ??? with two full health bars (exact HP hidden in-game). Escalates through four weapons: Greatsword, Fencing Sword, Genji Blade, and Powered Genji Blade. Hold Guard about a second before hits to parry cleanly into 4× Rage Dual Master. In Score Attack, avoid letting Dual Master land the final blow so you earn maximum bonus points.',
     tags: ['dlc'],
   },
   {
@@ -2808,11 +2817,13 @@ export const FFXV_BESTIARY: BestiaryEntry[] = [
     name: 'Cor the Immortal (Episode Gladiolus Final Trial)',
     category: 'DLC Boss',
     region: 'Global',
+    level: '52 (ally; trial Lv. hidden)',
+    hp: DLC_HP_HIDDEN,
     weaknesses: ['Close-range Perfect Guard parries and Glaive Art invincibility frames'],
     resistances: ['Red Shield-Break Aura (unblockable combos)'],
     drops: 'Transcendence trophy/achievement',
     location: 'Episode Gladiolus — Final Trial (unlocks after story clear)',
-    tactics: 'You start with a fixed loadout of 3 Potions and 1 Phoenix Down. Stay close so Cor stops throwing projectiles, and parry his normal swings to counter up to three hits. Trigger Glaive Arts for brief invincibility during his red aura. In Phase 2, parrying his red-prompt move and holding Attack can lock him into a repeating spin cycle.',
+    tactics: 'Cor joins as a Lv. 52 ally during the story; his Final Trial HP is hidden in-game. You start with a fixed loadout of 3 Potions and 1 Phoenix Down. Stay close so Cor stops throwing projectiles, and parry his normal swings to counter up to three hits. Trigger Glaive Arts for brief invincibility during his red aura. In Phase 2, parrying his red-prompt move and holding Attack can lock him into a repeating spin cycle.',
     tags: ['dlc'],
   },
   {
@@ -2820,6 +2831,7 @@ export const FFXV_BESTIARY: BestiaryEntry[] = [
     name: 'Kaiser Behemoth (Episode Prompto)',
     category: 'DLC Boss',
     region: 'Niflheim',
+    hp: DLC_HP_HIDDEN,
     weaknesses: ['Starshell and Highwind for Vulnerable, then Crackshot and Alea Bazooka to the face'],
     resistances: ['High physical defense outside Vulnerable windows'],
     drops: 'An Emperor Deposed trophy/achievement',
@@ -2832,6 +2844,7 @@ export const FFXV_BESTIARY: BestiaryEntry[] = [
     name: 'Barbarus & Immortalis (Episode Prompto)',
     category: 'DLC Boss',
     region: 'Niflheim',
+    hp: DLC_HP_HIDDEN,
     weaknesses: ['Barbarus: Lumen Flares and Crackshot (Ice phase)', 'Immortalis: Mounted Turret on core, then circular drills'],
     resistances: ['Barbarus Fire phase (50% HP) resists Lumen Flare staggers'],
     drops: 'Story completion (Unbreakable Bonds)',
@@ -2844,6 +2857,7 @@ export const FFXV_BESTIARY: BestiaryEntry[] = [
     name: 'MA-X Aureus (Episode Ignis)',
     category: 'DLC Boss',
     region: 'Accordo',
+    hp: DLC_HP_HIDDEN,
     weaknesses: ['Elemental Spelldaggers, High Jump, and Total Clarity'],
     resistances: ['Heavy armor plating'],
     drops: 'Story progression (Altissia defense)',
@@ -2856,6 +2870,7 @@ export const FFXV_BESTIARY: BestiaryEntry[] = [
     name: 'Regis Lucis Caelum (Episode Ardyn)',
     category: 'DLC Boss',
     region: 'Insomnia',
+    hp: DLC_HP_HIDDEN,
     weaknesses: ['Royal Arms button-prompt parry and Flame Astral summon (breaks barrier)'],
     resistances: ['Protective magic barrier phase'],
     drops: 'Story progression (Episode Ardyn)',
@@ -2869,11 +2884,12 @@ export const FFXV_BESTIARY: BestiaryEntry[] = [
     spoilerSafeName: 'Founder Ruler of Yore (Episode Ardyn)',
     category: 'DLC Boss',
     region: 'Insomnia',
+    hp: DLC_HP_HIDDEN,
     weaknesses: ['Royal Retribution, Rising Phantom, and Flame Astral summon'],
     resistances: ['AoE Blizzard and one-hit-KO beam'],
     drops: 'Rakshasa Blade and Ardyn’s Ensemble (carries into the main game)',
     location: 'Episode Ardyn — Insomnia Citadel Finale (Draconian Astral appears only in a post-fight cutscene here)',
-    tactics: 'Warp onto the side-street rooftops right away to dodge his one-hit-KO beam and AoE Blizzard, then punish his recovery with Royal Retribution, Rising Phantom, and your Flame Astral summon.',
+    tactics: 'This is not the Chapter 14 fight against The Mystic (Lv. 53, 147,500 HP). Here, warp onto the side-street rooftops to dodge his one-hit-KO beam and AoE Blizzard, then punish his recovery with Royal Retribution, Rising Phantom, and your Flame Astral summon.',
     tags: ['dlc'],
   },
   {
@@ -2882,12 +2898,13 @@ export const FFXV_BESTIARY: BestiaryEntry[] = [
     spoilerSafeName: 'Draconian Astral (Comrades — The Bladekeeper’s Trial)',
     category: 'DLC Boss',
     region: 'Leide',
-    level: '50 (Rematch)',
+    level: '50 (Story) / 70 (Rematch) / 99 (Final Round)',
+    hp: 'Story HP hidden in-game · 336,700 HP (Rematch, reported) · 999,999 HP (Final Round, reported)',
     weaknesses: ['Warp-dodging, shield parries, and high Strength or Magic Sigil builds'],
     resistances: ['Ultimate Sword Barrage and Megaflare'],
     drops: 'Comrades story and rematch trophy progress (not a playable boss in Episode Ardyn)',
-    location: 'Multiplayer Expansion: Comrades — Galdin Quay (The Bladekeeper’s Trial)',
-    tactics: 'Playable only in Comrades (in Episode Ardyn he appears only in a cutscene). You can clear it offline with AI companions on Steam and Windows Store — guard his diving sword volleys and stay healed through Megaflare.',
+    location: 'Multiplayer Expansion: Comrades — Angelgard (The Bladekeeper’s Trial, Rematch, and Final Round)',
+    tactics: 'You can fight Bahamut only in Comrades; he appears in a cutscene in Episode Ardyn. On Steam and Windows Store you can clear his trials offline with AI companions. Guard against his diving sword volleys and stay healed through Megaflare.',
     tags: ['dlc', 'platform-specific'],
   },
 ];

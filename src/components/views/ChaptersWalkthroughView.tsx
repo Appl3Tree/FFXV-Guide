@@ -26,7 +26,7 @@ import {
   RoyalArmIcon,
   TipsterHuntIcon,
 } from '../ui/GameIcons';
-import { FFXV_BESTIARY } from '../../data/bestiary';
+import { FFXV_BESTIARY, formatBestiaryHp } from '../../data/bestiary';
 import { CHAPTER_META } from '../../data/chapterMeta';
 import { CHAPTERS_WALKTHROUGH } from '../../data/chaptersWalkthrough';
 import { DLC_EPISODES, FFXV_ACHIEVEMENTS } from '../../data/dlcAndAchievements';
@@ -219,7 +219,7 @@ function getIntelButtonMeta(
       : enemy.name;
     const stats: string[] = [];
     if (enemy.level) stats.push(`Lv. ${enemy.level}`);
-    if (enemy.hp) stats.push(`${enemy.hp} HP`);
+    if (enemy.hp) stats.push(formatBestiaryHp(enemy.hp));
     const statSuffix = stats.length > 0 ? ` (${stats.join(' · ')})` : '';
     return {
       label: `Enemy Info: ${displayName}${statSuffix}`,
@@ -379,7 +379,7 @@ function InlineEnemyDossierBody({
               )}
               {enemy.hp && (
                 <span className="block text-xs font-medium text-[var(--text-secondary)]">
-                  {enemy.hp} HP
+                  {formatBestiaryHp(enemy.hp)}
                 </span>
               )}
             </div>
@@ -499,7 +499,7 @@ function NestedBossToggle({
   const subPanelId = `subdetails-${toggleKey.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
   const statParts: string[] = [];
   if (enemy.level) statParts.push(`Lv. ${enemy.level}`);
-  if (enemy.hp) statParts.push(`${enemy.hp} HP`);
+  if (enemy.hp) statParts.push(formatBestiaryHp(enemy.hp));
   const statSuffix = statParts.length > 0 ? ` (${statParts.join(' · ')})` : '';
 
   return (
