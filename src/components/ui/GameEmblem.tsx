@@ -318,8 +318,8 @@ export const GameEmblem = memo(function GameEmblem(props: GameEmblemProps) {
         </svg>
 
         {/* FOREGROUND OVERLAPPING / INTERSECTING CLASSICAL SERIF TITLE LOCKUP */}
-        <div className="relative z-10 flex flex-col justify-center px-1 pb-6 pt-8 sm:px-6 sm:pb-8 sm:pt-12 lg:pl-36 lg:pr-8 lg:pb-10 lg:pt-14">
-          <div className="w-full max-w-[680px]">
+        <div className="relative z-10 flex flex-col justify-center px-2 pb-6 pt-8 sm:px-6 sm:pb-8 sm:pt-12 lg:px-10 lg:pb-10 lg:pt-14 xl:pl-36 xl:pr-8">
+          <div className="mx-auto w-full min-w-0 max-w-[680px] xl:mx-0">
             <p className="xv-title-caption mb-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-[var(--accent-astral-strong)] sm:text-[11px] sm:tracking-[0.34em]">
               A Fantasy Based on Reality
             </p>
