@@ -96,7 +96,7 @@ export const HUNT_MILESTONES: HuntMilestoneEntry[] = [
     stars: 2,
     reward: '3,480 Gil + Megalixir',
     notes: 'Quick early Duscae star bump while farming Dualhorn Steak for recipes and Cross Chain practice.',
-    linkedBestiaryId: 'enemy-grandhorn',
+    linkedBestiaryId: 'enemy-dualhorn-male',
     tags: ['base'],
   },
   {
@@ -304,7 +304,7 @@ export const HUNT_MILESTONES: HuntMilestoneEntry[] = [
     rankRequired: 8,
     level: 99,
     stars: 5,
-    reward: '42,000 Gil + RIBBON (1st clear!) + rare Genji Gloves drop',
+    reward: '42,000 Gil + RIBBON (1st clear!) + Safety Bit (1% drop)',
     notes: 'Top-priority Chapter 15 hunt! Guaranteed Ribbon on first completion; wear Safety Bit or Ribbon to survive Ayakashi’s Instant Death draw.',
     linkedBestiaryId: 'enemy-ayakashi',
     tags: ['postgame'],
@@ -424,7 +424,7 @@ export const ALL_102_HUNTS: TipsterHuntEntry[] = [
   { id: 'th-041', number: 41, name: 'Devils Cry Curses', target: 'Molokujata ×1', timeOfDay: 'All', outpost: 'Cauthess Rest Area', tipster: 'Crow’s Nest Diner', region: 'Duscae', rankOrPrereq: 'R9', rankRequired: 9, level: 72, stars: 5, reward: '35,940 Gil + Black Choker', linkedBestiaryId: 'enemy-molokujata' },
 
   // 7. Taelpar Rest Area — Crow's Nest Diner (5 Hunts · 15★)
-  { id: 'th-042', number: 42, name: 'Horned Hunting Hazards', target: 'Dualhorn ×3', timeOfDay: 'All', outpost: 'Taelpar Rest Area', tipster: 'Crow’s Nest Diner', region: 'Duscae', rankOrPrereq: 'R1', rankRequired: 1, level: 23, stars: 2, reward: '3,480 Gil + Megalixir', linkedBestiaryId: 'enemy-grandhorn' },
+  { id: 'th-042', number: 42, name: 'Horned Hunting Hazards', target: 'Dualhorn ×3', timeOfDay: 'All', outpost: 'Taelpar Rest Area', tipster: 'Crow’s Nest Diner', region: 'Duscae', rankOrPrereq: 'R1', rankRequired: 1, level: 23, stars: 2, reward: '3,480 Gil + Megalixir', linkedBestiaryId: 'enemy-dualhorn-male' },
   { id: 'th-043', number: 43, name: 'Hunters of Secullam Pass', target: 'Coeurl ×5', timeOfDay: 'Day', outpost: 'Taelpar Rest Area', tipster: 'Crow’s Nest Diner', region: 'Duscae', rankOrPrereq: 'R1', rankRequired: 1, level: 34, stars: 3, reward: '5,600 Gil + Earth Pendant', linkedBestiaryId: 'enemy-coeurl' },
   { id: 'th-044', number: 44, name: 'Reclaiming Schier Heights', target: 'Redlegs ×3, Hundlegs ×4', timeOfDay: 'All', outpost: 'Taelpar Rest Area', tipster: 'Crow’s Nest Diner', region: 'Duscae', rankOrPrereq: 'R4', rankRequired: 4, level: 37, stars: 3, reward: '6,220 Gil + Mega Phoenix', linkedBestiaryId: 'enemy-redlegs' },
   { id: 'th-045', number: 45, name: 'A Roaring in the Night', target: 'Iron Giant ×2', timeOfDay: 'Night', outpost: 'Taelpar Rest Area', tipster: 'Crow’s Nest Diner', region: 'Duscae', rankOrPrereq: 'R4', rankRequired: 4, level: 37, stars: 3, reward: '6,310 Gil + Mega Phoenix', linkedBestiaryId: 'enemy-iron-giant' },
@@ -444,16 +444,16 @@ export const ALL_102_HUNTS: TipsterHuntEntry[] = [
   { id: 'th-055', number: 55, name: 'Secure the Mountain Pass', target: 'Saberclaw ×9', timeOfDay: 'All', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'R1', rankRequired: 1, level: 12, stars: 2, reward: '2,270 Gil + Hi-Elixir', linkedBestiaryId: 'enemy-saberclaw' },
   { id: 'th-056', number: 56, name: 'Cool Callatein Mist', target: 'Ice Bomb ×5', timeOfDay: 'Night', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'R1', rankRequired: 1, level: 22, stars: 2, reward: '3,380 Gil + Megalixir', linkedBestiaryId: 'enemy-ice-bomb' },
   { id: 'th-057', number: 57, name: 'To Sting in Anger', target: 'Brutal Bee ×3, Killer Bee ×5', timeOfDay: 'All', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'R1', rankRequired: 1, level: 22, stars: 2, reward: '3,390 Gil + Green Choker', linkedBestiaryId: 'enemy-brutal-bee' },
-  { id: 'th-058', number: 58, name: 'Help Needed in EXINERIS', target: 'Garchimacera ×8', timeOfDay: 'Night', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'Ch. 8', rankRequired: 1, level: 24, stars: 2, reward: '3,540 Gil + Megalixir', linkedBestiaryId: 'enemy-imp' },
+  { id: 'th-058', number: 58, name: 'Help Needed in EXINERIS', target: 'Garchimacera ×8', timeOfDay: 'Night', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'Ch. 8', rankRequired: 1, level: 24, stars: 2, reward: '3,540 Gil + Megalixir', linkedBestiaryId: 'enemy-garchimacera' },
   { id: 'th-059', number: 59, name: 'To Catch a Frog', target: 'Hekatontoad ×2', timeOfDay: 'Day / Rain', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'R3', rankRequired: 3, level: 27, stars: 2, reward: '4,070 Gil + Megalixir', linkedBestiaryId: 'enemy-hekatontoad' },
   { id: 'th-060', number: 60, name: 'Long Necks on the Plains', target: 'Arba ×5', timeOfDay: 'Day', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'R3', rankRequired: 3, level: 28, stars: 2, reward: '4,480 Gil + Megalixir', linkedBestiaryId: 'enemy-arba' },
   { id: 'th-061', number: 61, name: 'They Came Back from the Mountain', target: 'Megaloclaw ×5', timeOfDay: 'All', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'R4', rankRequired: 4, level: 30, stars: 3, reward: '4,890 Gil + Mega Phoenix', linkedBestiaryId: 'enemy-megaloclaw' },
   { id: 'th-062', number: 62, name: 'Rainstorm Duel! Poison Frog of Wennath', target: 'Gaiatoad ×1', timeOfDay: 'Day / Rain', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'R4', rankRequired: 4, level: 32, stars: 3, reward: '5,350 Gil + Mega Phoenix', linkedBestiaryId: 'enemy-gaiatoad' },
   { id: 'th-063', number: 63, name: 'Acquit Not Evil', target: 'Alphagin ×3, Sahagin ×2', timeOfDay: 'All', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'R4', rankRequired: 4, level: 38, stars: 3, reward: '6,650 Gil + Knight’s Anklet', linkedBestiaryId: 'enemy-alphagin' },
   { id: 'th-064', number: 64, name: 'No Stopping the Great Stink', target: 'Malboro ×1', timeOfDay: 'All', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'Ch. 15', rankRequired: 1, level: 38, stars: 3, reward: '6,780 Gil + Golden Hourglass', linkedBestiaryId: 'enemy-malboro' },
-  { id: 'th-065', number: 65, name: 'Trembling Killers', target: 'Ziggurat ×5', timeOfDay: 'Night', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'Ch. 15', rankRequired: 1, level: 57, stars: 4, reward: '16,480 Gil + Safety Bit' },
+  { id: 'th-065', number: 65, name: 'Trembling Killers', target: 'Ziggurat ×5', timeOfDay: 'Night', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'Ch. 15', rankRequired: 1, level: 57, stars: 4, reward: '16,480 Gil + Safety Bit', linkedBestiaryId: 'enemy-ziggurat' },
   { id: 'th-066', number: 66, name: 'An Omen Crawls Upon the Ground', target: 'Grootslang ×2', timeOfDay: 'All', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'Ch. 15', rankRequired: 1, level: 68, stars: 4, reward: '26,840 Gil + Red Choker', linkedBestiaryId: 'enemy-grootslang' },
-  { id: 'th-067', number: 67, name: 'Bones Seek an Offering', target: 'Iseultalon ×1', timeOfDay: 'Night', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'Ch. 15', rankRequired: 1, level: 72, stars: 5, reward: '33,790 Gil + Dark Crest' },
+  { id: 'th-067', number: 67, name: 'Bones Seek an Offering', target: 'Iseultalon ×1', timeOfDay: 'Night', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'Ch. 15', rankRequired: 1, level: 72, stars: 5, reward: '33,790 Gil + Dark Crest', linkedBestiaryId: 'enemy-iseultalon' },
   { id: 'th-068', number: 68, name: 'Dead General Strikes Down the King', target: 'Ayakashi ×1', timeOfDay: 'Night', outpost: 'Lestallum (Surgate’s Beanmine)', tipster: 'Surgate’s Beanmine', region: 'Cleigne', rankOrPrereq: 'Ch. 15', rankRequired: 8, level: 99, stars: 5, reward: '42,000 Gil + Ribbon', linkedBestiaryId: 'enemy-ayakashi' },
 
   // 10. Lestallum — Tostwell Grill (6 Hunts · 18★)

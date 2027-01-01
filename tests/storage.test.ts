@@ -535,7 +535,7 @@ describe('FFXV storage, sync conflict merge, backup validation, and spoiler reda
 
   it('redacts FFXV late-game spoilers accurately while preserving weapon, tomb, lure, and DLC names', () => {
     const sample =
-      "Ardyn Lucis Caelum, Ardyn Izunia, Ardyn's scheme, and Ardyn wait after the 10-year time skip and 10-year reunion in the World of Ruin. Somnus Lucis Caelum (Somnus) fights as The Mystic alongside The Fierce and The Rogue while Iedolas Aldercapt (Iedolas), Foras, Foras's ambush, Ravus Nox Fleuret, Ravus's sword, Letter from Ravus, Cerberus, Ifrit, and Bahamut guard the endgame. Altissia features Lunafreya's death, Luna's death, Ignis's permanent blindness, and Ignis's blindness. Safe names: Blade of the Mystic, Tomb of the Mystic, Mace of the Fierce, Tomb of the Fierce, Star of the Rogue, Tomb of the Rogue, Big Blaze Bahamut, Episode Ardyn, Episode Ardyn's hats.";
+      "Ardyn Lucis Caelum, Ardyn Izunia, Ardyn's scheme, and Ardyn wait after the 10-year time skip and 10-year reunion in the World of Ruin. Somnus Lucis Caelum (Somnus) fights as The Mystic alongside The Fierce and The Rogue while Iedolas Aldercapt (Iedolas), Foras, Foras's ambush, Ravus Nox Fleuret, Ravus's sword, Letter from Ravus, Cerberus, Ifrit, and Bahamut guard the endgame. Altissia features Lunafreya's death, Luna's death, Ignis's permanent blindness, and Ignis's blindness. Safe names: Blade of the Mystic, Tomb of the Mystic, Mace of the Fierce, Tomb of the Fierce, Star of the Rogue, Tomb of the Rogue, Big Blaze Bahamut, Episode Ardyn, Episode Ardyn's hats, sniper rifle Cerberus, Cerberus scope, Cerberus's scope.";
 
     const redacted = redactSpoilers(sample, true);
     expect(cleanSpoilerText(sample, true)).toBe(redacted);
@@ -569,11 +569,15 @@ describe('FFXV storage, sync conflict merge, backup validation, and spoiler reda
     expect(redacted).toContain('Big Blaze Bahamut');
     expect(redacted).toContain('Episode Ardyn');
     expect(redacted).toContain("Episode Ardyn's hats");
+    expect(redacted).toContain('sniper rifle Cerberus');
+    expect(redacted).toContain('Cerberus scope');
+    expect(redacted).toContain("Cerberus's scope");
 
     // No leaked unguarded spoiler terms remain
     expect(redacted).not.toMatch(
-      /\b(?:Ardyn\s+Lucis\s+Caelum|Ardyn\s+Izunia|Somnus|Iedolas|Foras|World\s+of\s+Ruin|10-year\s+time\s+skip|10-year\s+reunion|Ravus|Ifrit|Cerberus|Luna(?:freya)?'s\s+death|Ignis's\s+(?:permanent\s+)?blindness)\b/i,
+      /\b(?:Ardyn\s+Lucis\s+Caelum|Ardyn\s+Izunia|Somnus|Iedolas|Foras|World\s+of\s+Ruin|10-year\s+time\s+skip|10-year\s+reunion|Ravus|Ifrit|Luna(?:freya)?'s\s+death|Ignis's\s+(?:permanent\s+)?blindness)\b/i,
     );
+    expect(redacted).not.toMatch(/(?<!sniper rifle )\bCerberus\b(?!(?:['’]s)?(?: sniper| scope))/i);
     expect(redacted).not.toMatch(/(?<!Blade of |Tomb of )\bThe\s+Mystic\b/i);
     expect(redacted).not.toMatch(/(?<!Mace of |Tomb of )\bThe\s+Fierce\b/i);
     expect(redacted).not.toMatch(/(?<!Star of |Tomb of )\bThe\s+Rogue\b/i);

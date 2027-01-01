@@ -485,6 +485,25 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
               'At Meldacio Hunter HQ, read The Revelation at the west table east of the green “hanna” sign and the Almanac on the metal walkway by the east entrance. Find the Rock of Ravatogh Almanac on the porch behind the Verinas Mart trailer, the Malmalam Almanac at the witch’s shop south of the entrance, and Chronicles #7 at Telghey Haven.',
             ],
           },
+          {
+            heading: 'Optional Leide Return Sweep (Chocobo Treasures, Checkpoint & Balouve Mines)',
+            steps: [
+              'Snulhend Pass & Vannath Coast: With Chocobos unlocked, climb the stone arch near Galdin Quay for a Fencer’s Anklet and sweep Snulhend Pass near the road sign for a Megalixir.',
+              'Ostium Gorge & Crown City Checkpoint: Pick up an Electrolytic Condenser in the ruined village rubble between Brackham Haven and the watchtower, grab the Crestholm Channels Almanac nearby, and check inside Crown City Checkpoint by the north shack for a Mega Phoenix and the southeast red-walled enclosure for its Almanac. Watch out for the Lv. 38 Bandersnatch in the crater east of Hammerhead.',
+              'Optional Dungeon — Balouve Mines (Callnegh Steps): Regular enemies are Lv. 7 Goblins, so you can safely sweep B1F–B3F for a Circlet, Rainbow Pendant, Friendship Band, Oracle Ascension Coin, Megalixir, and Mythril Shaft (plus an Emerald Bracelet on the upper boss walkway).',
+              'Balouve Boss Caution: Aramusha at the bottom is Lv. 52 (175,600 HP) with Instant Death strikes (weak to Swords, Daggers, Lightning, and Light; halves Fire). Either wait until you are stronger or wear a Safety Bit, or attack from the upper walkway before slipping through the northeast wall crack at the bottom of the ladder (using Cor’s Ch. 2 key) to claim the Bow of the Clever (Royal Arm #3).',
+              'Optional Dungeon — Crestholm Channels (Defer to Ch. 8+): High-danger sewer dungeon (Lv. 45–50+ recommended; boss Jormungand is Lv. 50, 184,200 HP and immune to Fire). Wait until Cindy’s Enhanced Headlights quest in Chapter 8 so you clear it in one trip.',
+            ],
+          },
+          {
+            heading: 'Optional Duscae Regional Sweep (Alstor, Wiz Post, Taelpar, Saxham & Daurell)',
+            steps: [
+              'Coernix Station - Alstor & Alstor Slough: Pick up an Oracle Ascension Coin between two wrecked cars across from the station, and check the west shack door for Orienteering Checkpoint A (Fire-Sauce Fillet recipe). Around Alstor Slough, grab Hardedge beside the northwest lake shack, Amethyst Bracelet on the rocky point north of Neeglyss Pond, and Chrome Bit by the western road bend.',
+              'Wiz Post, Nebulawood & Malacchi Hills: Grab Prompto’s Camera Strap on the boardwalk near Café Claire and the Oracle Ascension Coin by the northwest stone wall. In Nebulawood and Malacchi Hills, look for Calamity south of Ausace Haven, Fencer’s Anklet across from Nebulawood parking, Hi-Elixir along the east rock wall, Megalixir in the shack east of Wiz Post, Iron Bangle west of Wiz Post, and Catoblepas Fang on the square stone in Fociaugh grove.',
+              'Kettier Highland, Taelpar & Saxham: Pick up Assassin’s Daggers across from the Malacchi Pond fishing spot and a Megalixir east of Forgotten Pool. At Taelpar Rest Area, grab the Oracle Ascension Coin on the container along Crow’s Nest’s south wall, Bulletproof Suit near the southeast fence, Earth Gemstone southwest of Taelpar, and Moon Pendant at the end of Scotham Clough (watch for Lv. 34 Coeurls). At Saxham, jump onto the slanted farm roof for Chobham Armor and check the southeast abandoned building northeast of Saxham for the Royal Road Paella recipe.',
+              'Optional Dungeons — Daurell Caverns & Costlemark Tower: Daurell Caverns (south Duscae) hides a Moogle Charm, Heliodor Bracelet, Sapphire Bracelet, and Oracle Ascension Coin, but Necromancers inside are Lv. 41 with Instant Death and Petrify — bring status-immune food (Beanball Croquettes from Pallareth Pass Checkpoint D) or wait until Lv. 40+. Costlemark Tower in Fallgrove opens ONLY at night and is the hardest pre-Ch. 15 dungeon (Lv. 55+ recommended); grab the Talisman behind the empty Tomb of the Tall and the Costlemark Almanac outside, then return later.',
+            ],
+          },
         ],
         pickupChecks: duscaeBuys,
         checkIds: ['hunt-04', 'ach-xv-17'],
@@ -530,6 +549,15 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
               'Take the left fork for a Quality Building Stone and follow the zigzag path up past the lava. The lava can inflict Burnt; climb the flow only if you want the Ruby Bracelet or Vyv’s photo spot.',
               'Go down to the clearing and climb the wall to Owlyss Haven. Pick up the Glass Gemstone behind the Fire deposit for Engine Blade III. Remember this camp if you come back for Zu Beaks in Chapter 15.',
               'Head into the crater and follow the right wall for a side path into the Tomb of the Fierce. You can get the Mace of the Fierce without fighting a boss. Leave through the large hole in the wall and check after the second slide for an Ammonite Fossil.',
+            ],
+          },
+          {
+            heading: 'Optional Cleigne Outposts & Field Treasures Sweep (Lestallum, Burbost, Pallareth & Ravatogh)',
+            steps: [
+              'Lestallum & Old Lestallum: Look behind the pipe in the narrow northeast side alley off Lestallum’s main walkway for a free Magic Flask (and pick up the Coernix Oil and Ebony Regalia stickers in the market plaza). Down the east stairs of Old Lestallum by the retaining wall, grab a Glass Gemstone for Engine Blade III.',
+              'Coernix Bypass & Pallareth Pass: Climb the ladder on the second pylon north of the Duscae road for an Ice Crest, check east of the Duscae fork for a Fire Crest, and look in the watchtower east of Tollhends Stronghold for Chobham Armor. Along Pallareth Pass, grab the Red Choker in the eastern S-curve bunker, check the ruined building north of Alpine Stable for Orienteering Checkpoint D (Beanball Croquettes — full status-ailment immunity!), and inspect the dartboard near the Meldacio tunnel end for a free 5 AP.',
+              'Meldacio Hunter HQ & Burbost: Pick up Meldacio’s Oracle Ascension Coin on the deck beside the wood piles north of the caravan road. At Burbost Souvenir Emporium, check between the cones and wall southeast of the gas pumps for an Oracle Ascension Coin, plus Deadly Waters: Seadevil, Hot Breather: Red Dragon, and Spider Silk by the shop enclosure and fence.',
+              'Verinas Mart - Ravatogh & Ravatoghan Trail: Grab the Oracle Ascension Coin by the door behind the Culless van, then sweep the western hot springs for a Ruby Bracelet (south bank), Fire Crest (north bank), and Warm Inners. On the trails nearby, look for Delta Daggers north of Rock of Ravatogh parking, Silver Bangle southeast of the Verinas Mart fork, Mega Phoenix inside the south road loop, and Hi-Elixir northwest of Lambath Haven.',
             ],
           },
         ],
@@ -636,6 +664,18 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Open the Regalia Mobile Shop to buy the newly unlocked Portable MP3 Player (100 Gil) so you can play classic FF soundtracks on foot!',
           'Read the Cosmogony / Almanac plaques around Cauthess Rest Area while parked here.',
         ],
+        routeNotes: [
+          {
+            heading: 'Optional Cauthess & Northern Duscae Sweep (+ Fast Beast Whistle AP Loop)',
+            steps: [
+              'Coernix Station - Cauthess & Mencemoor: Across the road from the station, grab the Oracle Ascension Coin by the stairway and read Orienteering Checkpoint C on the shack door (Ace Hunter’s Schnitzel recipe). Ride a Chocobo up the northern stone arch for a Mythril Ingot and the southern arch for a Mega Phoenix.',
+              'Cauthess Rest Area: Climb to the roof of the two-story building farthest from Crow’s Nest for an Oracle Ascension Coin, and sweep the open warehouse for a Titanium Bangle, Phoenix Down, Power EX, and Mettle VX.',
+              'Causcherry Plains & Rydielle Ley (Chocobo Arches): Grab an Earth Gemstone on the southeast shore of Archaean’s Mirror (for Cid’s Valiant II later) and a Mega Phoenix on the sloped rock southwest of Perpetouss Keep. Ride a Chocobo atop the Causcherry arches for a Platinum Ingot, Styling Gel, and Colorful Griffon Claw, and atop the Rydielle Ley arches for a Silver Bangle and Golden Hourglass (Stop immunity). Check the high ledges south of Rydielle for a Megalixir and the far northeast cliff trail for a Mega Phoenix (watch for a Lv. 53 Griffon).',
+              'Kelbass Grasslands & Taelpar Crag Craters: Sweep the craters around Aracheole Stronghold and Cauthess for a Power Shield (north crater), Gralean Medal of Distinction (south crater), Laser Sensor (northeast of Disc parking), Mythril Shaft ×2, and Slimy Oil west-southwest of Wainterre Haven (handy for Sania’s Gigantoad quest).',
+              'Fast AP Farm (Once You Get the Beast Whistle at the End of Ch. 4 & Reclaim the Regalia in Ch. 5): Equip Shield of the Just plus Blitzer’s Fanfare and Warrior’s Fanfare (built into Royal/Windows Edition). Head to the middle of Three Valleys’ western valley in Leide, blow the Beast Whistle to summon Lv. 2 Sabertusks, wait for the battle music, and clear the pack in one Shield of the Just Warp-Strike for quick AP every few seconds.',
+            ],
+          },
+        ],
         afterGate: {
           title: 'Before Leaving Coernix Station - Cauthess',
           checks: [
@@ -723,6 +763,16 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Find Close Encounter of the Terra Kind near Coernix Station - Alstor. Finish it for Sarah’s Shortsword (326 attack), a strong sword that does not drain HP.',
           'Check Prompto’s photos when you rest. From Chapter 5 on, Gentiana can show up in one for Immortal Photobomb.',
         ],
+        routeNotes: [
+          {
+            heading: 'Optional Stormy Duscae Chocobo Sweep (Rain-Only Spawns & Runestone Loop)',
+            steps: [
+              'Use the Endless Rain to Your Advantage: While the Empire holds the Regalia, Duscae stays in constant rain until Aracheole Stronghold is cleared. Gigantoads spawn reliably around Alstor Slough and Rydielle Ley — defeat them for Gigantoad Steak (unlocks Ignis’s Toadsteak Drumsticks recipe).',
+              'Rain-Only Fishing Opportunities: While riding between Runestones, cast at Malacchi Pond for Phantom Snakehead or at Archaean’s Mirror for Redeye Bass, Grim Catfish, and Striped Catfish without waiting for weather changes.',
+              'Runestone #1 (Eastern Alstor Slough) to Runestone #2 (Northern Rydielle Ley): Use your rented Chocobo to grab any missed Alstor Slough, Malacchi Hills, or Rydielle Ley arch treasures along the loop, and check the new Chapter 5 Chocobo Races across from Wiz Post (vs. Ignis, Full Field, and Chocobo Hoops: Rocky Road) for extra medals and Chocobo pears.',
+            ],
+          },
+        ],
         checkIds: ['sq-18', 'ach-xv-14'],
         linkedQuestId: 'sq-18',
       },
@@ -741,8 +791,8 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           {
             heading: 'Fociaugh Hollow — Full Step-by-Step Cavern Route',
             steps: [
-              'Pick up a Rusted Bit, Ancient Dragon Tooth, and Fossil Shell near the entrance. Squeeze through the gap and crawl through for an Allural Shallot and an Oracle Ascension Coin in the bright beam of light. Drop from the ledge for Thieves’ Way.',
-              'The right fork has a Fire deposit and Rusted Bit. Take the west fork to its dead end for a Magic Flask. Head north past the Ice deposit, squeeze through for an Ammonite Fossil, then take the left (west) fork for a Potion.',
+              'Pick up a Rusted Bit, Ancient Dragon Tooth, and Fossil Shell near the entrance. Squeeze through the gap and crawl through for an Allural Shallot, an Oracle Ascension Coin in the bright beam of light, and an Oracle Card (+60 Magic) tucked behind a small rock in the same room. Check the intersection spot (Fossil Wood, Iron Bangle, or Amethyst Bracelet) before dropping from the ledge for Thieves’ Way.',
+              'The right fork has a Fire deposit and a second Rusted Bit. Take the west fork to its dead end for a Magic Flask. Head north past the Ice deposit, squeeze through for an Ammonite Fossil, then take the left (west) cavern path and check the small eastern outcrop for a Potion (or Elixir / Phoenix Down).',
               'Follow the spiral down past the Hobgoblins, Imps, Mindflayers, and Thunder Bombs, and grab the Titanium Bangle. At the sunlit fork, check southeast for a Blue Choker and northeast for a Debased Banknote. Continue northwest past the Ancient Dragon Tooth.',
               'Go through the crawlspace to the Lightning deposit and equip Toad protection. Defeat Naga (Lv. 30, 30,700 HP), then head east-northeast to claim the Mark of the Fulgarian.',
             ],
@@ -772,6 +822,17 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Use greatswords, machinery, or Lightning against MA-X Maniple. Light does no damage.',
           'When the Summon prompt appears, hold the indicated button to call Ramuh. The Astral clears the courtyard and earns Divine Intervention.',
           'Keep Gravity Well for Cid. You can find a Hydraulic Cylinder for Gravity Well Plus north of Fort Vaullerey in Chapter 6, in Room 7 of the nine-room puzzle in Chapter 13, or from MA-X Patria.',
+        ],
+        routeNotes: [
+          {
+            heading: 'Aracheole Stronghold — Full Base Treasure Sweep (Safe After Reclaiming the Regalia)',
+            steps: [
+              'Inside the Roofed Hangar: Grab Gravity Well in the southwest shack, read Ω-File M.E. 745-X-24th in the northwest shack, and check the northeast catwalk for an Ether.',
+              'Northwest Exit & Fuel Depot: Climb the watchtower right outside the northwest hangar door for a Bulletproof Suit, then follow the northwest base wall southwest to the fenced fuel depot for an Electrolytic Condenser.',
+              'Stealth Yards & Generator Area: Check behind the tarped boxes near the east wall and atop the containers by the second warp tower for two Mythril Shafts, grab a Chrome Bit on the table in the shack northeast of the water tower, a Mega Phoenix in the shack left of the generator entrance, and a Laser Sensor northeast of the northern catwalk.',
+              'Extra Shacks: Check the side shacks and southeast corner for a Magitek Booster, Muscle Stimulant ×2, Reflex Enhancer ×2, and a Superior Restorative.',
+            ],
+          },
         ],
         bossQuickCards: [
           {
@@ -842,6 +903,17 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           'Aranea takes normal damage from all weapon types and no damage from Light. When she leaps for Highwind, Warp-Strike her in midair to trigger an Aerial Parry. Attack while she is on the ground and Vulnerable.',
           'Cid needs a Magnetron for Noiseblaster Plus. MA Hoplomachus has a 5% chance to drop one. You can also find one in the northwest cell at Zegnautus Keep after getting the Lv. 3 keycard in Chapter 13, or at Insomnia’s first Imperial base in Chapter 14.',
         ],
+        routeNotes: [
+          {
+            heading: 'Fort Vaullerey — Post-Battle Treasure Sweep (Sniper Rifle Cerberus & Base Loot)',
+            steps: [
+              'Walk back in through the north gate after defeating Aranea to loot the base freely with zero stealth pressure.',
+              'Sniper Rifle Cerberus (Noctis Exclusive): Check inside the shack along the northeast wall for the sniper rifle Cerberus — its scoped shots deal massive appendage-break damage on tough hunts and Menace bosses.',
+              'Outer Wall & Southeast Depot: Warp through the southeast fence to the warp point and check the shack west of it for an Electrolytic Condenser. Grab a Laser Sensor in the shack west of the north gate, plus two Mythril Shafts (eastern fence path and top of the southwest watchtower).',
+              'Base Consumables & Exterior: Climb the pipes near the southwest watchtower for a Flesh Fortifier (plus Magitek Booster, Muscle Stimulant, and Reflex Enhancer in the base shacks). Outside the base, jump the northeast outer fence from the west retaining wall for a Megalixir, check the outer south wall for an Imperial Medal of Honor, and grab the Hydraulic Cylinder just north of the fort for Gravity Well Plus.',
+            ],
+          },
+        ],
         bossQuickCards: [
           {
             enemyId: 'enemy-aranea',
@@ -870,9 +942,9 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
           {
             heading: 'Malmalam Thicket — Step-by-Step Forest Route',
             steps: [
-              'Entry & Left Dead End: Loot Giant Crab Pincer, then detour left into the dead-end clearing for Malmashroom ×3 and Prismatic Dust.',
-              'Brook & Haven: Turn right at the brook past the Fire deposit for an Oracle Ascension Coin, then rest at Kellebram Haven.',
-              'Swim upriver and check the south ledge for Delta Daggers. Climb the slope by the waterfall and cross for a Moon Pendant. Defeat Bandersnatch, pick up the Monster Claw, and enter the tomb for the Scepter of the Pious.',
+              'Exterior & Entry Path: Outside along Maidenwater’s eastern riverbank, check the southernmost point for an Oracle Ascension Coin (plus a Mega Phoenix and Mythril Shaft nearby). Inside the thicket, loot Giant Crab Pincer, then grab Thunderbolt (a strong 345-attack Lightning Greatsword!) right along the main entry path just past it.',
+              'Left Dead End & Brook: Detour left into the dead-end clearing for Malmashroom ×3 and Prismatic Dust, check the rock on the path to the stream (Sapphire Bracelet, Pendulum, or Prismatic Shard), turn right past the Fire deposit for an Oracle Ascension Coin, and rest at Kellebram Haven.',
+              'Upstream & Tomb: Swim upriver, check the south ledge for Delta Daggers and northeast of the Lightning deposit for a variable accessory spot (Star Pendant, Golden Hourglass, or Hi-Elixir). Climb the waterfall slope for a Moon Pendant, defeat Bandersnatch for the Monster Claw, and enter the tomb for the Scepter of the Pious.',
             ],
           },
         ],
@@ -884,23 +956,23 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
       },
       {
         id: 'ch06-04',
-        title: 'Arrive at Cape Caem — Carrot Farm (4 Cid Weapons!) & Datalogs',
+        title: 'Arrive at Cape Caem — Lighthouse Outpost, Cookbook & Datalogs',
         region: 'Cleigne',
         kind: 'story',
         details:
-          'Meet Talcott, Iris, and Cid at Cape Caem Lighthouse. Read the Cape Caem Almanac on the barrel behind the house. Finish A Feline Feast to get a Sky Gemstone for Circular Saw Plus. Plant Caem Carrots in the garden to trade with Tony.',
+          'Meet Talcott, Iris, and Cid at Cape Caem Lighthouse. Read the Cape Caem Almanac on the barrel behind the house, buy Iron Shelf Recipes, Vol. 4 at Cape Caem JM Market, and sweep the lighthouse and seaside road before finishing Iris’s Chapter 6 departure scenes. (Note: Tony’s Carrot Farm in Living off the Land and the cat quest A Feline Feast unlock when you return in Chapter 8.)',
         tactics: [
           'Buy Iron Shelf Recipes, Vol. 4 (1,000 Gil) at Cape Caem JM Market right away (and Fine Cleigne Wheat / Cleigne Darkshell for future Lasagna al Forno).',
-          'Every time you complete a couple of quests and rest, harvest Caem Carrots and trade 4 Carrots to Tony for his 4 Cid-upgradable base weapons.',
+          'Before talking to Cid to finish the lighthouse scenes, double-check that you have finished any Iris camp scenes or Photo Ops you want.',
         ],
         routeNotes: [
           {
-            heading: 'All 4 Tony Carrot Weapons & Their Cid Upgrade Materials',
+            heading: 'Optional Leirity Seaside & Cape Caem Treasure Sweep',
             steps: [
-              'Force Stealer costs 4 carrots. For its upgrade, get a Monster Claw from Bandersnatch in Malmalam Thicket (100% drop).',
-              'Plunderers cost 4 carrots. Upgrade them with a Barbed Scythe from Killer Wasps in Malmalam or Ravatogh. To find more wasps, take Threat from the Thicket at Meldacio Hunter HQ or Deadly Extermination at Ravatogh.',
-              'Valiant costs 4 carrots and needs an Earth Gemstone. Look for one in Cleigne, behind the oil derrick in Fodina Caestino (Ch. 10), northwest of the Tenebrae dropship ramp (Ch. 12), or at Insomnia’s north arcade (Ch. 14).',
-              'Absorb Shield costs 4 carrots. For Spiked Armor, break a Skarnbulette’s back in Hammer the Cannibals (Cauthess Rest Area) or pick it up north of the closed train station in Insomnia in Chapter 14.',
+              'Leirity Seaside (Road to Cape Caem): Grab Silver Bangles at Leirity Seaside parking and at the far east rock along Spelcray Haven’s beach, check the cliff fissure right beside Spelcray Haven for an Earth Gemstone (for Valiant II), and inspect the giant tree trunk in the grove north across the road from Cape Caem for Tenebraen Oak.',
+              'Hidden Getaway House & Yard: Pick up a free Magic Flask behind the kitchen counter, grab the Regalia Crest and Lucian King’s Crest decals upstairs, check the rim of the well north of the front entrance for a Glass Gemstone, and check the outpost for Orienteering Checkpoint E (Golden Egg Galette recipe).',
+              'Lighthouse & Cliffs: Pick up Oracle Ascension Coins behind the south side of the lighthouse by the bench and inside the lighthouse, check the southeast cliff trail south of the house for a Shattered Timepiece, and sweep the southwest trail from the vegetable garden for a Mega-Potion and Debased Silverpiece.',
+              'What Unlocks When You Return in Chapter 8: Talk to Iris on the porch in Chapter 8 to open free sleeping in the house and Living off the Land (Tony’s Carrot Farm), check behind the lighthouse for the cat quest A Feline Feast (Sky Gemstone), inspect the grave southeast of the house for the Crownsguard decal, and take the elevator to the basement for a Heliodor Bracelet.',
             ],
           },
         ],
@@ -908,7 +980,7 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         afterGate: {
           title: 'Before Completing the Cape Caem Lighthouse Scenes (End of Ch. 6)',
           recoveryStatus: 'chapter-select',
-          note: 'Iris leaves the party when you finish Cape Caem. You can come back to the shops and carrot farm later, but finish Iris’s scenes and photos now.',
+          note: 'Iris leaves the party when you finish Cape Caem. You can come back to the shops and Chapter 8 carrot farm later, but finish Iris’s scenes and photos now.',
           checks: [
             {
               id: 'ch06-01',
@@ -1090,9 +1162,9 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         missable: true,
         recoveryStatus: 'chapter-select',
         details:
-          'Talk to Gladiolus by the Cup Noodles truck in Lestallum. You only get one choice: Meat sends you after a Lv. 35 Rogue Behemoth, Shrimp sends you after a Lv. 40 Rogue Karlabos, and Egg sends you after a Glimmering Zu Egg. Choose Meat or Shrimp for a unique Bestiary entry. You will need to replay the chapter later for both entries and a full 209/209 Bestiary.',
+          'Talk to Gladiolus by the Cup Noodles truck in Lestallum. You only get one choice: Meat sends you after a Lv. 35 Rogue Behemoth, Shrimp sends you after a Lv. 40 Rogue Karlabos, and Egg sends you after a Glimmering Zu Egg. Choose Meat or Shrimp for a unique Bestiary entry. You will need to replay the chapter later for both entries and a full 219/219 Bestiary.',
         tactics: [
-          'Use Fire, greatswords, or shields against the Rogue Behemoth. Use Ice, polearms, or daggers against the Rogue Karlabos.',
+          'Use non-elemental greatswords or shields against the Rogue Behemoth (it halves Fire). Use Ice, swords, or polearms against the Rogue Karlabos.',
           'Camp once to cook the quest dish. This replaces regular Cup Noodles (+30 Strength, +300 HP) with Cup Noodles (real taste), which gives +80 Strength, +500 HP, and +20% EXP.',
         ],
         pickupChecks: [noodleCheck],
@@ -1110,8 +1182,21 @@ export const CHAPTERS_WALKTHROUGH: ChapterWalkthroughEntry[] = [
         details:
           'Take the Cape Caem Lighthouse elevator down to the harbor and read Cosmogony 15:2 “Nadir” at the bottom of the dock stairs. After the farewell scene, speak to Cor a second time for his Magic Flask before you board. If you miss it, you will have to replay the chapter to get it.',
         tactics: [
-          'Before you leave, trade a Caem Carrot to Tony for Ulwaat Berries and take them to Coctura at Mother of Pearl in Galdin Quay to finish Berried Memories. Order Tenebraen Berry Opera (12,000 Gil) to learn Memory Lane Pastry (+500 Magic).',
-          'Wait for the Magic Flask pickup message before speaking to Cid to sail to Altissia.',
+          'Living off the Land (Tony’s Carrot Farm) and A Feline Feast (the cat behind the lighthouse — rewards a Sky Gemstone for Circular Saw Plus) unlock here in Chapter 8. Plant Caem Carrots, rest one night to harvest 3–5 carrots, then run a couple of hunts or quests to refresh the soil.',
+          'Trade 2 Caem Carrots to Tony for Ulwaat Berries and take them to Coctura at Mother of Pearl in Galdin Quay to finish Berried Memories. Order Tenebraen Berry Opera (12,000 Gil) to learn Memory Lane Pastry (+500 Magic).',
+          'Wait for Cor’s Magic Flask pickup message before speaking to Cid to sail to Altissia.',
+        ],
+        routeNotes: [
+          {
+            heading: 'Tony’s Caem Carrot Trades & All 4 Cid-Upgradable Weapons (Unlocks in Ch. 8)',
+            steps: [
+              'Trade Rates: 1 Carrot = 500 Gil (skip), 2 Carrots = Ulwaat Berries (repeatable — only source in the game), 3 Carrots = 5 Regalia Stickers (random without duplicates), 4 Carrots = 4 Cid-upgradable weapons (random without duplicates — save before talking to Tony and reload if you want a specific weapon first).',
+              'Force Stealer (4 Carrots) → Force Stealer II: Needs a Monster Claw from Bandersnatch in Malmalam Thicket or the Ostium Gorge crater (100% drop).',
+              'Plunderers (4 Carrots) → Plunderers II: Needs a Barbed Scythe from Killer Wasps in Malmalam or Ravatogh (take Threat from the Thicket at Meldacio or Deadly Extermination at Ravatogh).',
+              'Valiant (4 Carrots) → Valiant II: Needs an Earth Gemstone — pick one up on the southeast shore of Archaean’s Mirror, south of Taelpar Rest Area, beside Spelcray Haven, behind the oil derrick in Fodina Caestino (Ch. 10), northwest of Tenebrae’s dropship ramp (Ch. 12), or in Insomnia’s north arcade (Ch. 14).',
+              'Absorb Shield (4 Carrots) → Absorb Shield II: Needs Spiked Armor — break a Skarnbulette’s back in Hammer the Cannibals (Cauthess Rest Area) or pick one up north of the closed train station in Chapter 14 Insomnia.',
+            ],
+          },
         ],
         pickupChecks: altissiaDeparture,
         afterGate: {

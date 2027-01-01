@@ -227,7 +227,7 @@ export function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     pushItem({
       id: `search-${enemy.id}`,
       title: enemyName,
-      subtitle: `${enemy.category}${statLabel} · Weak: ${enemy.weaknesses.join(', ')} · ${enemy.location}`,
+      subtitle: `${enemy.category}${statLabel} · ${enemy.category === 'Astral' ? enemy.weaknesses.join(', ') : `Weak: ${enemy.weaknesses.join(', ')}`} · ${enemy.location}`,
       badge: enemy.category,
       targetView: 'bestiary',
       targetAnchorId: enemy.id,

@@ -232,8 +232,8 @@ check(
   `BESTIARY_PROFILE_COUNT (${chapterMeta.BESTIARY_PROFILE_COUNT}) must equal FFXV_BESTIARY.length (${enemies.length})`,
 );
 check(
-  chapterMeta.ENEMY_ALMANAC_TOTAL === 209,
-  `ENEMY_ALMANAC_TOTAL (${chapterMeta.ENEMY_ALMANAC_TOTAL}) must be 209 (Royal/Windows Edition Almanac total)`,
+  chapterMeta.ENEMY_ALMANAC_TOTAL === 219,
+  `ENEMY_ALMANAC_TOTAL (${chapterMeta.ENEMY_ALMANAC_TOTAL}) must be 219 (Royal/Windows Edition Almanac total: 209 Base + 10 Royal Pack)`,
 );
 const expectedCategories = [
   'Story Boss',
@@ -241,6 +241,11 @@ const expectedCategories = [
   'Menace Boss',
   'Randolph Boss',
   'Missable Foe',
+  'Beast',
+  'Daemon',
+  'Imperial',
+  'Astral',
+  'DLC Boss',
   'Enemy Family',
 ];
 for (const cat of expectedCategories) {
@@ -254,6 +259,29 @@ check(/555,300/.test(enemyById.get('enemy-omega')?.hp ?? ''), 'Omega HP must be 
 check(/647,900/.test(enemyById.get('enemy-bilrost')?.hp ?? ''), 'Bilröst HP must be 647,900');
 check(/9,100/.test(enemyById.get('enemy-bloodhorn')?.hp ?? ''), 'Bloodhorn HP must be 9,100');
 check(/238,200/.test(enemyById.get('enemy-jabberwock')?.hp ?? ''), 'Jabberwock HP must be 238,200');
+check(/667,400/.test(enemyById.get('enemy-ayakashi')?.hp ?? ''), 'Ayakashi HP must be 667,400');
+check(/69,800/.test(enemyById.get('enemy-rogue-behemoth')?.hp ?? ''), 'Rogue Behemoth HP must be 69,800');
+check(/2,200 \/ 5,500/.test(enemyById.get('enemy-bannerman-missable')?.hp ?? ''), 'Missable Magitek Bannerman HP must be 2,200 / 5,500');
+check(/5,000/.test(enemyById.get('enemy-cactuar')?.hp ?? ''), 'Cactuar HP must be 5,000');
+for (const requiredAlmanacId of [
+  'enemy-dualhorn-female',
+  'enemy-dualhorn-male',
+  'enemy-malboro-brat',
+  'enemy-malboro-sprout',
+  'enemy-garchimacera',
+  'enemy-kokyangwuti',
+  'enemy-iseultalon',
+  'enemy-ziggurat',
+  'enemy-bannerman-lv44',
+  'enemy-ma-hoplomachus-formouth',
+  'enemy-max-cuirass-formouth',
+  'enemy-max-maniple-insomnia',
+  'enemy-astral-ramuh',
+  'enemy-astral-shiva',
+  'enemy-astral-bahamut',
+]) {
+  check(enemyById.has(requiredAlmanacId), `Missing Royal/Windows Enemy Almanac profile "${requiredAlmanacId}"`);
+}
 check(enemyById.get('enemy-psychomancer')?.level === '85', 'Insomnia Psychomancer level must be 85');
 check(/Rotten Splinterbone/i.test(enemyById.get('enemy-mictlantecihuatl')?.breakDrop ?? ''), 'Mictlantecihuatl must list Rotten Splinterbone break drop');
 

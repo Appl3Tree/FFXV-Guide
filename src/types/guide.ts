@@ -250,6 +250,7 @@ export type FfxvBestiaryCategory =
   | 'Beast'
   | 'Daemon'
   | 'Imperial'
+  | 'Astral'
   | 'DLC Boss'
   | 'Enemy Family';
 

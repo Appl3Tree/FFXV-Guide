@@ -99,7 +99,7 @@ const unguardedSpoilerPatterns = [
   [/\bdefeat\s+Imperial\s+Chancellor\b/i, 'defeat Imperial Chancellor'],
   [/\bRavus\b/i, 'Ravus'],
   [/\bIfrit\b/i, 'Ifrit'],
-  [/\bCerberus\b/i, 'Cerberus'],
+  [/(?<!sniper rifle )\bCerberus\b(?!(?:['’]s)?(?: sniper| scope))/i, 'Cerberus (unguarded)'],
   [/(?<!Blade of |Tomb of )\bThe\s+Mystic\b/i, 'The Mystic (unguarded)'],
   [/(?<!Mace of |Tomb of )\bThe\s+Fierce\b/i, 'The Fierce (unguarded)'],
   [/(?<!Star of |Tomb of )\bThe\s+Rogue\b/i, 'The Rogue (unguarded)'],
@@ -130,6 +130,11 @@ for (const preservedPhrase of [
     `Safe search index MUST preserve guarded phrase "${preservedPhrase}"`,
   );
 }
+check(
+  safeJoined.toLowerCase().includes('sniper rifle cerberus') &&
+    safeJoined.toLowerCase().includes('cerberus scope'),
+  'Safe search index MUST preserve guarded firearm phrases "sniper rifle Cerberus" and "Cerberus scope"',
+);
 
 // 4. Verify full mode DOES retain unredacted names so full search works
 const fullJoined = normalize(full.map((i) => `${i.title} ${i.subtitle}`).join('\n'));

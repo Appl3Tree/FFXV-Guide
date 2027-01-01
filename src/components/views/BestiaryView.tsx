@@ -33,6 +33,7 @@ const CATEGORIES: readonly ('All' | FfxvBestiaryCategory)[] = [
   'Beast',
   'Daemon',
   'Imperial',
+  'Astral',
   'DLC Boss',
   'Enemy Family',
 ];
@@ -129,13 +130,13 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
               Every Story Boss, Superboss (Omega, Adamantoise, Melusine, MA-X Angelus-0, Garuda),
-              Menace Boss, Randolph Legendary Mark, Missable Almanac Foe, and core Eos enemy family
-              — all open by default with full weapon &amp; elemental affinities.
+              Menace Boss, Randolph Legendary Mark, Missable Almanac Foe, Astral Almanac entry, and
+              Eos enemy family — all open by default with full weapon &amp; elemental affinities.
             </p>
           </div>
           <div className="xv-milepost xv-milepost-gold-soft font-mono">
             <AstralStarIcon className="h-3.5 w-3.5 shrink-0" />
-            <span>In-Game Enemy Almanac: {ENEMY_ALMANAC_TOTAL} Entries</span>
+            <span>In-Game Enemy Almanac: {ENEMY_ALMANAC_TOTAL} Slots (209 Base + 10 Royal)</span>
           </div>
         </div>
       </section>
@@ -360,7 +361,7 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
                     </div>
                     <div>
                       <dt className="inline font-semibold text-[var(--text-primary)]">Drops: </dt>
-                      <dd className="inline">{enemy.drops}</dd>
+                      <dd className="inline">{cleanSpoilerText(enemy.drops, spoilerSafe)}</dd>
                     </div>
                     {enemy.breakDrop && (
                       <div>
@@ -368,7 +369,7 @@ export function BestiaryView({ pendingAnchorId, onClearAnchor }: BestiaryViewPro
                           Appendage Break Drop:{' '}
                         </dt>
                         <dd className="inline font-medium text-[var(--text-primary)]">
-                          {enemy.breakDrop}
+                          {cleanSpoilerText(enemy.breakDrop, spoilerSafe)}
                         </dd>
                       </div>
                     )}

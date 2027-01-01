@@ -1,8 +1,9 @@
 import type { ChapterMetaEntry, RecoveryStatus } from '../types/guide';
 
-// The guide's detailed profiles and the game's Royal/Windows Enemy Almanac are different catalogs.
-export const BESTIARY_PROFILE_COUNT = 195;
-export const ENEMY_ALMANAC_TOTAL = 209;
+// 210 detailed guide profiles cover all 219 Royal/Windows Enemy Almanac slots (209 Base + 10 Royal Pack)
+// plus 15 DLC, crossover, Timed Quest, and variant profiles.
+export const BESTIARY_PROFILE_COUNT = 210;
+export const ENEMY_ALMANAC_TOTAL = 219;
 export const RECIPE_TOTAL_SUMMARY = '115 Numbered + 1 DLC (Crispy Cheese Pizza)';
 export const FISH_TOTAL_SUMMARY = '104 Fish (100 Base + 4 Royal Vessel)';
 export const DATALOG_TOTAL_COUNT = 94;
